@@ -1,0 +1,1 @@
+{"key": "ACSF1__f0", "dataset": "ACSF1", "wall_s": 5.4807592667639256, "cpu_s": 5.063048539, "n_pool": 100, "n_eval": 100, "width": 57893, "raw_width": 57920, "n_nonfinite_imputed": 0, "rows": 80}

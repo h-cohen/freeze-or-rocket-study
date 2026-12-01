@@ -1,0 +1,1 @@
+{"key": "FaceAll__f0", "dataset": "FaceAll", "wall_s": 16.023518316447735, "cpu_s": 15.891285988000163, "n_pool": 415, "n_eval": 1690, "width": 54764, "raw_width": 54848, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,1 @@
+{"key": "PhalangesOutlinesCorrect__f0", "dataset": "PhalangesOutlinesCorrect", "wall_s": 11.825786788016558, "cpu_s": 11.67366181400007, "n_pool": 97, "n_eval": 858, "width": 53702, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

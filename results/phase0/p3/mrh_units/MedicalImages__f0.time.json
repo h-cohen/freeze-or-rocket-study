@@ -1,0 +1,1 @@
+{"key": "MedicalImages__f0", "dataset": "MedicalImages", "wall_s": 6.123570159077644, "cpu_s": 6.064596797999911, "n_pool": 197, "n_eval": 760, "width": 53718, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

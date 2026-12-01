@@ -1,0 +1,67 @@
+track,encoder,quantity,n_units,mean,lo95,hi95,dataset,twins
+A,moment,G_perp,66.0,2.118388034197255,1.2291335034420425,3.0916933029735403,,
+A,moment,CV R^2 (pre),66.0,0.686837632318944,0.6381932643880655,0.7334392487724324,,
+A,moment,CV R^2 (twins),66.0,0.7558378562632773,0.6866810706908244,0.8204294031055498,,
+A,mantis,G_perp,66.0,2.120263490366459,1.0223480371294906,3.244761856399391,,
+A,mantis,CV R^2 (pre),66.0,0.624629168568263,0.5889458615305261,0.6604988015832572,,
+A,mantis,CV R^2 (twins),66.0,0.8563165024591738,0.8324967512453542,0.8790510951794172,,
+A,mantis_plus,G_perp,66.0,1.9993949392506878,1.2684154366899107,2.752593395931325,,
+A,mantis_plus,CV R^2 (pre),66.0,0.7754295655313393,0.7435233569843989,0.806754059631412,,
+A,mantis_plus,CV R^2 (twins),66.0,0.8563165024591738,0.8324967512453542,0.8790510951794172,,
+A,mantis_v2,G_perp,66.0,2.8359769352759585,2.0091065946181605,3.667663121061007,,
+A,mantis_v2,CV R^2 (pre),66.0,0.7350804419512457,0.6942460767135878,0.7742402295126213,,
+A,mantis_v2,CV R^2 (twins),66.0,0.8492287867452601,0.8231110567728329,0.8740059386990429,,
+A,chronos,G_perp,66.0,1.492716941903032,0.4137225725105807,2.61388337589215,,
+A,chronos,CV R^2 (pre),66.0,0.522298263143738,0.4939583182565444,0.5507516075634853,,
+A,chronos,CV R^2 (twins),66.0,0.07244629030334557,0.05354266374791293,0.09378795523774563,,
+A,ts2vec,G_perp,66.0,2.594613647090435,1.5826246273707762,3.6398116730613,,
+A,ts2vec,CV R^2 (pre),66.0,0.723418190567963,0.681908740077995,0.76469714924049,,
+A,ts2vec,CV R^2 (twins),66.0,0.790017470670208,0.7569241277191842,0.8226458397235872,,
+B,moment,G_perp (mean over folds),,4.633399746393167,,,harth,
+B,moment,CV R^2 pre / twins,,0.029805091586404476,,,harth,0.04260389528618184
+B,moment,G_perp (mean over folds),,16.34284317511102,,,mhealth,
+B,moment,CV R^2 pre / twins,,0.031048541858859014,,,mhealth,0.04822993628754553
+B,moment,G_perp (mean over folds),,2.552018265397791,,,uci_har,
+B,moment,CV R^2 pre / twins,,0.02898148573986581,,,uci_har,0.04448334250226993
+B,moment,G_perp (mean over folds),,2.6913804237157306,,,wisdm,
+B,moment,CV R^2 pre / twins,,0.4120642619462753,,,wisdm,0.2383201314058343
+B,mantis,G_perp (mean over folds),,7.195268256555434,,,harth,
+B,mantis,CV R^2 pre / twins,,0.3671771167088009,,,harth,0.7041242292580664
+B,mantis,G_perp (mean over folds),,13.458691708477868,,,mhealth,
+B,mantis,CV R^2 pre / twins,,0.30035902237950257,,,mhealth,0.4620949555214347
+B,mantis,G_perp (mean over folds),,2.0577595965448694,,,uci_har,
+B,mantis,CV R^2 pre / twins,,0.24171182624219978,,,uci_har,0.49684015316753927
+B,mantis,G_perp (mean over folds),,3.928286552234313,,,wisdm,
+B,mantis,CV R^2 pre / twins,,0.26875763507650907,,,wisdm,0.6568277496175559
+B,mantis_plus,G_perp (mean over folds),,5.209526925788307,,,harth,
+B,mantis_plus,CV R^2 pre / twins,,0.4721626868064154,,,harth,0.7041242292580664
+B,mantis_plus,G_perp (mean over folds),,18.990494928861093,,,mhealth,
+B,mantis_plus,CV R^2 pre / twins,,0.43350869091410704,,,mhealth,0.4620949555214347
+B,mantis_plus,G_perp (mean over folds),,2.5115520243945255,,,uci_har,
+B,mantis_plus,CV R^2 pre / twins,,0.46833540864296797,,,uci_har,0.49684015316753927
+B,mantis_plus,G_perp (mean over folds),,4.305197609048297,,,wisdm,
+B,mantis_plus,CV R^2 pre / twins,,0.4479572979372506,,,wisdm,0.6568277496175559
+B,mantis_v2,G_perp (mean over folds),,6.072991963503881,,,harth,
+B,mantis_v2,CV R^2 pre / twins,,0.39820841614571945,,,harth,0.668047629254219
+B,mantis_v2,G_perp (mean over folds),,18.388727111969146,,,mhealth,
+B,mantis_v2,CV R^2 pre / twins,,0.3756138700102213,,,mhealth,0.4498202913917735
+B,mantis_v2,G_perp (mean over folds),,2.9375452936539297,,,uci_har,
+B,mantis_v2,CV R^2 pre / twins,,0.3975143667630502,,,uci_har,0.49919808260407716
+B,mantis_v2,G_perp (mean over folds),,6.031969718172977,,,wisdm,
+B,mantis_v2,CV R^2 pre / twins,,0.35297876928488614,,,wisdm,0.6556289213391505
+B,chronos,G_perp (mean over folds),,5.700457763098424,,,harth,
+B,chronos,CV R^2 pre / twins,,0.026163496431758394,,,harth,0.001981855117564244
+B,chronos,G_perp (mean over folds),,14.286405423760325,,,mhealth,
+B,chronos,CV R^2 pre / twins,,0.026881306563864338,,,mhealth,0.0007452704882132588
+B,chronos,G_perp (mean over folds),,2.236739592540232,,,uci_har,
+B,chronos,CV R^2 pre / twins,,0.02846474146365785,,,uci_har,0.0003152768734844047
+B,chronos,G_perp (mean over folds),,4.704497963506974,,,wisdm,
+B,chronos,CV R^2 pre / twins,,0.2597786122337965,,,wisdm,0.004330118581733937
+B,ts2vec,G_perp (mean over folds),,1.8940220838311483,,,harth,
+B,ts2vec,CV R^2 pre / twins,,0.42784361140878746,,,harth,0.4373458324444966
+B,ts2vec,G_perp (mean over folds),,-0.21891109211348264,,,mhealth,
+B,ts2vec,CV R^2 pre / twins,,0.32421696461417854,,,mhealth,0.25754876891051054
+B,ts2vec,G_perp (mean over folds),,3.1645360900584976,,,uci_har,
+B,ts2vec,CV R^2 pre / twins,,0.4194865975806568,,,uci_har,0.42674278982108654
+B,ts2vec,G_perp (mean over folds),,2.45043150293762,,,wisdm,
+B,ts2vec,CV R^2 pre / twins,,0.40625852760065345,,,wisdm,0.5332897508632239

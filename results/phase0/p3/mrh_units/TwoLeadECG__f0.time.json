@@ -1,0 +1,1 @@
+{"key": "TwoLeadECG__f0", "dataset": "TwoLeadECG", "wall_s": 4.726109374314547, "cpu_s": 4.662285010000005, "n_pool": 23, "n_eval": 1139, "width": 53288, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,1 @@
+{"key": "SemgHandSubjectCh2__f0", "dataset": "SemgHandSubjectCh2", "wall_s": 5.152642525732517, "cpu_s": 5.117210701999966, "n_pool": 202, "n_eval": 450, "width": 57920, "raw_width": 57920, "n_nonfinite_imputed": 0, "rows": 80}

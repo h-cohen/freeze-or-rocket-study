@@ -1,0 +1,113 @@
+# Every constant of FINAL-EXECUTION-PLAN.md v2.1, sections 4-10.
+# Frozen by the preregistration commit at G1. Later changes: DEVIATIONS.md first.
+
+paths: {raw: data/raw, cache: data/cache, splits: data/splits, results: results, reports: reports}
+
+track_a:
+  archive: UCR128
+  audit_set: {equal_length: true, no_missing: true, min_length: 16, min_class_train: 5}
+  large_fit: {min_train_size: 100}
+  ladder: {min_length: 128}
+  min_audit_set: 60
+  min_ladder: 30
+  pilots: [TwoPatterns, SwedishLeaf, Yoga]
+
+track_b:
+  datasets:
+    uci_har: {uci_id: 240, rate_hz: 50, folds: official}
+    mhealth: {uci_id: 319, rate_hz: 50, fold_sizes: [2, 2, 2, 2, 2]}
+    harth:   {uci_id: 779, rate_hz: 50, fold_sizes: [5, 5, 4, 4, 4]}
+    wisdm:   {uci_id: 507, rate_hz: 20, fold_sizes: [11, 10, 10, 10, 10]}
+  replacement: {pamap2: {uci_id: 231, fold_sizes: [3, 3, 3]}}
+  fold_seed: 20261111
+  window: 128
+  max_windows_per_subject: 600
+  window_cap_seed: 0
+  wisdm_gap_seconds: 1.0
+  min_pure_fit_per_class: 5
+  # kept for identity with decomp splits (not used by the audit probe)
+  inner_val_subject_frac: 0.2
+  inner_val_seed: 0
+  g0: {min_datasets: 3, min_usable_subjects: 8, min_heldout_per_fold: 2, min_probe_classes: 4}
+
+units:
+  fit_cap_a: 5000
+  fit_cap_b: 10000
+  fit_cap_seed: 0
+
+prepare:
+  series_std_floor: 1.0e-6
+  col_std_floor: 1.0e-8
+
+blocks:
+  minirocket: {n_kernels: 10000, random_state: 0}
+  twin_seeds: [0, 7, 42, 123, 2026]
+  encoders:
+    moment: {checkpoint: AutonLab/MOMENT-1-large, length: 512, env: moment}
+    mantis: {checkpoint: paris-noah/Mantis-8M, length: 512}
+    mantis_plus: {checkpoint: paris-noah/MantisPlus, length: 512}
+    mantis_v2: {checkpoint: paris-noah/MantisV2, length: 512}
+    chronos: {checkpoint: amazon/chronos-t5-large, revision: 0e46c9c7, length: 512, env: chronos, pooling: mean_encoder_tokens_no_eos}   # A13
+  sensitivity_encoders:
+    moment_small: {checkpoint: AutonLab/MOMENT-1-small, length: 512, env: moment}
+  multichannel_max_width: 4096
+  multichannel_pca: 1024
+  ts2vec: {output_dims: 320, batch_size: 8, lr: 1.0e-3, seeds: [0, 1, 2], encoding_window: full_series,
+           twin_seeds: [0, 7, 42, 123, 2026], scope: [large_fit, track_b]}
+  reference: [hydra, catch22, quant, mr_hydra]
+  planted: {gamma: [0, 0.5, 1, 2, 4, 8], dim: 128, seed: 0, rule: 'gamma * M[y] + eps; M ~ N(0,1)/sqrt(128); eps ~ N(0,1); default_rng(0), M then eps'}   # AMENDMENT 1; 0.5 and 1 added 2026-11-13 on pilot data (A11)
+
+probe_linear:
+  w_grid: [0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0]
+  alpha_grid: {logspace: [-3, 3, 10]}
+  n1_fixed: {w: 0.5, alpha: 1.0}
+  tie_rtol: 1.0e-9
+  fixed_w_sensitivity: 0.5
+
+budgets:
+  n: [1, 5, 10, 20, all]
+  primary: 5
+  draws: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+probe_nonlinear:
+  r_pcs: 256
+  x_pcs: 64
+  n: [5, 10, 20]
+  draws: [0, 1, 2]
+  backend: tabpfn   # tabpfn==10.0.0 default model TabPFN-3.5 (A5 second update)
+  tabpfn: {package: "tabpfn==10.0.0", model_version: v3.5, checkpoint: tabpfn-v3.5-20260909.safetensors, max_classes: 160, max_features: 20000, max_samples: 1000000, random_state: 0}
+  svm: {kernel: rbf, gamma: scale, C: [0.1, 1, 10], cv_folds: 3}
+
+residual:
+  p: [16, 64, 256]
+  alpha: [1.0e-2, 1.0e-1, 1.0, 1.0e1, 1.0e2, 1.0e3, 1.0e4]
+  cv_folds: 5
+  scope: [large_fit, track_b]
+
+stats:
+  boot_datasets: 10000
+  perm_flips: 100000
+  alpha: 0.05
+  ci_report: 0.95
+  ci_equivalence: 0.90
+  equivalence_margin_pts: 1.0
+  rer_max_acc: 0.99
+  trackb_boot: 2000
+  seed: 0
+
+sensitivity: [SE1_mr_hydra_conditioning, SE2_fixed_w, SE3_pca64, SE4_moment_small]
+
+synthetic:
+  T: 512
+  n_classes: 4
+  n_unlabelled: 1500
+  n_pool: 400
+  n_test: 600
+  seed: 0
+  g0: {n: 5, noise_max_abs_change_pts: 1.0, strong_gamma: 8, strong_min_gain_pts: 3.0, block_alone_min_acc: 0.90}   # AMENDMENT 3
+
+g1:
+  max_days: 10
+  fusion_loss_min_B_pts: -1.0
+  fusion_loss_units: [TwoPatterns, SwedishLeaf, Yoga, uci_har]
+  pilot_trackb: [uci_har]

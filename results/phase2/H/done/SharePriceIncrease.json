@@ -1,0 +1,1 @@
+{"dataset": "SharePriceIncrease", "wall_s": 284.483, "parent_cpu_s": 181.317, "worker_cpu_s": 154.303, "gpu_s": 37.52, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

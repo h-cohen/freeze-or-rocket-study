@@ -1,0 +1,1 @@
+{"key": "Earthquakes__f0", "dataset": "Earthquakes", "wall_s": 1.9646965004503727, "cpu_s": 1.9112283200001912, "n_pool": 75, "n_eval": 139, "width": 55836, "raw_width": 55872, "n_nonfinite_imputed": 0, "rows": 80}

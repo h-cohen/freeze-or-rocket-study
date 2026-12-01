@@ -1,0 +1,1 @@
+{"key": "ItalyPowerDemand__f0", "dataset": "ItalyPowerDemand", "wall_s": 4.6213676407933235, "cpu_s": 4.527653002000079, "n_pool": 55, "n_eval": 1029, "width": 51593, "raw_width": 51776, "n_nonfinite_imputed": 0, "rows": 80}

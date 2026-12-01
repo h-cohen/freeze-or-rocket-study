@@ -1,0 +1,13 @@
+family,kind,w_frozen,w_mode,mode_share,mean_acc_frozen,mean_acc_at_w1,n_datasets,flag_w1,agree_pooled_mode,source
+hydra,comparator,0.5,0.25,0.5104166666666666,0.7354795872260128,0.7231179270110601,96,False,False,results/n/units/
+quant,comparator,0.75,0.75,1.0,0.7277588873667841,0.7231179270110601,96,False,True,results/n/units/
+chronos,pre,0.9,0.9,1.0,0.7274537637294095,0.7231179270110601,96,False,True,results/k2/
+mantis,pre,0.75,0.75,1.0,0.7301668120008294,0.7231179270110601,96,False,True,results/k2/
+mantis_plus,pre,0.9,0.9,1.0,0.7259554083274451,0.7231179270110601,96,False,True,results/k2/
+mantis_v2,pre,0.75,0.75,1.0,0.7285280056613016,0.7231179270110601,96,False,True,results/k2/
+moment,pre,0.9,0.9,1.0,0.7244899667992546,0.7231179270110601,96,False,True,results/k2/
+chronos,twin,1.0,1.0,1.0,0.7231179270110601,0.7231179270110601,96,True,True,results/k2/
+mantis,twin,0.9,0.9,1.0,0.7242056892363525,0.7231179270110601,96,False,True,results/k2/
+mantis_plus,twin,0.9,0.9,1.0,0.7242056892363525,0.7231179270110601,96,False,True,results/k2/
+mantis_v2,twin,0.9,0.9,1.0,0.7240196663473738,0.7231179270110601,96,False,True,results/k2/
+moment,twin,1.0,1.0,1.0,0.7231179270110601,0.7231179270110601,96,True,True,results/k2/

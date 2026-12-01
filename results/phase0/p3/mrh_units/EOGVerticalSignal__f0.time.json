@@ -1,0 +1,1 @@
+{"key": "EOGVerticalSignal__f0", "dataset": "EOGVerticalSignal", "wall_s": 4.592636976391077, "cpu_s": 4.516414157000099, "n_pool": 306, "n_eval": 362, "width": 57749, "raw_width": 57920, "n_nonfinite_imputed": 0, "rows": 80}

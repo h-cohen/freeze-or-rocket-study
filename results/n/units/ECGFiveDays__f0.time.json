@@ -1,0 +1,1 @@
+{"key": "ECGFiveDays__f0", "dataset": "ECGFiveDays", "wall_s": 0.6644606031477451, "cpu_s": 0.6464904259999997, "n_pool": 23, "n_eval": 861, "rows": 150}

@@ -1,0 +1,2 @@
+item,delta,lead_w,validity_C2_assessable,hydra_check,planted_check,source
+phase2_H,1.0,0.9,False,False,True,results/phase2/H/h_validity.csv

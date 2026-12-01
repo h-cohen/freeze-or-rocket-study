@@ -1,0 +1,1 @@
+{"dataset": "ElectricDeviceDetection", "wall_s": 457.586, "parent_cpu_s": 485.657, "worker_cpu_s": 278.352, "gpu_s": 127.778, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

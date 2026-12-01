@@ -1,0 +1,1 @@
+{"dataset": "PhoneHeartbeatSound", "wall_s": 330.131, "parent_cpu_s": 602.327, "worker_cpu_s": 168.131, "gpu_s": 45.768, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

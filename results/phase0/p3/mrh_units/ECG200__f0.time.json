@@ -1,0 +1,1 @@
+{"key": "ECG200__f0", "dataset": "ECG200", "wall_s": 0.9001668505370617, "cpu_s": 0.8797134649998952, "n_pool": 61, "n_eval": 100, "width": 53697, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

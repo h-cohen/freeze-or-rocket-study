@@ -1,0 +1,1 @@
+{"key": "Trace__f0", "dataset": "Trace", "wall_s": 1.143723726272583, "cpu_s": 1.132058337999979, "n_pool": 88, "n_eval": 100, "width": 55741, "raw_width": 55872, "n_nonfinite_imputed": 0, "rows": 80}

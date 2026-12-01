@@ -1,0 +1,1 @@
+{"key": "SonyAIBORobotSurface2__f0", "dataset": "SonyAIBORobotSurface2", "wall_s": 4.126798704266548, "cpu_s": 4.063281332000088, "n_pool": 27, "n_eval": 953, "width": 53662, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

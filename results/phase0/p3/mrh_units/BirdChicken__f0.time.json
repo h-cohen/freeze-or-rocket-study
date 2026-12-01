@@ -1,0 +1,1 @@
+{"key": "BirdChicken__f0", "dataset": "BirdChicken", "wall_s": 0.6951700635254383, "cpu_s": 0.6167291699999993, "n_pool": 20, "n_eval": 20, "width": 55755, "raw_width": 55872, "n_nonfinite_imputed": 0, "rows": 80}

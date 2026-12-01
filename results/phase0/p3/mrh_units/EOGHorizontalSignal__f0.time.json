@@ -1,0 +1,1 @@
+{"key": "EOGHorizontalSignal__f0", "dataset": "EOGHorizontalSignal", "wall_s": 4.641895182430744, "cpu_s": 4.545585026000026, "n_pool": 306, "n_eval": 362, "width": 57746, "raw_width": 57920, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,1 @@
+{"key": "ShapesAll__f0", "dataset": "ShapesAll", "wall_s": 14.49543546512723, "cpu_s": 14.409961697999961, "n_pool": 600, "n_eval": 600, "width": 55858, "raw_width": 55872, "n_nonfinite_imputed": 0, "rows": 80}

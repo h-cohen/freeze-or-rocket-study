@@ -1,0 +1,1 @@
+{"key": "InsectEPGRegularTrain__f0", "dataset": "InsectEPGRegularTrain", "wall_s": 1.3982987217605114, "cpu_s": 1.3753765649998968, "n_pool": 56, "n_eval": 249, "width": 56882, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,1 @@
+{"key": "Wafer__f0", "dataset": "Wafer", "wall_s": 33.1705730073154, "cpu_s": 32.754101538999976, "n_pool": 88, "n_eval": 6164, "width": 54840, "raw_width": 54848, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,1 @@
+{"key": "CinCECGTorso__f0", "dataset": "CinCECGTorso", "wall_s": 7.726719301193953, "cpu_s": 7.655583852999996, "n_pool": 40, "n_eval": 1380, "width": 57911, "raw_width": 57920, "n_nonfinite_imputed": 0, "rows": 80}

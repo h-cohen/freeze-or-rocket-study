@@ -1,0 +1,1 @@
+{"key": "GunPointMaleVersusFemale__f0", "dataset": "GunPointMaleVersusFemale", "wall_s": 2.098394703119993, "cpu_s": 2.067577216000018, "n_pool": 74, "n_eval": 316, "width": 54758, "raw_width": 54848, "n_nonfinite_imputed": 0, "rows": 80}

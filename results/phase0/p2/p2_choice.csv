@@ -1,0 +1,6 @@
+family,chosen_cell,layer,pooling,chosen_mean_B_pre_points,default_mean_B_pre_points,chosen_minus_default_points,n_datasets,source
+moment,L11_mean,11,mean,0.18896628331687823,0.13723521230032595,0.05173107101655228,96,results/phase0/p2/p2_grid.csv [derived here]
+mantis,L1_mean,1,mean,0.8786461255204348,0.7048884989769263,0.17375762654350846,96,results/phase0/p2/p2_grid.csv [derived here]
+mantis_plus,L1_mean,1,mean,0.592319649734519,0.2837481316384853,0.3085715180960337,96,results/phase0/p2/p2_grid.csv [derived here]
+mantis_v2,L1_mean,1,mean,1.0644866406767395,0.5410078650241382,0.5234787756526013,96,results/phase0/p2/p2_grid.csv [derived here]
+chronos,L23_mean,23,mean,0.4755858713920911,0.43358367183492774,0.04200219955716333,96,results/phase0/p2/p2_grid.csv [derived here]

@@ -1,0 +1,1 @@
+{"key": "SyntheticControl__f0", "dataset": "SyntheticControl", "wall_s": 3.2149943187832832, "cpu_s": 3.173207851999905, "n_pool": 196, "n_eval": 300, "width": 52799, "raw_width": 52800, "n_nonfinite_imputed": 0, "rows": 80}

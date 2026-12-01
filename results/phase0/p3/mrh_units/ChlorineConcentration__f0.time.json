@@ -1,0 +1,1 @@
+{"key": "ChlorineConcentration__f0", "dataset": "ChlorineConcentration", "wall_s": 132.4548454321921, "cpu_s": 129.912588128, "n_pool": 123, "n_eval": 3840, "width": 54740, "raw_width": 54848, "n_nonfinite_imputed": 0, "rows": 80}

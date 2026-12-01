@@ -1,0 +1,146 @@
+{
+ "manifest": {
+  "config_hash": "1b824df83273",
+  "git_commit": "c3396f25+dirty"
+ },
+ "n_boot": 2000,
+ "positive_control_detected": {
+  "capture24": true,
+  "hhar": true,
+  "pamap2": true
+ },
+ "W1_reading": "W1 holds for >= 2 of 3 encoders on >= 2 of 3 datasets: the exception generalises to new wearable data",
+ "A2b": {
+  "D_subject": 2.091583455852324,
+  "D_subject_lo95": 1.6626901286547073,
+  "D_subject_hi95": 2.55706805210286,
+  "D_window": 2.1640604756628354,
+  "D_window_lo95": 1.9804125127726262,
+  "D_window_hi95": 2.332457496828316,
+  "ratio": 1.0346517465548497,
+  "ratio_lo95": 0.8321237683685342,
+  "ratio_hi95": 1.3198175069537446,
+  "frac_boot_D_subject_le0": 0.0,
+  "reading": "interval entirely at or above 0.5: unseen subjects do not carry the exception"
+ },
+ "embedding_seconds": {
+  "chronos": 28300.8,
+  "chronos2": 770.1,
+  "mantis": 204.3,
+  "mantis_plus": 203.7,
+  "mantis_v2": 176.0,
+  "moment": 14199.2,
+  "timesfm": 404.6,
+  "toto": 307.0
+ },
+ "W1": [
+  {
+   "dataset": "capture24",
+   "encoder": "mantis",
+   "mean": 2.7980961961512776,
+   "lo95": 2.2003230525575845,
+   "hi95": 3.4061205588600543,
+   "bca_lo95": 2.2620153030164327,
+   "bca_hi95": 3.5389511501023816,
+   "p_one_sided": 0.0004997501249375,
+   "p_holm": 0.0044977511244377,
+   "significant": true
+  },
+  {
+   "dataset": "capture24",
+   "encoder": "mantis_plus",
+   "mean": 3.914659489626509,
+   "lo95": 3.0128072506884003,
+   "hi95": 4.7593396486201405,
+   "bca_lo95": 3.1639502735043594,
+   "bca_hi95": 4.971043621448473,
+   "p_one_sided": 0.0004997501249375,
+   "p_holm": 0.0044977511244377,
+   "significant": true
+  },
+  {
+   "dataset": "capture24",
+   "encoder": "mantis_v2",
+   "mean": 4.495747919940008,
+   "lo95": 3.5033056323473253,
+   "hi95": 5.369429071654851,
+   "bca_lo95": 3.670525036703239,
+   "bca_hi95": 5.528557946095279,
+   "p_one_sided": 0.0004997501249375,
+   "p_holm": 0.0044977511244377,
+   "significant": true
+  },
+  {
+   "dataset": "hhar",
+   "encoder": "mantis",
+   "mean": 2.8798972745065257,
+   "lo95": 1.6275172026113274,
+   "hi95": 4.362151919415049,
+   "bca_lo95": 1.7555126494218665,
+   "bca_hi95": 4.646826597288666,
+   "p_one_sided": 0.0004997501249375,
+   "p_holm": 0.0044977511244377,
+   "significant": true
+  },
+  {
+   "dataset": "hhar",
+   "encoder": "mantis_plus",
+   "mean": 1.2146175343023415,
+   "lo95": 0.180029922406554,
+   "hi95": 2.299891671576678,
+   "bca_lo95": 0.204098700664741,
+   "bca_hi95": 2.3148870319866437,
+   "p_one_sided": 0.0104947526236881,
+   "p_holm": 0.0314842578710644,
+   "significant": true
+  },
+  {
+   "dataset": "hhar",
+   "encoder": "mantis_v2",
+   "mean": 2.9562690803620555,
+   "lo95": 1.6491981257778383,
+   "hi95": 4.3861810545624325,
+   "bca_lo95": 1.69352254914901,
+   "bca_hi95": 4.428130176523928,
+   "p_one_sided": 0.0004997501249375,
+   "p_holm": 0.0044977511244377,
+   "significant": true
+  },
+  {
+   "dataset": "pamap2",
+   "encoder": "mantis",
+   "mean": 0.1056630586716451,
+   "lo95": -0.1520362797125134,
+   "hi95": 0.3846248667803053,
+   "bca_lo95": -0.1613677991642848,
+   "bca_hi95": 0.3757829066567935,
+   "p_one_sided": 0.1979010494752623,
+   "p_holm": 0.1979010494752623,
+   "significant": false
+  },
+  {
+   "dataset": "pamap2",
+   "encoder": "mantis_plus",
+   "mean": 0.238628165143794,
+   "lo95": -0.0039825021746651,
+   "hi95": 0.4788076714689282,
+   "bca_lo95": 0.0097448560803748,
+   "bca_hi95": 0.4925192840590568,
+   "p_one_sided": 0.0289855072463768,
+   "p_holm": 0.0579710144927536,
+   "significant": false
+  },
+  {
+   "dataset": "pamap2",
+   "encoder": "mantis_v2",
+   "mean": 0.2206723839667574,
+   "lo95": 0.072485476574892,
+   "hi95": 0.3712637531855352,
+   "bca_lo95": 0.0876954483219611,
+   "bca_hi95": 0.3920320233398028,
+   "p_one_sided": 0.0024987506246876,
+   "p_holm": 0.0099950024987506,
+   "significant": true
+  }
+ ]
+}

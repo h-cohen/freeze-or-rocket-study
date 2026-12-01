@@ -1,0 +1,1 @@
+{"key": "NonInvasiveFetalECGThorax2__f0", "dataset": "NonInvasiveFetalECGThorax2", "wall_s": 49.218661561608315, "cpu_s": 48.993100580000146, "n_pool": 1288, "n_eval": 1965, "width": 56724, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}

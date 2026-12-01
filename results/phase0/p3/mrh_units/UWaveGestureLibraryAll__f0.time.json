@@ -1,0 +1,1 @@
+{"key": "UWaveGestureLibraryAll__f0", "dataset": "UWaveGestureLibraryAll", "wall_s": 29.37771401181817, "cpu_s": 29.15203623399998, "n_pool": 336, "n_eval": 3582, "width": 56812, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}

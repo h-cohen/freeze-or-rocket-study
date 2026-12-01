@@ -1,0 +1,1 @@
+{"dataset": "Tools", "wall_s": 270.304, "parent_cpu_s": 626.322, "worker_cpu_s": 138.076, "gpu_s": 33.504, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

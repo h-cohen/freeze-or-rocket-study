@@ -1,0 +1,2 @@
+family,kind,w_frozen,w_mode,mode_share,mean_acc_frozen,mean_acc_at_w1,n_datasets,flag_w1,agree_pooled_mode,source
+mr_hydra,comparator,0.25,0.25,0.9270833333333334,0.7340978759091152,0.7231179270110601,96,False,True,results/phase0/p3/mrh_units/

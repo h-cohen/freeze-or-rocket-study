@@ -1,0 +1,1 @@
+{"key": "CBF__f0", "dataset": "CBF", "wall_s": 12.891947247087955, "cpu_s": 11.744899271000001, "n_pool": 30, "n_eval": 900, "width": 53726, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

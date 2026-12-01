@@ -1,0 +1,2 @@
+D_subject,D_subject_lo95,D_subject_hi95,D_window,D_window_lo95,D_window_hi95,ratio,ratio_lo95,ratio_hi95,frac_boot_D_subject_le0,reading
+2.091583455852324,1.6626901286547073,2.55706805210286,2.1640604756628354,1.9804125127726262,2.332457496828316,1.0346517465548497,0.8321237683685342,1.3198175069537446,0.0,interval entirely at or above 0.5: unseen subjects do not carry the exception

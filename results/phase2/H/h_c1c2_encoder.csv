@@ -1,0 +1,6 @@
+encoder,outcome_default,outcome_chosen,outcome_per_encoder,rule,source
+moment,not assessable (validity check failed),not assessable (validity check failed),not assessable (validity check failed),identical labels -> that label; otherwise stated as readout-dependent,results/phase2/H/h_c1c2.csv [derived here]
+mantis,not assessable (validity check failed),not assessable (validity check failed),not assessable (validity check failed),identical labels -> that label; otherwise stated as readout-dependent,results/phase2/H/h_c1c2.csv [derived here]
+mantis_plus,not assessable (validity check failed),not assessable (validity check failed),not assessable (validity check failed),identical labels -> that label; otherwise stated as readout-dependent,results/phase2/H/h_c1c2.csv [derived here]
+mantis_v2,not assessable (validity check failed),not assessable (validity check failed),not assessable (validity check failed),identical labels -> that label; otherwise stated as readout-dependent,results/phase2/H/h_c1c2.csv [derived here]
+chronos,not assessable (validity check failed),not assessable (validity check failed),not assessable (validity check failed),identical labels -> that label; otherwise stated as readout-dependent,results/phase2/H/h_c1c2.csv [derived here]

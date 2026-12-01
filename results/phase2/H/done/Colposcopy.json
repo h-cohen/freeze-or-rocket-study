@@ -1,0 +1,1 @@
+{"dataset": "Colposcopy", "wall_s": 175.529, "parent_cpu_s": 86.794, "worker_cpu_s": 117.877, "gpu_s": 16.841, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

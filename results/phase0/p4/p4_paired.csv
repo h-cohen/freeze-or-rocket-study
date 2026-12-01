@@ -1,0 +1,4 @@
+baseline,n_datasets,mean_diff_points,bca_lo95,bca_hi95,p_signflip,comparator,p_holm,source
+minirocket,96,1.0408340855860843e-15,-4.04768811061255e-16,2.42861286636753e-15,1.0,"probe R alone, results/audit/<unit>/R.csv (same draws)",1.0,results/phase0/p4/p4_units.csv [derived here]
+multirocket,96,0.6265126341832842,-0.005881870481369884,1.4168845492598534,0.08652913470865291,"probe R alone, results/audit/<unit>/R.csv (same draws)",0.17305826941730582,results/phase0/p4/p4_units.csv [derived here]
+mr_hydra,96,0.9780304040337735,0.35028314310197484,1.824644161743503,0.005799942000579994,"probe R alone, results/audit/<unit>/R.csv (same draws)",0.017399826001739983,results/phase0/p4/p4_units.csv [derived here]

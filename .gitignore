@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# project
+.venv*/
+data/*
+!data/eligible.csv
+!data/exposure.csv
+results/**/*.npy
+results/**/*.npz
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out

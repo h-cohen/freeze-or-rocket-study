@@ -1,0 +1,1 @@
+{"key": "ElectricDevices__f0", "dataset": "ElectricDevices", "wall_s": 118.19462814182043, "cpu_s": 116.94724290099998, "n_pool": 341, "n_eval": 7711, "width": 53824, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

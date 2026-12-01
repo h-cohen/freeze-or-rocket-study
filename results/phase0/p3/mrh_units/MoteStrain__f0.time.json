@@ -1,0 +1,1 @@
+{"key": "MoteStrain__f0", "dataset": "MoteStrain", "wall_s": 5.189596302807331, "cpu_s": 5.118071290999978, "n_pool": 20, "n_eval": 1252, "width": 53776, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,1 @@
+{"dataset": "AconityMINIPrinterLarge", "wall_s": 343.752, "parent_cpu_s": 638.083, "worker_cpu_s": 202.855, "gpu_s": 106.611, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

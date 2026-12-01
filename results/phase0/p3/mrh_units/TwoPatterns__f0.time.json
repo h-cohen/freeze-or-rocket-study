@@ -1,0 +1,1 @@
+{"key": "TwoPatterns__f0", "dataset": "TwoPatterns", "wall_s": 26.552557338029146, "cpu_s": 26.319656427000155, "n_pool": 180, "n_eval": 4000, "width": 53807, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

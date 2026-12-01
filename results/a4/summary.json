@@ -1,0 +1,63 @@
+{
+ "manifest": {
+  "config_hash": "1b824df83273",
+  "git_commit": "84f9afff+dirty"
+ },
+ "datasets_listed": 22,
+ "datasets_complete_primary": [
+  "AudioMNIST",
+  "AudioMNIST-DS",
+  "CornellWhaleChallenge",
+  "CrowdSourced",
+  "DREAMERA",
+  "DREAMERV",
+  "FruitFlies",
+  "InsectSound",
+  "LakeIce",
+  "LenDB",
+  "MosquitoSound",
+  "S2Agri-10pc-17",
+  "S2Agri-10pc-34",
+  "S2Agri-17",
+  "S2Agri-34",
+  "STEW",
+  "TimeSen2Crop",
+  "Tiselac",
+  "Traffic",
+  "USCActivity",
+  "WISDM2",
+  "WhaleSounds"
+ ],
+ "datasets_complete_new": [
+  "AudioMNIST",
+  "AudioMNIST-DS",
+  "CornellWhaleChallenge",
+  "CrowdSourced",
+  "DREAMERA",
+  "DREAMERV",
+  "FruitFlies",
+  "InsectSound",
+  "LakeIce",
+  "LenDB",
+  "MosquitoSound",
+  "S2Agri-10pc-17",
+  "S2Agri-10pc-34",
+  "S2Agri-17",
+  "S2Agri-34",
+  "STEW",
+  "TimeSen2Crop",
+  "Tiselac",
+  "Traffic",
+  "USCActivity",
+  "WISDM2",
+  "WhaleSounds"
+ ],
+ "not_complete_primary": [],
+ "positive_control_detected": {
+  "5": true,
+  "20": true
+ },
+ "M1_confirmatory": true,
+ "M1_holds": false,
+ "M1_holds_A17_2": false
+}

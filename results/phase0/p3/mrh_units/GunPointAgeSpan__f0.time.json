@@ -1,0 +1,1 @@
+{"key": "GunPointAgeSpan__f0", "dataset": "GunPointAgeSpan", "wall_s": 2.1420776322484016, "cpu_s": 2.1123573439999745, "n_pool": 75, "n_eval": 316, "width": 54760, "raw_width": 54848, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,1 @@
+{"key": "GunPointOldVersusYoung__f0", "dataset": "GunPointOldVersusYoung", "wall_s": 2.1014318726956844, "cpu_s": 2.0711651880001227, "n_pool": 72, "n_eval": 315, "width": 54749, "raw_width": 54848, "n_nonfinite_imputed": 0, "rows": 80}

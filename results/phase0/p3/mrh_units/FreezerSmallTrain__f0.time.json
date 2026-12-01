@@ -1,0 +1,1 @@
+{"key": "FreezerSmallTrain__f0", "dataset": "FreezerSmallTrain", "wall_s": 12.618384912610054, "cpu_s": 12.485362832999954, "n_pool": 27, "n_eval": 2850, "width": 54753, "raw_width": 55872, "n_nonfinite_imputed": 0, "rows": 80}

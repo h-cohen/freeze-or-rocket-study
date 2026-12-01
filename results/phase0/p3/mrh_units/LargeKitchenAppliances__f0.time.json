@@ -1,0 +1,1 @@
+{"key": "LargeKitchenAppliances__f0", "dataset": "LargeKitchenAppliances", "wall_s": 3.807711984962225, "cpu_s": 3.7596327410001322, "n_pool": 129, "n_eval": 375, "width": 56895, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}

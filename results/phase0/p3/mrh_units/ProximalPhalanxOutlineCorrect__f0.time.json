@@ -1,0 +1,1 @@
+{"key": "ProximalPhalanxOutlineCorrect__f0", "dataset": "ProximalPhalanxOutlineCorrect", "wall_s": 3.932146407663822, "cpu_s": 3.8599730449998333, "n_pool": 91, "n_eval": 291, "width": 53183, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

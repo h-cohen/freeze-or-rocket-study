@@ -1,0 +1,1 @@
+{"dataset": "KeplerLightCurves", "wall_s": 512.634, "parent_cpu_s": 2088.772, "worker_cpu_s": 175.563, "gpu_s": 72.672, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

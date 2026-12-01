@@ -1,0 +1,1 @@
+{"dataset": "FloodModeling3_disc", "wall_s": 260.441, "parent_cpu_s": 145.092, "worker_cpu_s": 160.189, "gpu_s": 32.453, "rows": {"units": 1010, "baselines": 60, "fusion": 400, "b": 10}}

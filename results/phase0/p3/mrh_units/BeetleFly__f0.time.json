@@ -1,0 +1,1 @@
+{"key": "BeetleFly__f0", "dataset": "BeetleFly", "wall_s": 0.6267549470067024, "cpu_s": 0.6252048079999994, "n_pool": 20, "n_eval": 20, "width": 55808, "raw_width": 55872, "n_nonfinite_imputed": 0, "rows": 80}

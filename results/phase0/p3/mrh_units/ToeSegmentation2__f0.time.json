@@ -1,0 +1,1 @@
+{"key": "ToeSegmentation2__f0", "dataset": "ToeSegmentation2", "wall_s": 0.8026102371513844, "cpu_s": 0.784088064000116, "n_pool": 35, "n_eval": 130, "width": 55866, "raw_width": 55872, "n_nonfinite_imputed": 0, "rows": 80}

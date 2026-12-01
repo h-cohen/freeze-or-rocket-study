@@ -1,0 +1,1 @@
+{"key": "DistalPhalanxOutlineCorrect__f0", "dataset": "DistalPhalanxOutlineCorrect", "wall_s": 5.162546832114458, "cpu_s": 5.115679509999836, "n_pool": 88, "n_eval": 276, "width": 53679, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

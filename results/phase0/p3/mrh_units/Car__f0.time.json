@@ -1,0 +1,1 @@
+{"key": "Car__f0", "dataset": "Car", "wall_s": 1.6645472012460232, "cpu_s": 1.5035325080000028, "n_pool": 60, "n_eval": 60, "width": 56475, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}

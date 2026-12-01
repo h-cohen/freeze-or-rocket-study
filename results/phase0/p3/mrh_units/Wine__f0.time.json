@@ -1,0 +1,1 @@
+{"key": "Wine__f0", "dataset": "Wine", "wall_s": 0.6271563917398453, "cpu_s": 0.6248212789998888, "n_pool": 50, "n_eval": 54, "width": 49795, "raw_width": 54848, "n_nonfinite_imputed": 0, "rows": 80}

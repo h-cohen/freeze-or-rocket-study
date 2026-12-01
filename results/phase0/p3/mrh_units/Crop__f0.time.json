@@ -1,0 +1,1 @@
+{"key": "Crop__f0", "dataset": "Crop", "wall_s": 1026.919246584177, "cpu_s": 1020.1687823489999, "n_pool": 1109, "n_eval": 16800, "width": 52800, "raw_width": 52800, "n_nonfinite_imputed": 0, "rows": 80}

@@ -1,0 +1,4 @@
+dataset,n_subjects,n_folds,n_probe_classes_union,chance_macro_f1_uniform,chance_100_over_K,n_eval_windows_pooled,classes_dropped_per_fold,dropped,window_split_classes_dropped_per_fold
+capture24,50,5,6,13.180979434162118,16.666666666666668,19492,"[0, 1, 0, 0, 0]","[{'class': 0, 'n_fit': 147, 'n_eval': 0, 'reason': 'eval==0'}]","[0, 0, 0, 0, 0]"
+hhar,9,3,6,16.617112544001607,16.666666666666668,4560,"[0, 0, 0]",[],"[0, 0, 0, 0, 0]"
+pamap2,8,4,12,7.392389886551045,8.333333333333334,3035,"[0, 1, 1, 0]","[{'class': 24, 'n_fit': 8, 'n_eval': 0, 'reason': 'eval==0'}, {'class': 24, 'n_fit': 3, 'n_eval': 5, 'reason': 'fit<5'}]","[1, 0, 0, 0, 0]"

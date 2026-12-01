@@ -1,0 +1,1 @@
+{"key": "SwedishLeaf__f0", "dataset": "SwedishLeaf", "wall_s": 7.895143780857325, "cpu_s": 7.833341816000029, "n_pool": 402, "n_eval": 625, "width": 53809, "raw_width": 53824, "n_nonfinite_imputed": 0, "rows": 80}

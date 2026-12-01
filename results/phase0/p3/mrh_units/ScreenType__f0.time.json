@@ -1,0 +1,1 @@
+{"key": "ScreenType__f0", "dataset": "ScreenType", "wall_s": 3.9181369692087173, "cpu_s": 3.857148000000052, "n_pool": 129, "n_eval": 375, "width": 56896, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}

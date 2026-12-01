@@ -1,0 +1,1 @@
+{"key": "EthanolLevel__f0", "dataset": "EthanolLevel", "wall_s": 5.447197802364826, "cpu_s": 5.377040636999936, "n_pool": 171, "n_eval": 500, "width": 57401, "raw_width": 57920, "n_nonfinite_imputed": 0, "rows": 80}

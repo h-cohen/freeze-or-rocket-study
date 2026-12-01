@@ -1,0 +1,1 @@
+{"key": "MixedShapesSmallTrain__f0", "dataset": "MixedShapesSmallTrain", "wall_s": 13.15972113609314, "cpu_s": 13.025376994999988, "n_pool": 97, "n_eval": 2425, "width": 56865, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}

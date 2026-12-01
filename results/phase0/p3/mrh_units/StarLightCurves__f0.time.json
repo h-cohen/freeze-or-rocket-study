@@ -1,0 +1,1 @@
+{"key": "StarLightCurves__f0", "dataset": "StarLightCurves", "wall_s": 51.225241988897324, "cpu_s": 50.64872785600005, "n_pool": 138, "n_eval": 8236, "width": 56847, "raw_width": 56896, "n_nonfinite_imputed": 0, "rows": 80}
