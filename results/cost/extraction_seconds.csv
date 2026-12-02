@@ -1,0 +1,865 @@
+dataset,method,n_series,seconds,source
+ACSF1,MiniRocket,200,3.046273708343506,logged
+ACSF1,Mantis-8M,200,1.3001601696014404,logged
+ACSF1,Mantis+,200,0.17003560066223145,logged
+ACSF1,MantisV2,200,0.2636117935180664,logged
+ACSF1,Chronos-2,200,0.9899535179138184,logged
+ACSF1,TimesFM-2.5-200M,200,0.8492732048034668,logged
+ACSF1,Toto-Open-Base-1.0,200,0.8463032245635986,logged
+ArrowHead,MiniRocket,211,0.11994719505310059,logged
+ArrowHead,Mantis-8M,211,0.092010498046875,logged
+ArrowHead,Mantis+,211,0.06818413734436035,logged
+ArrowHead,MantisV2,211,0.06340217590332031,logged
+ArrowHead,Chronos-2,211,0.23641395568847656,logged
+ArrowHead,TimesFM-2.5-200M,211,0.23130321502685547,logged
+ArrowHead,Toto-Open-Base-1.0,211,0.07238531112670898,logged
+BME,MiniRocket,180,0.10053277015686035,logged
+BME,Mantis-8M,180,0.053922414779663086,logged
+BME,Mantis+,180,0.06099247932434082,logged
+BME,MantisV2,180,0.05646109580993652,logged
+BME,Chronos-2,180,0.1674032211303711,logged
+BME,TimesFM-2.5-200M,180,0.06900405883789062,logged
+BME,Toto-Open-Base-1.0,180,0.15340447425842285,logged
+Beef,MiniRocket,60,0.1257474422454834,logged
+Beef,Mantis-8M,60,0.06693601608276367,logged
+Beef,Mantis+,60,0.049688100814819336,logged
+Beef,MantisV2,60,0.07003641128540039,logged
+Beef,Chronos-2,60,0.1206815242767334,logged
+Beef,TimesFM-2.5-200M,60,0.09081196784973145,logged
+Beef,Toto-Open-Base-1.0,60,0.06429409980773926,logged
+BeetleFly,MiniRocket,40,0.1458909511566162,logged
+BeetleFly,Mantis-8M,40,0.059693098068237305,logged
+BeetleFly,Mantis+,40,0.07674646377563477,logged
+BeetleFly,MantisV2,40,0.07145237922668457,logged
+BeetleFly,Chronos-2,40,0.09478068351745605,logged
+BeetleFly,TimesFM-2.5-200M,40,0.07685494422912598,logged
+BeetleFly,Toto-Open-Base-1.0,40,0.07480049133300781,logged
+BirdChicken,MiniRocket,40,0.1268458366394043,logged
+BirdChicken,Mantis-8M,40,0.09748029708862305,logged
+BirdChicken,Mantis+,40,0.05101156234741211,logged
+BirdChicken,MantisV2,40,0.051000356674194336,logged
+BirdChicken,Chronos-2,40,0.08488941192626953,logged
+BirdChicken,TimesFM-2.5-200M,40,0.10173463821411133,logged
+BirdChicken,Toto-Open-Base-1.0,40,0.08879876136779785,logged
+CBF,MiniRocket,930,0.16449832916259766,logged
+CBF,Mantis-8M,930,0.1925663948059082,logged
+CBF,Mantis+,930,0.17224836349487305,logged
+CBF,MantisV2,930,0.16282033920288086,logged
+CBF,Chronos-2,930,0.5836236476898193,logged
+CBF,TimesFM-2.5-200M,930,0.39617204666137695,logged
+CBF,Toto-Open-Base-1.0,930,0.3188176155090332,logged
+Car,MiniRocket,120,0.1604785919189453,logged
+Car,Mantis-8M,120,0.06091189384460449,logged
+Car,Mantis+,120,0.06460118293762207,logged
+Car,MantisV2,120,0.07671356201171875,logged
+Car,Chronos-2,120,0.21543502807617188,logged
+Car,TimesFM-2.5-200M,120,0.19560956954956055,logged
+Car,Toto-Open-Base-1.0,120,0.12723278999328613,logged
+Chinatown,MiniRocket,363,0.062101125717163086,logged
+Chinatown,Mantis-8M,363,0.1269519329071045,logged
+Chinatown,Mantis+,363,0.08594870567321777,logged
+Chinatown,MantisV2,363,0.08124184608459473,logged
+Chinatown,Chronos-2,363,0.3509533405303955,logged
+Chinatown,TimesFM-2.5-200M,363,0.2088017463684082,logged
+Chinatown,Toto-Open-Base-1.0,363,0.14369583129882812,logged
+ChlorineConcentration,MiniRocket,4307,0.683234691619873,logged
+ChlorineConcentration,Mantis-8M,4307,1.05419921875,logged
+ChlorineConcentration,Mantis+,4307,1.1409616470336914,logged
+ChlorineConcentration,MantisV2,4307,0.6971390247344971,logged
+ChlorineConcentration,Chronos-2,4307,3.5233147144317627,logged
+ChlorineConcentration,TimesFM-2.5-200M,4307,2.845386028289795,logged
+ChlorineConcentration,Toto-Open-Base-1.0,4307,1.775965929031372,logged
+CinCECGTorso,MiniRocket,1420,1.6013126373291016,logged
+CinCECGTorso,Mantis-8M,1420,1.0065186023712158,logged
+CinCECGTorso,Mantis+,1420,1.045583963394165,logged
+CinCECGTorso,MantisV2,1420,0.8641541004180908,logged
+CinCECGTorso,Chronos-2,1420,2.248530387878418,logged
+CinCECGTorso,TimesFM-2.5-200M,1420,1.6627845764160156,logged
+CinCECGTorso,Toto-Open-Base-1.0,1420,1.250115156173706,logged
+Coffee,MiniRocket,56,0.10850811004638672,logged
+Coffee,Mantis-8M,56,0.0411992073059082,logged
+Coffee,Mantis+,56,0.044539451599121094,logged
+Coffee,MantisV2,56,0.04633903503417969,logged
+Coffee,Chronos-2,56,0.11544203758239746,logged
+Coffee,TimesFM-2.5-200M,56,0.08733510971069336,logged
+Coffee,Toto-Open-Base-1.0,56,0.06112074851989746,logged
+Computers,MiniRocket,500,0.35866427421569824,logged
+Computers,Mantis-8M,500,0.18150854110717773,logged
+Computers,Mantis+,500,0.2071692943572998,logged
+Computers,MantisV2,500,0.17621517181396484,logged
+Computers,Chronos-2,500,0.7908170223236084,logged
+Computers,TimesFM-2.5-200M,500,0.6456270217895508,logged
+Computers,Toto-Open-Base-1.0,500,0.3410801887512207,logged
+CricketX,MiniRocket,780,0.25241899490356445,logged
+CricketX,Mantis-8M,780,0.18970417976379395,logged
+CricketX,Mantis+,780,0.38687801361083984,logged
+CricketX,MantisV2,780,0.40817832946777344,logged
+CricketX,Chronos-2,780,0.8735947608947754,logged
+CricketX,TimesFM-2.5-200M,780,0.8192739486694336,logged
+CricketX,Toto-Open-Base-1.0,780,0.9845812320709229,logged
+CricketY,MiniRocket,780,0.23572444915771484,logged
+CricketY,Mantis-8M,780,0.193389892578125,logged
+CricketY,Mantis+,780,0.38727807998657227,logged
+CricketY,MantisV2,780,0.2002243995666504,logged
+CricketY,Chronos-2,780,0.8211460113525391,logged
+CricketY,TimesFM-2.5-200M,780,0.7095339298248291,logged
+CricketY,Toto-Open-Base-1.0,780,0.7573492527008057,logged
+CricketZ,MiniRocket,780,0.23053646087646484,logged
+CricketZ,Mantis-8M,780,0.19224238395690918,logged
+CricketZ,Mantis+,780,0.20370268821716309,logged
+CricketZ,MantisV2,780,0.2301173210144043,logged
+CricketZ,Chronos-2,780,0.8785436153411865,logged
+CricketZ,TimesFM-2.5-200M,780,0.9830832481384277,logged
+CricketZ,Toto-Open-Base-1.0,780,0.8897981643676758,logged
+Crop,MiniRocket,24000,1.8237154483795166,logged
+Crop,Mantis-8M,24000,3.3080527782440186,logged
+Crop,Mantis+,24000,3.1391360759735107,logged
+Crop,MantisV2,24000,2.9495418071746826,logged
+Crop,Chronos-2,24000,16.196738958358765,logged
+Crop,TimesFM-2.5-200M,24000,9.017104625701904,logged
+Crop,Toto-Open-Base-1.0,24000,11.687382698059082,logged
+DistalPhalanxOutlineAgeGroup,MiniRocket,539,0.08514690399169922,logged
+DistalPhalanxOutlineAgeGroup,Mantis-8M,539,0.12148332595825195,logged
+DistalPhalanxOutlineAgeGroup,Mantis+,539,0.12358736991882324,logged
+DistalPhalanxOutlineAgeGroup,MantisV2,539,0.11375570297241211,logged
+DistalPhalanxOutlineAgeGroup,Chronos-2,539,0.46337103843688965,logged
+DistalPhalanxOutlineAgeGroup,TimesFM-2.5-200M,539,0.25186610221862793,logged
+DistalPhalanxOutlineAgeGroup,Toto-Open-Base-1.0,539,0.20996403694152832,logged
+DistalPhalanxOutlineCorrect,MiniRocket,876,0.12053060531616211,logged
+DistalPhalanxOutlineCorrect,Mantis-8M,876,0.14990949630737305,logged
+DistalPhalanxOutlineCorrect,Mantis+,876,0.15921807289123535,logged
+DistalPhalanxOutlineCorrect,MantisV2,876,0.14954209327697754,logged
+DistalPhalanxOutlineCorrect,Chronos-2,876,0.5025625228881836,logged
+DistalPhalanxOutlineCorrect,TimesFM-2.5-200M,876,0.3590075969696045,logged
+DistalPhalanxOutlineCorrect,Toto-Open-Base-1.0,876,0.2271130084991455,logged
+DistalPhalanxTW,MiniRocket,539,0.08410072326660156,logged
+DistalPhalanxTW,Mantis-8M,539,0.1159219741821289,logged
+DistalPhalanxTW,Mantis+,539,0.10850262641906738,logged
+DistalPhalanxTW,MantisV2,539,0.11110210418701172,logged
+DistalPhalanxTW,Chronos-2,539,0.4141662120819092,logged
+DistalPhalanxTW,TimesFM-2.5-200M,539,0.3058948516845703,logged
+DistalPhalanxTW,Toto-Open-Base-1.0,539,0.19226479530334473,logged
+ECG200,MiniRocket,200,0.06394505500793457,logged
+ECG200,Mantis-8M,200,0.0716695785522461,logged
+ECG200,Mantis+,200,0.05477094650268555,logged
+ECG200,MantisV2,200,0.05915021896362305,logged
+ECG200,Chronos-2,200,0.1440870761871338,logged
+ECG200,TimesFM-2.5-200M,200,0.08276724815368652,logged
+ECG200,Toto-Open-Base-1.0,200,0.07034039497375488,logged
+ECGFiveDays,MiniRocket,884,0.14338135719299316,logged
+ECGFiveDays,Mantis-8M,884,0.16620588302612305,logged
+ECGFiveDays,Mantis+,884,0.17822790145874023,logged
+ECGFiveDays,MantisV2,884,0.15502667427062988,logged
+ECGFiveDays,Chronos-2,884,0.6161079406738281,logged
+ECGFiveDays,TimesFM-2.5-200M,884,0.5828955173492432,logged
+ECGFiveDays,Toto-Open-Base-1.0,884,0.30455970764160156,logged
+EOGHorizontalSignal,MiniRocket,724,0.7016584873199463,logged
+EOGHorizontalSignal,Mantis-8M,724,0.3695089817047119,logged
+EOGHorizontalSignal,Mantis+,724,0.36930370330810547,logged
+EOGHorizontalSignal,MantisV2,724,0.31728506088256836,logged
+EOGHorizontalSignal,Chronos-2,724,1.171534776687622,logged
+EOGHorizontalSignal,TimesFM-2.5-200M,724,0.9841012954711914,logged
+EOGHorizontalSignal,Toto-Open-Base-1.0,724,0.4945545196533203,logged
+EOGVerticalSignal,MiniRocket,724,0.7242763042449951,logged
+EOGVerticalSignal,Mantis-8M,724,0.36883997917175293,logged
+EOGVerticalSignal,Mantis+,724,0.3774607181549072,logged
+EOGVerticalSignal,MantisV2,724,0.3343021869659424,logged
+EOGVerticalSignal,Chronos-2,724,1.0991225242614746,logged
+EOGVerticalSignal,TimesFM-2.5-200M,724,0.8382542133331299,logged
+EOGVerticalSignal,Toto-Open-Base-1.0,724,0.5475738048553467,logged
+Earthquakes,MiniRocket,461,0.35611391067504883,logged
+Earthquakes,Mantis-8M,461,0.16581511497497559,logged
+Earthquakes,Mantis+,461,0.1676468849182129,logged
+Earthquakes,MantisV2,461,0.14049172401428223,logged
+Earthquakes,Chronos-2,461,0.7288603782653809,logged
+Earthquakes,TimesFM-2.5-200M,461,0.5027947425842285,logged
+Earthquakes,Toto-Open-Base-1.0,461,0.2512071132659912,logged
+ElectricDevices,MiniRocket,16637,2.322366237640381,logged
+ElectricDevices,Mantis-8M,16637,2.660653829574585,logged
+ElectricDevices,Mantis+,16637,2.50795578956604,logged
+ElectricDevices,MantisV2,16637,2.201188325881958,logged
+ElectricDevices,Chronos-2,16637,10.059938192367554,logged
+ElectricDevices,TimesFM-2.5-200M,16637,7.7644641399383545,logged
+ElectricDevices,Toto-Open-Base-1.0,16637,7.601596117019653,logged
+EthanolLevel,MiniRocket,1004,1.228928804397583,logged
+EthanolLevel,Mantis-8M,1004,0.627208948135376,logged
+EthanolLevel,Mantis+,1004,1.0917177200317383,logged
+EthanolLevel,MantisV2,1004,0.6638340950012207,logged
+EthanolLevel,Chronos-2,1004,1.6679205894470215,logged
+EthanolLevel,TimesFM-2.5-200M,1004,1.399890661239624,logged
+EthanolLevel,Toto-Open-Base-1.0,1004,0.9497084617614746,logged
+FaceAll,MiniRocket,2250,0.42975521087646484,logged
+FaceAll,Mantis-8M,2250,0.3768727779388428,logged
+FaceAll,Mantis+,2250,0.3884451389312744,logged
+FaceAll,MantisV2,2250,0.4117863178253174,logged
+FaceAll,Chronos-2,2250,1.78090500831604,logged
+FaceAll,TimesFM-2.5-200M,2250,1.5005302429199219,logged
+FaceAll,Toto-Open-Base-1.0,2250,0.8808856010437012,logged
+Fish,MiniRocket,350,0.23316192626953125,logged
+Fish,Mantis-8M,350,0.14109063148498535,logged
+Fish,Mantis+,350,0.11365389823913574,logged
+Fish,MantisV2,350,0.19375920295715332,logged
+Fish,Chronos-2,350,0.5423593521118164,logged
+Fish,TimesFM-2.5-200M,350,0.5374865531921387,logged
+Fish,Toto-Open-Base-1.0,350,0.5261425971984863,logged
+FordA,MiniRocket,4921,1.7851159572601318,logged
+FordA,Mantis-8M,4921,1.4490704536437988,logged
+FordA,Mantis+,4921,1.5347800254821777,logged
+FordA,MantisV2,4921,1.3784937858581543,logged
+FordA,Chronos-2,4921,7.715994834899902,logged
+FordA,TimesFM-2.5-200M,4921,7.239392995834351,logged
+FordA,Toto-Open-Base-1.0,4921,4.985011100769043,logged
+FordB,MiniRocket,4446,1.5393695831298828,logged
+FordB,Mantis-8M,4446,1.51129150390625,logged
+FordB,Mantis+,4446,1.4271869659423828,logged
+FordB,MantisV2,4446,1.2270545959472656,logged
+FordB,Chronos-2,4446,6.686483144760132,logged
+FordB,TimesFM-2.5-200M,4446,6.493992567062378,logged
+FordB,Toto-Open-Base-1.0,4446,5.002171993255615,logged
+FreezerRegularTrain,MiniRocket,3000,0.7037637233734131,logged
+FreezerRegularTrain,Mantis-8M,3000,0.7286217212677002,logged
+FreezerRegularTrain,Mantis+,3000,0.7689590454101562,logged
+FreezerRegularTrain,MantisV2,3000,0.6042802333831787,logged
+FreezerRegularTrain,Chronos-2,3000,3.0212228298187256,logged
+FreezerRegularTrain,TimesFM-2.5-200M,3000,3.282087802886963,logged
+FreezerRegularTrain,Toto-Open-Base-1.0,3000,2.926166534423828,logged
+FreezerSmallTrain,MiniRocket,2878,0.8658745288848877,logged
+FreezerSmallTrain,Mantis-8M,2878,0.6119270324707031,logged
+FreezerSmallTrain,Mantis+,2878,0.6169700622558594,logged
+FreezerSmallTrain,MantisV2,2878,0.6582686901092529,logged
+FreezerSmallTrain,Chronos-2,2878,3.338240385055542,logged
+FreezerSmallTrain,TimesFM-2.5-200M,2878,3.033376932144165,logged
+FreezerSmallTrain,Toto-Open-Base-1.0,2878,2.6609628200531006,logged
+GunPoint,MiniRocket,200,0.08752799034118652,logged
+GunPoint,Mantis-8M,200,0.08266234397888184,logged
+GunPoint,Mantis+,200,0.06993269920349121,logged
+GunPoint,MantisV2,200,0.05911612510681152,logged
+GunPoint,Chronos-2,200,0.1503896713256836,logged
+GunPoint,TimesFM-2.5-200M,200,0.08782482147216797,logged
+GunPoint,Toto-Open-Base-1.0,200,0.07021856307983398,logged
+GunPointAgeSpan,MiniRocket,451,0.12233829498291016,logged
+GunPointAgeSpan,Mantis-8M,451,0.1682300567626953,logged
+GunPointAgeSpan,Mantis+,451,0.09913802146911621,logged
+GunPointAgeSpan,MantisV2,451,0.0984804630279541,logged
+GunPointAgeSpan,Chronos-2,451,0.37534284591674805,logged
+GunPointAgeSpan,TimesFM-2.5-200M,451,0.27622365951538086,logged
+GunPointAgeSpan,Toto-Open-Base-1.0,451,0.17951154708862305,logged
+GunPointMaleVersusFemale,MiniRocket,451,0.12600231170654297,logged
+GunPointMaleVersusFemale,Mantis-8M,451,0.1766681671142578,logged
+GunPointMaleVersusFemale,Mantis+,451,0.10887789726257324,logged
+GunPointMaleVersusFemale,MantisV2,451,0.09945511817932129,logged
+GunPointMaleVersusFemale,Chronos-2,451,0.32353973388671875,logged
+GunPointMaleVersusFemale,TimesFM-2.5-200M,451,0.2723264694213867,logged
+GunPointMaleVersusFemale,Toto-Open-Base-1.0,451,0.19441556930541992,logged
+GunPointOldVersusYoung,MiniRocket,451,0.1133127212524414,logged
+GunPointOldVersusYoung,Mantis-8M,451,0.11837601661682129,logged
+GunPointOldVersusYoung,Mantis+,451,0.09593915939331055,logged
+GunPointOldVersusYoung,MantisV2,451,0.09410881996154785,logged
+GunPointOldVersusYoung,Chronos-2,451,0.38519954681396484,logged
+GunPointOldVersusYoung,TimesFM-2.5-200M,451,0.26574206352233887,logged
+GunPointOldVersusYoung,Toto-Open-Base-1.0,451,0.1828296184539795,logged
+Ham,MiniRocket,214,0.16106224060058594,logged
+Ham,Mantis-8M,214,0.08012032508850098,logged
+Ham,Mantis+,214,0.09900617599487305,logged
+Ham,MantisV2,214,0.08147740364074707,logged
+Ham,Chronos-2,214,0.2938070297241211,logged
+Ham,TimesFM-2.5-200M,214,0.2705118656158447,logged
+Ham,Toto-Open-Base-1.0,214,0.28147268295288086,logged
+HandOutlines,MiniRocket,1370,2.6483919620513916,logged
+HandOutlines,Mantis-8M,1370,2.027104616165161,logged
+HandOutlines,Mantis+,1370,1.449199914932251,logged
+HandOutlines,MantisV2,1370,1.3588886260986328,logged
+HandOutlines,Chronos-2,1370,2.3752853870391846,logged
+HandOutlines,TimesFM-2.5-200M,1370,1.8745386600494385,logged
+HandOutlines,Toto-Open-Base-1.0,1370,1.1252562999725342,logged
+Haptics,MiniRocket,463,0.4761042594909668,logged
+Haptics,Mantis-8M,463,0.35845279693603516,logged
+Haptics,Mantis+,463,0.23749923706054688,logged
+Haptics,MantisV2,463,0.2667052745819092,logged
+Haptics,Chronos-2,463,0.7036778926849365,logged
+Haptics,TimesFM-2.5-200M,463,0.671950101852417,logged
+Haptics,Toto-Open-Base-1.0,463,0.43573665618896484,logged
+Herring,MiniRocket,128,0.15000224113464355,logged
+Herring,Mantis-8M,128,0.059256553649902344,logged
+Herring,Mantis+,128,0.06832122802734375,logged
+Herring,MantisV2,128,0.07243084907531738,logged
+Herring,Chronos-2,128,0.2034156322479248,logged
+Herring,TimesFM-2.5-200M,128,0.16302871704101562,logged
+Herring,Toto-Open-Base-1.0,128,0.0724947452545166,logged
+HouseTwenty,MiniRocket,159,0.490917444229126,logged
+HouseTwenty,Mantis-8M,159,0.21750402450561523,logged
+HouseTwenty,Mantis+,159,0.1421489715576172,logged
+HouseTwenty,MantisV2,159,0.15555477142333984,logged
+HouseTwenty,Chronos-2,159,0.24292492866516113,logged
+HouseTwenty,TimesFM-2.5-200M,159,0.17827200889587402,logged
+HouseTwenty,Toto-Open-Base-1.0,159,0.14034318923950195,logged
+InlineSkate,MiniRocket,650,0.9608144760131836,logged
+InlineSkate,Mantis-8M,650,0.787339448928833,logged
+InlineSkate,Mantis+,650,0.5954205989837646,logged
+InlineSkate,MantisV2,650,0.5579793453216553,logged
+InlineSkate,Chronos-2,650,1.0264270305633545,logged
+InlineSkate,TimesFM-2.5-200M,650,0.8376624584197998,logged
+InlineSkate,Toto-Open-Base-1.0,650,0.6021735668182373,logged
+InsectEPGRegularTrain,MiniRocket,311,0.2442460060119629,logged
+InsectEPGRegularTrain,Mantis-8M,311,0.23194122314453125,logged
+InsectEPGRegularTrain,Mantis+,311,0.12255644798278809,logged
+InsectEPGRegularTrain,MantisV2,311,0.12780451774597168,logged
+InsectEPGRegularTrain,Chronos-2,311,0.467618465423584,logged
+InsectEPGRegularTrain,TimesFM-2.5-200M,311,0.4401206970214844,logged
+InsectEPGRegularTrain,Toto-Open-Base-1.0,311,0.19348835945129395,logged
+InsectWingbeatSound,MiniRocket,2200,0.5739352703094482,logged
+InsectWingbeatSound,Mantis-8M,2200,0.5406684875488281,logged
+InsectWingbeatSound,Mantis+,2200,0.5241823196411133,logged
+InsectWingbeatSound,MantisV2,2200,0.532618522644043,logged
+InsectWingbeatSound,Chronos-2,2200,2.068875312805176,logged
+InsectWingbeatSound,TimesFM-2.5-200M,2200,1.5305094718933105,logged
+InsectWingbeatSound,Toto-Open-Base-1.0,2200,0.8691208362579346,logged
+ItalyPowerDemand,MiniRocket,1096,0.12276577949523926,logged
+ItalyPowerDemand,Mantis-8M,1096,0.16060972213745117,logged
+ItalyPowerDemand,Mantis+,1096,0.1871654987335205,logged
+ItalyPowerDemand,MantisV2,1096,0.15714383125305176,logged
+ItalyPowerDemand,Chronos-2,1096,0.753443717956543,logged
+ItalyPowerDemand,TimesFM-2.5-200M,1096,0.3860344886779785,logged
+ItalyPowerDemand,Toto-Open-Base-1.0,1096,0.5427067279815674,logged
+LargeKitchenAppliances,MiniRocket,750,0.46738553047180176,logged
+LargeKitchenAppliances,Mantis-8M,750,0.2634611129760742,logged
+LargeKitchenAppliances,Mantis+,750,0.3251304626464844,logged
+LargeKitchenAppliances,MantisV2,750,0.2701606750488281,logged
+LargeKitchenAppliances,Chronos-2,750,1.2153065204620361,logged
+LargeKitchenAppliances,TimesFM-2.5-200M,750,0.9469161033630371,logged
+LargeKitchenAppliances,Toto-Open-Base-1.0,750,0.4911963939666748,logged
+Lightning2,MiniRocket,121,0.18854784965515137,logged
+Lightning2,Mantis-8M,121,0.09232974052429199,logged
+Lightning2,Mantis+,121,0.07347965240478516,logged
+Lightning2,MantisV2,121,0.09621310234069824,logged
+Lightning2,Chronos-2,121,0.19797897338867188,logged
+Lightning2,TimesFM-2.5-200M,121,0.1328415870666504,logged
+Lightning2,Toto-Open-Base-1.0,121,0.06890034675598145,logged
+Lightning7,MiniRocket,143,0.11723613739013672,logged
+Lightning7,Mantis-8M,143,0.06437563896179199,logged
+Lightning7,Mantis+,143,0.06283903121948242,logged
+Lightning7,MantisV2,143,0.07475733757019043,logged
+Lightning7,Chronos-2,143,0.19317913055419922,logged
+Lightning7,TimesFM-2.5-200M,143,0.16312241554260254,logged
+Lightning7,Toto-Open-Base-1.0,143,0.13948822021484375,logged
+Meat,MiniRocket,120,0.13286304473876953,logged
+Meat,Mantis-8M,120,0.07744646072387695,logged
+Meat,Mantis+,120,0.0822148323059082,logged
+Meat,MantisV2,120,0.06665658950805664,logged
+Meat,Chronos-2,120,0.1905672550201416,logged
+Meat,TimesFM-2.5-200M,120,0.1826326847076416,logged
+Meat,Toto-Open-Base-1.0,120,0.059075355529785156,logged
+MedicalImages,MiniRocket,1141,0.21615839004516602,logged
+MedicalImages,Mantis-8M,1141,0.2605099678039551,logged
+MedicalImages,Mantis+,1141,0.21497344970703125,logged
+MedicalImages,MantisV2,1141,0.2165241241455078,logged
+MedicalImages,Chronos-2,1141,0.6879732608795166,logged
+MedicalImages,TimesFM-2.5-200M,1141,0.6097803115844727,logged
+MedicalImages,Toto-Open-Base-1.0,1141,0.3299906253814697,logged
+MiddlePhalanxOutlineAgeGroup,MiniRocket,554,0.09298324584960938,logged
+MiddlePhalanxOutlineAgeGroup,Mantis-8M,554,0.12743902206420898,logged
+MiddlePhalanxOutlineAgeGroup,Mantis+,554,0.1271953582763672,logged
+MiddlePhalanxOutlineAgeGroup,MantisV2,554,0.2172403335571289,logged
+MiddlePhalanxOutlineAgeGroup,Chronos-2,554,0.30696654319763184,logged
+MiddlePhalanxOutlineAgeGroup,TimesFM-2.5-200M,554,0.35446929931640625,logged
+MiddlePhalanxOutlineAgeGroup,Toto-Open-Base-1.0,554,0.29288744926452637,logged
+MiddlePhalanxOutlineCorrect,MiniRocket,891,0.15759658813476562,logged
+MiddlePhalanxOutlineCorrect,Mantis-8M,891,0.18953752517700195,logged
+MiddlePhalanxOutlineCorrect,Mantis+,891,0.16847681999206543,logged
+MiddlePhalanxOutlineCorrect,MantisV2,891,0.21152687072753906,logged
+MiddlePhalanxOutlineCorrect,Chronos-2,891,0.583575963973999,logged
+MiddlePhalanxOutlineCorrect,TimesFM-2.5-200M,891,0.4828324317932129,logged
+MiddlePhalanxOutlineCorrect,Toto-Open-Base-1.0,891,0.473386287689209,logged
+MiddlePhalanxTW,MiniRocket,553,0.08353543281555176,logged
+MiddlePhalanxTW,Mantis-8M,553,0.10787749290466309,logged
+MiddlePhalanxTW,Mantis+,553,0.11852645874023438,logged
+MiddlePhalanxTW,MantisV2,553,0.1089622974395752,logged
+MiddlePhalanxTW,Chronos-2,553,0.6145968437194824,logged
+MiddlePhalanxTW,TimesFM-2.5-200M,553,0.27735161781311035,logged
+MiddlePhalanxTW,Toto-Open-Base-1.0,553,0.23533177375793457,logged
+MixedShapesRegularTrain,MiniRocket,2925,1.9566562175750732,logged
+MixedShapesRegularTrain,Mantis-8M,2925,1.1763265132904053,logged
+MixedShapesRegularTrain,Mantis+,2925,1.430931806564331,logged
+MixedShapesRegularTrain,MantisV2,2925,1.4294025897979736,logged
+MixedShapesRegularTrain,Chronos-2,2925,4.540212392807007,logged
+MixedShapesRegularTrain,TimesFM-2.5-200M,2925,3.9550349712371826,logged
+MixedShapesRegularTrain,Toto-Open-Base-1.0,2925,2.2805888652801514,logged
+MixedShapesSmallTrain,MiniRocket,2525,1.6865198612213135,logged
+MixedShapesSmallTrain,Mantis-8M,2525,1.0124824047088623,logged
+MixedShapesSmallTrain,Mantis+,2525,1.176995038986206,logged
+MixedShapesSmallTrain,MantisV2,2525,1.0971832275390625,logged
+MixedShapesSmallTrain,Chronos-2,2525,4.1860527992248535,logged
+MixedShapesSmallTrain,TimesFM-2.5-200M,2525,3.316134452819824,logged
+MixedShapesSmallTrain,Toto-Open-Base-1.0,2525,2.488513946533203,logged
+MoteStrain,MiniRocket,1272,0.14038944244384766,logged
+MoteStrain,Mantis-8M,1272,0.20932912826538086,logged
+MoteStrain,Mantis+,1272,0.21822643280029297,logged
+MoteStrain,MantisV2,1272,0.1821601390838623,logged
+MoteStrain,Chronos-2,1272,0.8762040138244629,logged
+MoteStrain,TimesFM-2.5-200M,1272,0.37923598289489746,logged
+MoteStrain,Toto-Open-Base-1.0,1272,0.38271069526672363,logged
+NonInvasiveFetalECGThorax1,MiniRocket,3765,1.8477766513824463,logged
+NonInvasiveFetalECGThorax1,Mantis-8M,3765,1.4315636157989502,logged
+NonInvasiveFetalECGThorax1,Mantis+,3765,1.3557686805725098,logged
+NonInvasiveFetalECGThorax1,MantisV2,3765,1.5374362468719482,logged
+NonInvasiveFetalECGThorax1,Chronos-2,3765,6.010582208633423,logged
+NonInvasiveFetalECGThorax1,TimesFM-2.5-200M,3765,4.34154748916626,logged
+NonInvasiveFetalECGThorax1,Toto-Open-Base-1.0,3765,2.999447822570801,logged
+NonInvasiveFetalECGThorax2,MiniRocket,3765,1.8474655151367188,logged
+NonInvasiveFetalECGThorax2,Mantis-8M,3765,1.5040063858032227,logged
+NonInvasiveFetalECGThorax2,Mantis+,3765,1.472020149230957,logged
+NonInvasiveFetalECGThorax2,MantisV2,3765,1.288343906402588,logged
+NonInvasiveFetalECGThorax2,Chronos-2,3765,5.923704624176025,logged
+NonInvasiveFetalECGThorax2,TimesFM-2.5-200M,3765,4.861824989318848,logged
+NonInvasiveFetalECGThorax2,Toto-Open-Base-1.0,3765,2.7408220767974854,logged
+OSULeaf,MiniRocket,442,0.23226094245910645,logged
+OSULeaf,Mantis-8M,442,0.16152191162109375,logged
+OSULeaf,Mantis+,442,0.13936567306518555,logged
+OSULeaf,MantisV2,442,0.13277292251586914,logged
+OSULeaf,Chronos-2,442,0.6489243507385254,logged
+OSULeaf,TimesFM-2.5-200M,442,0.6265003681182861,logged
+OSULeaf,Toto-Open-Base-1.0,442,0.3958008289337158,logged
+PhalangesOutlinesCorrect,MiniRocket,2658,0.2704465389251709,logged
+PhalangesOutlinesCorrect,Mantis-8M,2658,0.40949130058288574,logged
+PhalangesOutlinesCorrect,Mantis+,2658,0.40136051177978516,logged
+PhalangesOutlinesCorrect,MantisV2,2658,0.39913415908813477,logged
+PhalangesOutlinesCorrect,Chronos-2,2658,2.1344542503356934,logged
+PhalangesOutlinesCorrect,TimesFM-2.5-200M,2658,1.101754903793335,logged
+PhalangesOutlinesCorrect,Toto-Open-Base-1.0,2658,0.9681422710418701,logged
+Plane,MiniRocket,210,0.09188365936279297,logged
+Plane,Mantis-8M,210,0.08818840980529785,logged
+Plane,Mantis+,210,0.07466697692871094,logged
+Plane,MantisV2,210,0.06438589096069336,logged
+Plane,Chronos-2,210,0.16248703002929688,logged
+Plane,TimesFM-2.5-200M,210,0.14963150024414062,logged
+Plane,Toto-Open-Base-1.0,210,0.07423758506774902,logged
+PowerCons,MiniRocket,360,0.10550427436828613,logged
+PowerCons,Mantis-8M,360,0.1161184310913086,logged
+PowerCons,Mantis+,360,0.09508371353149414,logged
+PowerCons,MantisV2,360,0.15288186073303223,logged
+PowerCons,Chronos-2,360,0.27257275581359863,logged
+PowerCons,TimesFM-2.5-200M,360,0.26250123977661133,logged
+PowerCons,Toto-Open-Base-1.0,360,0.189072847366333,logged
+ProximalPhalanxOutlineAgeGroup,MiniRocket,605,0.08960437774658203,logged
+ProximalPhalanxOutlineAgeGroup,Mantis-8M,605,0.14782047271728516,logged
+ProximalPhalanxOutlineAgeGroup,Mantis+,605,0.11486935615539551,logged
+ProximalPhalanxOutlineAgeGroup,MantisV2,605,0.10528802871704102,logged
+ProximalPhalanxOutlineAgeGroup,Chronos-2,605,0.34725284576416016,logged
+ProximalPhalanxOutlineAgeGroup,TimesFM-2.5-200M,605,0.2744028568267822,logged
+ProximalPhalanxOutlineAgeGroup,Toto-Open-Base-1.0,605,0.2359602451324463,logged
+ProximalPhalanxOutlineCorrect,MiniRocket,891,0.09611964225769043,logged
+ProximalPhalanxOutlineCorrect,Mantis-8M,891,0.1951756477355957,logged
+ProximalPhalanxOutlineCorrect,Mantis+,891,0.17195987701416016,logged
+ProximalPhalanxOutlineCorrect,MantisV2,891,0.14284992218017578,logged
+ProximalPhalanxOutlineCorrect,Chronos-2,891,0.5491032600402832,logged
+ProximalPhalanxOutlineCorrect,TimesFM-2.5-200M,891,0.42549896240234375,logged
+ProximalPhalanxOutlineCorrect,Toto-Open-Base-1.0,891,0.32703232765197754,logged
+ProximalPhalanxTW,MiniRocket,605,0.08453583717346191,logged
+ProximalPhalanxTW,Mantis-8M,605,0.14553332328796387,logged
+ProximalPhalanxTW,Mantis+,605,0.16336894035339355,logged
+ProximalPhalanxTW,MantisV2,605,0.10461163520812988,logged
+ProximalPhalanxTW,Chronos-2,605,0.44223475456237793,logged
+ProximalPhalanxTW,TimesFM-2.5-200M,605,0.23331308364868164,logged
+ProximalPhalanxTW,Toto-Open-Base-1.0,605,0.24152135848999023,logged
+RefrigerationDevices,MiniRocket,750,0.4745950698852539,logged
+RefrigerationDevices,Mantis-8M,750,0.31565356254577637,logged
+RefrigerationDevices,Mantis+,750,0.2603456974029541,logged
+RefrigerationDevices,MantisV2,750,0.2621622085571289,logged
+RefrigerationDevices,Chronos-2,750,1.077057123184204,logged
+RefrigerationDevices,TimesFM-2.5-200M,750,0.9341421127319336,logged
+RefrigerationDevices,Toto-Open-Base-1.0,750,0.6687326431274414,logged
+Rock,MiniRocket,70,0.5058436393737793,logged
+Rock,Mantis-8M,70,0.16283798217773438,logged
+Rock,Mantis+,70,0.10101056098937988,logged
+Rock,MantisV2,70,0.09301400184631348,logged
+Rock,Chronos-2,70,0.11626124382019043,logged
+Rock,TimesFM-2.5-200M,70,0.18674468994140625,logged
+Rock,Toto-Open-Base-1.0,70,0.10488057136535645,logged
+ScreenType,MiniRocket,750,0.45661163330078125,logged
+ScreenType,Mantis-8M,750,0.45941948890686035,logged
+ScreenType,Mantis+,750,0.30701756477355957,logged
+ScreenType,MantisV2,750,0.245697021484375,logged
+ScreenType,Chronos-2,750,1.0729765892028809,logged
+ScreenType,TimesFM-2.5-200M,750,0.9900083541870117,logged
+ScreenType,Toto-Open-Base-1.0,750,0.7479047775268555,logged
+SemgHandGenderCh2,MiniRocket,900,1.1236705780029297,logged
+SemgHandGenderCh2,Mantis-8M,900,0.7886199951171875,logged
+SemgHandGenderCh2,Mantis+,900,0.5465502738952637,logged
+SemgHandGenderCh2,MantisV2,900,0.5188300609588623,logged
+SemgHandGenderCh2,Chronos-2,900,1.2972071170806885,logged
+SemgHandGenderCh2,TimesFM-2.5-200M,900,1.3312947750091553,logged
+SemgHandGenderCh2,Toto-Open-Base-1.0,900,0.7416994571685791,logged
+SemgHandMovementCh2,MiniRocket,900,1.105926513671875,logged
+SemgHandMovementCh2,Mantis-8M,900,0.8475828170776367,logged
+SemgHandMovementCh2,Mantis+,900,0.4978907108306885,logged
+SemgHandMovementCh2,MantisV2,900,0.501715898513794,logged
+SemgHandMovementCh2,Chronos-2,900,1.4880180358886719,logged
+SemgHandMovementCh2,TimesFM-2.5-200M,900,1.2580502033233643,logged
+SemgHandMovementCh2,Toto-Open-Base-1.0,900,0.8074870109558105,logged
+SemgHandSubjectCh2,MiniRocket,900,1.10178804397583,logged
+SemgHandSubjectCh2,Mantis-8M,900,0.6362917423248291,logged
+SemgHandSubjectCh2,Mantis+,900,0.8125138282775879,logged
+SemgHandSubjectCh2,MantisV2,900,0.48363304138183594,logged
+SemgHandSubjectCh2,Chronos-2,900,1.5069079399108887,logged
+SemgHandSubjectCh2,TimesFM-2.5-200M,900,1.1722824573516846,logged
+SemgHandSubjectCh2,Toto-Open-Base-1.0,900,0.745863676071167,logged
+ShapeletSim,MiniRocket,200,0.1909322738647461,logged
+ShapeletSim,Mantis-8M,200,0.08550071716308594,logged
+ShapeletSim,Mantis+,200,0.12134265899658203,logged
+ShapeletSim,MantisV2,200,0.08298325538635254,logged
+ShapeletSim,Chronos-2,200,0.2716865539550781,logged
+ShapeletSim,TimesFM-2.5-200M,200,0.20195865631103516,logged
+ShapeletSim,Toto-Open-Base-1.0,200,0.26731061935424805,logged
+ShapesAll,MiniRocket,1200,0.4811410903930664,logged
+ShapesAll,Mantis-8M,1200,0.33213043212890625,logged
+ShapesAll,Mantis+,1200,0.5240483283996582,logged
+ShapesAll,MantisV2,1200,0.3589591979980469,logged
+ShapesAll,Chronos-2,1200,1.8547120094299316,logged
+ShapesAll,TimesFM-2.5-200M,1200,1.396388053894043,logged
+ShapesAll,Toto-Open-Base-1.0,1200,0.8675999641418457,logged
+SmallKitchenAppliances,MiniRocket,750,0.4474201202392578,logged
+SmallKitchenAppliances,Mantis-8M,750,0.2602994441986084,logged
+SmallKitchenAppliances,Mantis+,750,0.2858467102050781,logged
+SmallKitchenAppliances,MantisV2,750,0.2753870487213135,logged
+SmallKitchenAppliances,Chronos-2,750,1.160048484802246,logged
+SmallKitchenAppliances,TimesFM-2.5-200M,750,0.9313006401062012,logged
+SmallKitchenAppliances,Toto-Open-Base-1.0,750,0.548753023147583,logged
+SonyAIBORobotSurface1,MiniRocket,621,0.08388328552246094,logged
+SonyAIBORobotSurface1,Mantis-8M,621,0.12113165855407715,logged
+SonyAIBORobotSurface1,Mantis+,621,0.11347293853759766,logged
+SonyAIBORobotSurface1,MantisV2,621,0.11447858810424805,logged
+SonyAIBORobotSurface1,Chronos-2,621,0.3611629009246826,logged
+SonyAIBORobotSurface1,TimesFM-2.5-200M,621,0.30789852142333984,logged
+SonyAIBORobotSurface1,Toto-Open-Base-1.0,621,0.22541594505310059,logged
+SonyAIBORobotSurface2,MiniRocket,980,0.09363031387329102,logged
+SonyAIBORobotSurface2,Mantis-8M,980,0.15848183631896973,logged
+SonyAIBORobotSurface2,Mantis+,980,0.1626732349395752,logged
+SonyAIBORobotSurface2,MantisV2,980,0.14497089385986328,logged
+SonyAIBORobotSurface2,Chronos-2,980,0.5353200435638428,logged
+SonyAIBORobotSurface2,TimesFM-2.5-200M,980,0.29984307289123535,logged
+SonyAIBORobotSurface2,Toto-Open-Base-1.0,980,0.31842637062072754,logged
+StarLightCurves,MiniRocket,9236,6.181686878204346,logged
+StarLightCurves,Mantis-8M,9236,4.462335586547852,logged
+StarLightCurves,Mantis+,9236,3.9984567165374756,logged
+StarLightCurves,MantisV2,9236,3.9116692543029785,logged
+StarLightCurves,Chronos-2,9236,14.701927185058594,logged
+StarLightCurves,TimesFM-2.5-200M,9236,11.181090354919434,logged
+StarLightCurves,Toto-Open-Base-1.0,9236,7.458578586578369,logged
+Strawberry,MiniRocket,983,0.2642710208892822,logged
+Strawberry,Mantis-8M,983,0.2447032928466797,logged
+Strawberry,Mantis+,983,0.20809364318847656,logged
+Strawberry,MantisV2,983,0.20287179946899414,logged
+Strawberry,Chronos-2,983,0.8199288845062256,logged
+Strawberry,TimesFM-2.5-200M,983,0.7437665462493896,logged
+Strawberry,Toto-Open-Base-1.0,983,0.371964693069458,logged
+SwedishLeaf,MiniRocket,1125,0.1636486053466797,logged
+SwedishLeaf,Mantis-8M,1125,0.13326358795166016,logged
+SwedishLeaf,Mantis+,1125,0.16956830024719238,logged
+SwedishLeaf,MantisV2,1125,0.12766146659851074,logged
+SwedishLeaf,Chronos-2,1125,0.8024041652679443,logged
+SwedishLeaf,TimesFM-2.5-200M,1125,0.49031901359558105,logged
+SwedishLeaf,Toto-Open-Base-1.0,1125,0.3918631076812744,logged
+SyntheticControl,MiniRocket,600,0.09265780448913574,logged
+SyntheticControl,Mantis-8M,600,0.259629487991333,logged
+SyntheticControl,Mantis+,600,0.11780953407287598,logged
+SyntheticControl,MantisV2,600,0.10309433937072754,logged
+SyntheticControl,Chronos-2,600,0.4567749500274658,logged
+SyntheticControl,TimesFM-2.5-200M,600,0.35432863235473633,logged
+SyntheticControl,Toto-Open-Base-1.0,600,0.21944832801818848,logged
+ToeSegmentation1,MiniRocket,268,0.14221906661987305,logged
+ToeSegmentation1,Mantis-8M,268,0.10039687156677246,logged
+ToeSegmentation1,Mantis+,268,0.10039234161376953,logged
+ToeSegmentation1,MantisV2,268,0.1153116226196289,logged
+ToeSegmentation1,Chronos-2,268,0.3326539993286133,logged
+ToeSegmentation1,TimesFM-2.5-200M,268,0.2791426181793213,logged
+ToeSegmentation1,Toto-Open-Base-1.0,268,0.14884424209594727,logged
+ToeSegmentation2,MiniRocket,166,0.12660431861877441,logged
+ToeSegmentation2,Mantis-8M,166,0.0674736499786377,logged
+ToeSegmentation2,Mantis+,166,0.06406950950622559,logged
+ToeSegmentation2,MantisV2,166,0.09939694404602051,logged
+ToeSegmentation2,Chronos-2,166,0.19455456733703613,logged
+ToeSegmentation2,TimesFM-2.5-200M,166,0.129469633102417,logged
+ToeSegmentation2,Toto-Open-Base-1.0,166,0.2067701816558838,logged
+Trace,MiniRocket,200,0.14692258834838867,logged
+Trace,Mantis-8M,200,0.06853532791137695,logged
+Trace,Mantis+,200,0.06173253059387207,logged
+Trace,MantisV2,200,0.0975184440612793,logged
+Trace,Chronos-2,200,0.2189023494720459,logged
+Trace,TimesFM-2.5-200M,200,0.17248153686523438,logged
+Trace,Toto-Open-Base-1.0,200,0.20147252082824707,logged
+TwoLeadECG,MiniRocket,1162,0.12531113624572754,logged
+TwoLeadECG,Mantis-8M,1162,0.2146468162536621,logged
+TwoLeadECG,Mantis+,1162,0.19410014152526855,logged
+TwoLeadECG,MantisV2,1162,0.18541502952575684,logged
+TwoLeadECG,Chronos-2,1162,0.7753667831420898,logged
+TwoLeadECG,TimesFM-2.5-200M,1162,0.5158424377441406,logged
+TwoLeadECG,Toto-Open-Base-1.0,1162,0.4457409381866455,logged
+TwoPatterns,MiniRocket,5000,4.882852077484131,logged
+TwoPatterns,Mantis-8M,5000,0.9751334190368652,logged
+TwoPatterns,Mantis+,5000,0.604503870010376,logged
+TwoPatterns,MantisV2,5000,0.682720422744751,logged
+TwoPatterns,Chronos-2,5000,3.2192223072052,logged
+TwoPatterns,TimesFM-2.5-200M,5000,2.1585211753845215,logged
+TwoPatterns,Toto-Open-Base-1.0,5000,1.9677324295043945,logged
+UMD,MiniRocket,180,0.08824586868286133,logged
+UMD,Mantis-8M,180,0.05441451072692871,logged
+UMD,Mantis+,180,0.0656745433807373,logged
+UMD,MantisV2,180,0.05430173873901367,logged
+UMD,Chronos-2,180,0.14939165115356445,logged
+UMD,TimesFM-2.5-200M,180,0.08997821807861328,logged
+UMD,Toto-Open-Base-1.0,180,0.08727145195007324,logged
+UWaveGestureLibraryAll,MiniRocket,4478,2.7905259132385254,logged
+UWaveGestureLibraryAll,Mantis-8M,4478,1.946716070175171,logged
+UWaveGestureLibraryAll,Mantis+,4478,1.692460060119629,logged
+UWaveGestureLibraryAll,MantisV2,4478,1.9032983779907227,logged
+UWaveGestureLibraryAll,Chronos-2,4478,6.717855453491211,logged
+UWaveGestureLibraryAll,TimesFM-2.5-200M,4478,5.531064748764038,logged
+UWaveGestureLibraryAll,Toto-Open-Base-1.0,4478,3.1818342208862305,logged
+UWaveGestureLibraryX,MiniRocket,4478,1.2611160278320312,logged
+UWaveGestureLibraryX,Mantis-8M,4478,0.9768221378326416,logged
+UWaveGestureLibraryX,Mantis+,4478,0.9300000667572021,logged
+UWaveGestureLibraryX,MantisV2,4478,1.009453296661377,logged
+UWaveGestureLibraryX,Chronos-2,4478,4.404736757278442,logged
+UWaveGestureLibraryX,TimesFM-2.5-200M,4478,3.60512375831604,logged
+UWaveGestureLibraryX,Toto-Open-Base-1.0,4478,3.3796730041503906,logged
+UWaveGestureLibraryY,MiniRocket,4478,0.9952073097229004,logged
+UWaveGestureLibraryY,Mantis-8M,4478,1.0764164924621582,logged
+UWaveGestureLibraryY,Mantis+,4478,0.9826092720031738,logged
+UWaveGestureLibraryY,MantisV2,4478,0.9387233257293701,logged
+UWaveGestureLibraryY,Chronos-2,4478,4.389965772628784,logged
+UWaveGestureLibraryY,TimesFM-2.5-200M,4478,4.40643835067749,logged
+UWaveGestureLibraryY,Toto-Open-Base-1.0,4478,3.556184768676758,logged
+UWaveGestureLibraryZ,MiniRocket,4478,1.0830206871032715,logged
+UWaveGestureLibraryZ,Mantis-8M,4478,1.072645664215088,logged
+UWaveGestureLibraryZ,Mantis+,4478,0.9378201961517334,logged
+UWaveGestureLibraryZ,MantisV2,4478,0.8863544464111328,logged
+UWaveGestureLibraryZ,Chronos-2,4478,4.83565616607666,logged
+UWaveGestureLibraryZ,TimesFM-2.5-200M,4478,4.047014951705933,logged
+UWaveGestureLibraryZ,Toto-Open-Base-1.0,4478,3.6204819679260254,logged
+Wafer,MiniRocket,7164,0.9880235195159912,logged
+Wafer,Mantis-8M,7164,1.4936943054199219,logged
+Wafer,Mantis+,7164,1.1525208950042725,logged
+Wafer,MantisV2,7164,1.0644018650054932,logged
+Wafer,Chronos-2,7164,5.874995470046997,logged
+Wafer,TimesFM-2.5-200M,7164,4.653712272644043,logged
+Wafer,Toto-Open-Base-1.0,7164,2.3115720748901367,logged
+Wine,MiniRocket,111,0.09913229942321777,logged
+Wine,Mantis-8M,111,0.04978013038635254,logged
+Wine,Mantis+,111,0.04410409927368164,logged
+Wine,MantisV2,111,0.08117341995239258,logged
+Wine,Chronos-2,111,0.09940528869628906,logged
+Wine,TimesFM-2.5-200M,111,0.08573412895202637,logged
+Wine,Toto-Open-Base-1.0,111,0.038668155670166016,logged
+Worms,MiniRocket,258,0.34142303466796875,logged
+Worms,Mantis-8M,258,0.2169351577758789,logged
+Worms,Mantis+,258,0.13308000564575195,logged
+Worms,MantisV2,258,0.13635897636413574,logged
+Worms,Chronos-2,258,0.5369172096252441,logged
+Worms,TimesFM-2.5-200M,258,0.317211389541626,logged
+Worms,Toto-Open-Base-1.0,258,0.1420743465423584,logged
+WormsTwoClass,MiniRocket,258,0.3395562171936035,logged
+WormsTwoClass,Mantis-8M,258,0.14985370635986328,logged
+WormsTwoClass,Mantis+,258,0.14647483825683594,logged
+WormsTwoClass,MantisV2,258,0.16802072525024414,logged
+WormsTwoClass,Chronos-2,258,0.4758620262145996,logged
+WormsTwoClass,TimesFM-2.5-200M,258,0.3168816566467285,logged
+WormsTwoClass,Toto-Open-Base-1.0,258,0.1402430534362793,logged
+Yoga,MiniRocket,3300,1.0021569728851318,logged
+Yoga,Mantis-8M,3300,0.41868138313293457,logged
+Yoga,Mantis+,3300,0.4530012607574463,logged
+Yoga,MantisV2,3300,0.3474283218383789,logged
+Yoga,Chronos-2,3300,4.727697849273682,logged
+Yoga,TimesFM-2.5-200M,3300,3.61962628364563,logged
+Yoga,Toto-Open-Base-1.0,3300,2.319730520248413,logged
+ACSF1,MOMENT-1-large,200,0.9190761459601705,estimated (4.60 ms/series)
+ArrowHead,MOMENT-1-large,211,0.9696253339879799,estimated (4.60 ms/series)
+BME,MOMENT-1-large,180,0.8271685313641534,estimated (4.60 ms/series)
+Beef,MOMENT-1-large,60,0.2757228437880511,estimated (4.60 ms/series)
+BeetleFly,MOMENT-1-large,40,0.18381522919203408,estimated (4.60 ms/series)
+BirdChicken,MOMENT-1-large,40,0.18381522919203408,estimated (4.60 ms/series)
+CBF,MOMENT-1-large,930,4.273704078714792,estimated (4.60 ms/series)
+Car,MOMENT-1-large,120,0.5514456875761022,estimated (4.60 ms/series)
+Chinatown,MOMENT-1-large,363,1.6681232049177093,estimated (4.60 ms/series)
+ChlorineConcentration,MOMENT-1-large,4307,19.79230480325227,estimated (4.60 ms/series)
+CinCECGTorso,MOMENT-1-large,1420,6.52544063631721,estimated (4.60 ms/series)
+Coffee,MOMENT-1-large,56,0.25734132086884776,estimated (4.60 ms/series)
+Computers,MOMENT-1-large,500,2.297690364900426,estimated (4.60 ms/series)
+CricketX,MOMENT-1-large,780,3.584396969244665,estimated (4.60 ms/series)
+CricketY,MOMENT-1-large,780,3.584396969244665,estimated (4.60 ms/series)
+CricketZ,MOMENT-1-large,780,3.584396969244665,estimated (4.60 ms/series)
+Crop,MOMENT-1-large,24000,110.28913751522046,estimated (4.60 ms/series)
+DistalPhalanxOutlineAgeGroup,MOMENT-1-large,539,2.4769102133626593,estimated (4.60 ms/series)
+DistalPhalanxOutlineCorrect,MOMENT-1-large,876,4.0255535193055465,estimated (4.60 ms/series)
+DistalPhalanxTW,MOMENT-1-large,539,2.4769102133626593,estimated (4.60 ms/series)
+ECG200,MOMENT-1-large,200,0.9190761459601705,estimated (4.60 ms/series)
+ECGFiveDays,MOMENT-1-large,884,4.062316565143954,estimated (4.60 ms/series)
+EOGHorizontalSignal,MOMENT-1-large,724,3.3270556483758167,estimated (4.60 ms/series)
+EOGVerticalSignal,MOMENT-1-large,724,3.3270556483758167,estimated (4.60 ms/series)
+Earthquakes,MOMENT-1-large,461,2.118470516438193,estimated (4.60 ms/series)
+ElectricDevices,MOMENT-1-large,16637,76.45334920169678,estimated (4.60 ms/series)
+EthanolLevel,MOMENT-1-large,1004,4.613762252720056,estimated (4.60 ms/series)
+FaceAll,MOMENT-1-large,2250,10.339606642051919,estimated (4.60 ms/series)
+Fish,MOMENT-1-large,350,1.6083832554302984,estimated (4.60 ms/series)
+FordA,MOMENT-1-large,4921,22.613868571349993,estimated (4.60 ms/series)
+FordB,MOMENT-1-large,4446,20.431062724694588,estimated (4.60 ms/series)
+FreezerRegularTrain,MOMENT-1-large,3000,13.786142189402558,estimated (4.60 ms/series)
+FreezerSmallTrain,MOMENT-1-large,2878,13.225505740366852,estimated (4.60 ms/series)
+GunPoint,MOMENT-1-large,200,0.9190761459601705,estimated (4.60 ms/series)
+GunPointAgeSpan,MOMENT-1-large,451,2.0725167091401846,estimated (4.60 ms/series)
+GunPointMaleVersusFemale,MOMENT-1-large,451,2.0725167091401846,estimated (4.60 ms/series)
+GunPointOldVersusYoung,MOMENT-1-large,451,2.0725167091401846,estimated (4.60 ms/series)
+Ham,MOMENT-1-large,214,0.9834114761773823,estimated (4.60 ms/series)
+HandOutlines,MOMENT-1-large,1370,6.295671599827167,estimated (4.60 ms/series)
+Haptics,MOMENT-1-large,463,2.127661277897795,estimated (4.60 ms/series)
+Herring,MOMENT-1-large,128,0.5882087334145091,estimated (4.60 ms/series)
+HouseTwenty,MOMENT-1-large,159,0.7306655360383355,estimated (4.60 ms/series)
+InlineSkate,MOMENT-1-large,650,2.9869974743705536,estimated (4.60 ms/series)
+InsectEPGRegularTrain,MOMENT-1-large,311,1.4291634069680652,estimated (4.60 ms/series)
+InsectWingbeatSound,MOMENT-1-large,2200,10.109837605561875,estimated (4.60 ms/series)
+ItalyPowerDemand,MOMENT-1-large,1096,5.036537279861734,estimated (4.60 ms/series)
+LargeKitchenAppliances,MOMENT-1-large,750,3.4465355473506394,estimated (4.60 ms/series)
+Lightning2,MOMENT-1-large,121,0.556041068305903,estimated (4.60 ms/series)
+Lightning7,MOMENT-1-large,143,0.6571394443615219,estimated (4.60 ms/series)
+Meat,MOMENT-1-large,120,0.5514456875761022,estimated (4.60 ms/series)
+MedicalImages,MOMENT-1-large,1141,5.243329412702772,estimated (4.60 ms/series)
+MiddlePhalanxOutlineAgeGroup,MOMENT-1-large,554,2.545840924309672,estimated (4.60 ms/series)
+MiddlePhalanxOutlineCorrect,MOMENT-1-large,891,4.09448423025256,estimated (4.60 ms/series)
+MiddlePhalanxTW,MOMENT-1-large,553,2.541245543579871,estimated (4.60 ms/series)
+MixedShapesRegularTrain,MOMENT-1-large,2925,13.441488634667492,estimated (4.60 ms/series)
+MixedShapesSmallTrain,MOMENT-1-large,2525,11.603336342747152,estimated (4.60 ms/series)
+MoteStrain,MOMENT-1-large,1272,5.845324288306684,estimated (4.60 ms/series)
+NonInvasiveFetalECGThorax1,MOMENT-1-large,3765,17.301608447700207,estimated (4.60 ms/series)
+NonInvasiveFetalECGThorax2,MOMENT-1-large,3765,17.301608447700207,estimated (4.60 ms/series)
+OSULeaf,MOMENT-1-large,442,2.031158282571977,estimated (4.60 ms/series)
+PhalangesOutlinesCorrect,MOMENT-1-large,2658,12.214521979810664,estimated (4.60 ms/series)
+Plane,MOMENT-1-large,210,0.965029953258179,estimated (4.60 ms/series)
+PowerCons,MOMENT-1-large,360,1.6543370627283067,estimated (4.60 ms/series)
+ProximalPhalanxOutlineAgeGroup,MOMENT-1-large,605,2.7802053415295154,estimated (4.60 ms/series)
+ProximalPhalanxOutlineCorrect,MOMENT-1-large,891,4.09448423025256,estimated (4.60 ms/series)
+ProximalPhalanxTW,MOMENT-1-large,605,2.7802053415295154,estimated (4.60 ms/series)
+RefrigerationDevices,MOMENT-1-large,750,3.4465355473506394,estimated (4.60 ms/series)
+Rock,MOMENT-1-large,70,0.3216766510860597,estimated (4.60 ms/series)
+ScreenType,MOMENT-1-large,750,3.4465355473506394,estimated (4.60 ms/series)
+SemgHandGenderCh2,MOMENT-1-large,900,4.135842656820767,estimated (4.60 ms/series)
+SemgHandMovementCh2,MOMENT-1-large,900,4.135842656820767,estimated (4.60 ms/series)
+SemgHandSubjectCh2,MOMENT-1-large,900,4.135842656820767,estimated (4.60 ms/series)
+ShapeletSim,MOMENT-1-large,200,0.9190761459601705,estimated (4.60 ms/series)
+ShapesAll,MOMENT-1-large,1200,5.514456875761022,estimated (4.60 ms/series)
+SmallKitchenAppliances,MOMENT-1-large,750,3.4465355473506394,estimated (4.60 ms/series)
+SonyAIBORobotSurface1,MOMENT-1-large,621,2.8537314332063293,estimated (4.60 ms/series)
+SonyAIBORobotSurface2,MOMENT-1-large,980,4.5034731152048355,estimated (4.60 ms/series)
+StarLightCurves,MOMENT-1-large,9236,42.442936420440674,estimated (4.60 ms/series)
+Strawberry,MOMENT-1-large,983,4.517259257394238,estimated (4.60 ms/series)
+SwedishLeaf,MOMENT-1-large,1125,5.1698033210259595,estimated (4.60 ms/series)
+SyntheticControl,MOMENT-1-large,600,2.757228437880511,estimated (4.60 ms/series)
+ToeSegmentation1,MOMENT-1-large,268,1.2315620355866284,estimated (4.60 ms/series)
+ToeSegmentation2,MOMENT-1-large,166,0.7628332011469415,estimated (4.60 ms/series)
+Trace,MOMENT-1-large,200,0.9190761459601705,estimated (4.60 ms/series)
+TwoLeadECG,MOMENT-1-large,1162,5.33983240802859,estimated (4.60 ms/series)
+TwoPatterns,MOMENT-1-large,5000,22.97690364900426,estimated (4.60 ms/series)
+UMD,MOMENT-1-large,180,0.8271685313641534,estimated (4.60 ms/series)
+UWaveGestureLibraryAll,MOMENT-1-large,4478,20.578114908048217,estimated (4.60 ms/series)
+UWaveGestureLibraryX,MOMENT-1-large,4478,20.578114908048217,estimated (4.60 ms/series)
+UWaveGestureLibraryY,MOMENT-1-large,4478,20.578114908048217,estimated (4.60 ms/series)
+UWaveGestureLibraryZ,MOMENT-1-large,4478,20.578114908048217,estimated (4.60 ms/series)
+Wafer,MOMENT-1-large,7164,32.921307548293306,estimated (4.60 ms/series)
+Wine,MOMENT-1-large,111,0.5100872610078946,estimated (4.60 ms/series)
+Worms,MOMENT-1-large,258,1.1856082282886198,estimated (4.60 ms/series)
+WormsTwoClass,MOMENT-1-large,258,1.1856082282886198,estimated (4.60 ms/series)
+Yoga,MOMENT-1-large,3300,15.16475640834281,estimated (4.60 ms/series)
+ACSF1,Chronos-T5-large,200,3.54447078704834,estimated (17.72 ms/series)
+ArrowHead,Chronos-T5-large,211,3.7394166803359985,estimated (17.72 ms/series)
+BME,Chronos-T5-large,180,3.1900237083435057,estimated (17.72 ms/series)
+Beef,Chronos-T5-large,60,1.063341236114502,estimated (17.72 ms/series)
+BeetleFly,Chronos-T5-large,40,0.708894157409668,estimated (17.72 ms/series)
+BirdChicken,Chronos-T5-large,40,0.708894157409668,estimated (17.72 ms/series)
+CBF,Chronos-T5-large,930,16.48178915977478,estimated (17.72 ms/series)
+Car,Chronos-T5-large,120,2.126682472229004,estimated (17.72 ms/series)
+Chinatown,Chronos-T5-large,363,6.4332144784927365,estimated (17.72 ms/series)
+ChlorineConcentration,Chronos-T5-large,4307,76.330178399086,estimated (17.72 ms/series)
+CinCECGTorso,Chronos-T5-large,1420,25.165742588043212,estimated (17.72 ms/series)
+Coffee,Chronos-T5-large,56,0.9924518203735352,estimated (17.72 ms/series)
+Computers,Chronos-T5-large,500,8.86117696762085,estimated (17.72 ms/series)
+CricketX,Chronos-T5-large,780,13.823436069488526,estimated (17.72 ms/series)
+CricketY,Chronos-T5-large,780,13.823436069488526,estimated (17.72 ms/series)
+CricketZ,Chronos-T5-large,780,13.823436069488526,estimated (17.72 ms/series)
+Crop,Chronos-T5-large,24000,425.3364944458008,estimated (17.72 ms/series)
+DistalPhalanxOutlineAgeGroup,Chronos-T5-large,539,9.552348771095275,estimated (17.72 ms/series)
+DistalPhalanxOutlineCorrect,Chronos-T5-large,876,15.524782047271728,estimated (17.72 ms/series)
+DistalPhalanxTW,Chronos-T5-large,539,9.552348771095275,estimated (17.72 ms/series)
+ECG200,Chronos-T5-large,200,3.54447078704834,estimated (17.72 ms/series)
+ECGFiveDays,Chronos-T5-large,884,15.666560878753662,estimated (17.72 ms/series)
+EOGHorizontalSignal,Chronos-T5-large,724,12.83098424911499,estimated (17.72 ms/series)
+EOGVerticalSignal,Chronos-T5-large,724,12.83098424911499,estimated (17.72 ms/series)
+Earthquakes,Chronos-T5-large,461,8.170005164146424,estimated (17.72 ms/series)
+ElectricDevices,Chronos-T5-large,16637,294.84680242061614,estimated (17.72 ms/series)
+EthanolLevel,Chronos-T5-large,1004,17.793243350982667,estimated (17.72 ms/series)
+FaceAll,Chronos-T5-large,2250,39.87529635429382,estimated (17.72 ms/series)
+Fish,Chronos-T5-large,350,6.202823877334595,estimated (17.72 ms/series)
+FordA,Chronos-T5-large,4921,87.2117037153244,estimated (17.72 ms/series)
+FordB,Chronos-T5-large,4446,78.7935855960846,estimated (17.72 ms/series)
+FreezerRegularTrain,Chronos-T5-large,3000,53.1670618057251,estimated (17.72 ms/series)
+FreezerSmallTrain,Chronos-T5-large,2878,51.00493462562561,estimated (17.72 ms/series)
+GunPoint,Chronos-T5-large,200,3.54447078704834,estimated (17.72 ms/series)
+GunPointAgeSpan,Chronos-T5-large,451,7.992781624794007,estimated (17.72 ms/series)
+GunPointMaleVersusFemale,Chronos-T5-large,451,7.992781624794007,estimated (17.72 ms/series)
+GunPointOldVersusYoung,Chronos-T5-large,451,7.992781624794007,estimated (17.72 ms/series)
+Ham,Chronos-T5-large,214,3.7925837421417237,estimated (17.72 ms/series)
+HandOutlines,Chronos-T5-large,1370,24.279624891281127,estimated (17.72 ms/series)
+Haptics,Chronos-T5-large,463,8.205449872016906,estimated (17.72 ms/series)
+Herring,Chronos-T5-large,128,2.2684613037109376,estimated (17.72 ms/series)
+HouseTwenty,Chronos-T5-large,159,2.8178542757034304,estimated (17.72 ms/series)
+InlineSkate,Chronos-T5-large,650,11.519530057907104,estimated (17.72 ms/series)
+InsectEPGRegularTrain,Chronos-T5-large,311,5.511652073860168,estimated (17.72 ms/series)
+InsectWingbeatSound,Chronos-T5-large,2200,38.98917865753174,estimated (17.72 ms/series)
+ItalyPowerDemand,Chronos-T5-large,1096,19.4236999130249,estimated (17.72 ms/series)
+LargeKitchenAppliances,Chronos-T5-large,750,13.291765451431274,estimated (17.72 ms/series)
+Lightning2,Chronos-T5-large,121,2.1444048261642457,estimated (17.72 ms/series)
+Lightning7,Chronos-T5-large,143,2.534296612739563,estimated (17.72 ms/series)
+Meat,Chronos-T5-large,120,2.126682472229004,estimated (17.72 ms/series)
+MedicalImages,Chronos-T5-large,1141,20.22120584011078,estimated (17.72 ms/series)
+MiddlePhalanxOutlineAgeGroup,Chronos-T5-large,554,9.8181840801239,estimated (17.72 ms/series)
+MiddlePhalanxOutlineCorrect,Chronos-T5-large,891,15.790617356300354,estimated (17.72 ms/series)
+MiddlePhalanxTW,Chronos-T5-large,553,9.80046172618866,estimated (17.72 ms/series)
+MixedShapesRegularTrain,Chronos-T5-large,2925,51.83788526058197,estimated (17.72 ms/series)
+MixedShapesSmallTrain,Chronos-T5-large,2525,44.74894368648529,estimated (17.72 ms/series)
+MoteStrain,Chronos-T5-large,1272,22.542834205627443,estimated (17.72 ms/series)
+NonInvasiveFetalECGThorax1,Chronos-T5-large,3765,66.724662566185,estimated (17.72 ms/series)
+NonInvasiveFetalECGThorax2,Chronos-T5-large,3765,66.724662566185,estimated (17.72 ms/series)
+OSULeaf,Chronos-T5-large,442,7.833280439376831,estimated (17.72 ms/series)
+PhalangesOutlinesCorrect,Chronos-T5-large,2658,47.10601675987244,estimated (17.72 ms/series)
+Plane,Chronos-T5-large,210,3.721694326400757,estimated (17.72 ms/series)
+PowerCons,Chronos-T5-large,360,6.380047416687011,estimated (17.72 ms/series)
+ProximalPhalanxOutlineAgeGroup,Chronos-T5-large,605,10.722024130821229,estimated (17.72 ms/series)
+ProximalPhalanxOutlineCorrect,Chronos-T5-large,891,15.790617356300354,estimated (17.72 ms/series)
+ProximalPhalanxTW,Chronos-T5-large,605,10.722024130821229,estimated (17.72 ms/series)
+RefrigerationDevices,Chronos-T5-large,750,13.291765451431274,estimated (17.72 ms/series)
+Rock,Chronos-T5-large,70,1.240564775466919,estimated (17.72 ms/series)
+ScreenType,Chronos-T5-large,750,13.291765451431274,estimated (17.72 ms/series)
+SemgHandGenderCh2,Chronos-T5-large,900,15.95011854171753,estimated (17.72 ms/series)
+SemgHandMovementCh2,Chronos-T5-large,900,15.95011854171753,estimated (17.72 ms/series)
+SemgHandSubjectCh2,Chronos-T5-large,900,15.95011854171753,estimated (17.72 ms/series)
+ShapeletSim,Chronos-T5-large,200,3.54447078704834,estimated (17.72 ms/series)
+ShapesAll,Chronos-T5-large,1200,21.26682472229004,estimated (17.72 ms/series)
+SmallKitchenAppliances,Chronos-T5-large,750,13.291765451431274,estimated (17.72 ms/series)
+SonyAIBORobotSurface1,Chronos-T5-large,621,11.005581793785096,estimated (17.72 ms/series)
+SonyAIBORobotSurface2,Chronos-T5-large,980,17.367906856536866,estimated (17.72 ms/series)
+StarLightCurves,Chronos-T5-large,9236,163.68366094589234,estimated (17.72 ms/series)
+Strawberry,Chronos-T5-large,983,17.42107391834259,estimated (17.72 ms/series)
+SwedishLeaf,Chronos-T5-large,1125,19.93764817714691,estimated (17.72 ms/series)
+SyntheticControl,Chronos-T5-large,600,10.63341236114502,estimated (17.72 ms/series)
+ToeSegmentation1,Chronos-T5-large,268,4.749590854644776,estimated (17.72 ms/series)
+ToeSegmentation2,Chronos-T5-large,166,2.941910753250122,estimated (17.72 ms/series)
+Trace,Chronos-T5-large,200,3.54447078704834,estimated (17.72 ms/series)
+TwoLeadECG,Chronos-T5-large,1162,20.593375272750855,estimated (17.72 ms/series)
+TwoPatterns,Chronos-T5-large,5000,88.6117696762085,estimated (17.72 ms/series)
+UMD,Chronos-T5-large,180,3.1900237083435057,estimated (17.72 ms/series)
+UWaveGestureLibraryAll,Chronos-T5-large,4478,79.36070092201233,estimated (17.72 ms/series)
+UWaveGestureLibraryX,Chronos-T5-large,4478,79.36070092201233,estimated (17.72 ms/series)
+UWaveGestureLibraryY,Chronos-T5-large,4478,79.36070092201233,estimated (17.72 ms/series)
+UWaveGestureLibraryZ,Chronos-T5-large,4478,79.36070092201233,estimated (17.72 ms/series)
+Wafer,Chronos-T5-large,7164,126.96294359207154,estimated (17.72 ms/series)
+Wine,Chronos-T5-large,111,1.9671812868118286,estimated (17.72 ms/series)
+Worms,Chronos-T5-large,258,4.572367315292358,estimated (17.72 ms/series)
+WormsTwoClass,Chronos-T5-large,258,4.572367315292358,estimated (17.72 ms/series)
+Yoga,Chronos-T5-large,3300,58.48376798629761,estimated (17.72 ms/series)

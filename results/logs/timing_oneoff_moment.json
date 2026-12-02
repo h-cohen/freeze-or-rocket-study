@@ -1,0 +1,102 @@
+[
+ {
+  "model": "moment",
+  "variant": "pre",
+  "unit": "GunPoint",
+  "n_series": 200,
+  "T": 150,
+  "load_s": 29.513784885406494,
+  "forward_s": 1.679908275604248,
+  "ms_per_series": 8.39954137802124
+ },
+ {
+  "model": "moment",
+  "variant": "pre",
+  "unit": "Yoga",
+  "n_series": 3300,
+  "T": 426,
+  "load_s": 29.513784885406494,
+  "forward_s": 14.881690740585327,
+  "ms_per_series": 4.509603254722826
+ },
+ {
+  "model": "moment",
+  "variant": "pre",
+  "unit": "Wafer",
+  "n_series": 7164,
+  "T": 152,
+  "load_s": 29.513784885406494,
+  "forward_s": 32.68169617652893,
+  "ms_per_series": 4.5619341396606545
+ },
+ {
+  "model": "moment",
+  "variant": "pre",
+  "unit": "StarLightCurves",
+  "n_series": 9236,
+  "T": 1024,
+  "load_s": 29.513784885406494,
+  "forward_s": 42.442936420440674,
+  "ms_per_series": 4.595380729800852
+ },
+ {
+  "model": "moment",
+  "variant": "pre",
+  "unit": "ElectricDevices",
+  "n_series": 16637,
+  "T": 96,
+  "load_s": 29.513784885406494,
+  "forward_s": 77.3474497795105,
+  "ms_per_series": 4.649122424686572
+ },
+ {
+  "model": "moment",
+  "variant": "twin0",
+  "unit": "GunPoint",
+  "n_series": 200,
+  "T": 150,
+  "load_s": 13.145028591156006,
+  "forward_s": 0.9030768871307373,
+  "ms_per_series": 4.5153844356536865
+ },
+ {
+  "model": "moment",
+  "variant": "twin0",
+  "unit": "Yoga",
+  "n_series": 3300,
+  "T": 426,
+  "load_s": 13.145028591156006,
+  "forward_s": 15.263499736785889,
+  "ms_per_series": 4.625302950541179
+ },
+ {
+  "model": "moment",
+  "variant": "twin0",
+  "unit": "Wafer",
+  "n_series": 7164,
+  "T": 152,
+  "load_s": 13.145028591156006,
+  "forward_s": 33.17051339149475,
+  "ms_per_series": 4.6301665817273525
+ },
+ {
+  "model": "moment",
+  "variant": "twin0",
+  "unit": "StarLightCurves",
+  "n_series": 9236,
+  "T": 1024,
+  "load_s": 13.145028591156006,
+  "forward_s": 42.767863750457764,
+  "ms_per_series": 4.630561254921802
+ },
+ {
+  "model": "moment",
+  "variant": "twin0",
+  "unit": "ElectricDevices",
+  "n_series": 16637,
+  "T": 96,
+  "load_s": 13.145028591156006,
+  "forward_s": 77.14189648628235,
+  "ms_per_series": 4.636767234854982
+ }
+]

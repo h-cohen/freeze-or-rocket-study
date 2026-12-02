@@ -1,0 +1,50 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,enumitem}
+\setlength{\parskip}{2pt}\setlength{\parindent}{0pt}
+\setlist{nosep,leftmargin=1.2em}
+\makeatletter\IfFileExists{infwarerr.sty}{}{\@namedef{ver@epstopdf-base.sty}{2020/01/24}}\makeatother
+\newcommand{\Bpre}{B(E_{\mathrm{pre}})}\newcommand{\Btw}{B(E_{\mathrm{twin}})}
+\pagestyle{empty}
+\begin{document}
+{\large\bfseries Do frozen time-series encoders add to MiniRocket at five labels per class?}\\
+{\small Research summary for discussion \,|\, Hadar Cohen \,|\, December 2026 \,|\, paper: \texttt{paper/main.pdf}, code: \texttt{github.com/h-cohen/RKJepa}}
+\vspace{4pt}\hrule\vspace{4pt}
+
+\textbf{Question.} Foundation-model encoders (MOMENT, Mantis, Chronos) are used as frozen feature extractors for time-series classification. MiniRocket (random kernels, no pretraining, seconds to run) is a strong few-label baseline. With five labels per class, does a frozen encoder carry information MiniRocket does not already have, or does it just add parameters?
+
+\textbf{Approach.} \emph{Conditional probing}: append the encoder embedding to MiniRocket features and measure the accuracy gain $B(E)$ over MiniRocket alone. Control: a \emph{random-weight twin} of each architecture (5 seeds, verified distinct). Five public encoders, ten encoder--readout pairs, linear kernel-ridge probe with leave-one-out ridge selection. Two stages: (i)~development on 96 UCR datasets (min.\ detectable gain $\approx$0.24 pts); (ii)~preregistered replication on 12 held-out, unexposed UCR-2024 datasets, protocol frozen and mirrored on OSF before any score, run once; (iii)~a second preregistered stage (H2, 15 reprocessed UCR variants; added \emph{after} seeing (ii)) for the three encoders without UCR exposure.
+
+\textbf{Findings.}
+\begin{enumerate}
+\item \textbf{No encoder is shown to add (96 datasets, learned weight).} $\Bpre$ from $-0.34$ to $+0.41$, every 95\% interval includes zero; positive control Hydra clearly detected, $+1.39$ [0.74, 2.19]. With the frozen weights used held-out, gains are small and positive ($+0.1$ to $+1.1$) and shown $<1$ point for MOMENT, Mantis+, Chronos. So: any gain is of order one point, not zero. Gain does not grow with labels; $\le$0.5 pt at full labels despite 16 pts headroom.
+\item \textbf{The twin lesson (most original result).} Gains measured against the random twin ($G_\mathrm{cond}=\Bpre-\Btw$) are positive mainly because the twin \emph{hurts} MiniRocket ($\Btw$ from $-0.42$ to $-0.75$). With a fixed fusion weight $w=0.5$, MOMENT and Chronos get apparent gains of $+2.6$ and $+3.6$ points while their own gain is below zero. The twin offset has no stable sign: on held-out data Mantis twins \emph{add} $+0.4$ to $+1.1$, and twin loss vanishes as labels grow. Recommendation: judge an encoder by its own $\Bpre$ interval; report the twin as a diagnostic only.
+\item \textbf{Probe-conditional.} A nonlinear probe (TabPFN) finds MOMENT, Mantis-8M and Chronos ``adding'' ($+1.7$ to $+3.4$); no verdict holds under both probes. Wearable data (7 of 9 encoder--dataset tests) also shows gains. Caveat: the TabPFN baseline is 8.9 pts weaker than linear MiniRocket; a fair-baseline comparison is still running.
+\item \textbf{Held-out replication is inconclusive.} All ten mean gains positive (+0.18 to +2.25), none significant after Holm correction; intervals reach 5--6 points. Power analysis (done before the run) showed no margin $\le 0.75$ is reachable at 12 datasets; the Hydra validity check failed, so the bounded-gain claim is ``not assessable''. MiniRocket sits at 57.0 vs 37.9 chance. \textbf{Stage 2 (H2, 15 datasets)} is also inconclusive (Hydra check fails again; none of six pairs passes C1). Pooled 27 datasets (secondary, post hoc): Mantis+ ($+1.0$ to $+1.1$) and MantisV2 chosen ($+1.5$) pass C1, upper bounds 2.2--2.9.
+\end{enumerate}
+
+\begin{center}
+\includegraphics[width=.86\linewidth]{../RKJepa/paper/figures/twin.pdf}\\[-2pt]
+{\footnotesize (a) $\Bpre$ vs.\ $\Btw$ per encoder, learned weight; (b) fixed $w=0.5$ manufactures ``adds'' from twin loss. 96 UCR datasets, $n=5$.}
+\end{center}
+
+\textbf{Weak points to expect from reviewers.}
+\begin{itemize}
+\item 12 (and 27) datasets are underpowered; neither confirmatory stage has a positive outcome on its own, and H2 was added after seeing H, so pooling is secondary. Framed as pilot-scale demonstration, with the 96-dataset study as main evidence.
+\item Protocol choices (weights, readouts, margin) were tuned on the development data, so those numbers are optimistic. Disclosed in the paper.
+\item Verdicts depend on the probe; linear-only evidence cannot say the encoders carry no nonlinear information.
+\item Exposure: all 96 dev datasets are exposed for MOMENT/Mantis-8M and clean for the rest, so exposure is confounded with encoder. Chronos--Monash overlap (MelbournePedestrian) is my unverified inference.
+\item MOMENT and Chronos twins were switched off by the frozen weight rule, so there is no twin inference for them.
+\end{itemize}
+
+\textbf{Where I would like your input.}
+\begin{enumerate}
+\item \textbf{Venue path.} Post on arXiv now. For TMLR the held-out stage needs $\sim$30 unexposed datasets (power table) to bound a 0.75-point gain. Is it worth building a second, larger confirmatory collection, or better to split off the twin lesson as a short standalone paper?
+\item \textbf{Nonlinear probe.} It reverses three verdicts. Should the confirmatory claim move to a nonlinear probe (TabPFN with a fairer MiniRocket reduction), or stay linear?
+\item \textbf{Wearables (claim C4, not run).} The one setting where gains look real. Run the frozen confirmatory test on new HAR datasets, and add hand-crafted HAR baselines?
+\item \textbf{Scope of the claim.} Five labels, frozen encoder, MiniRocket baseline. Is that enough, or should the paper also cover full-label and fine-tuned regimes (currently only exploratory)?
+\end{enumerate}
+
+\textbf{Status.} Paper builds (\texttt{make -C paper}); every table and figure traces to a CSV in \texttt{results/}; deviation log and preregistrations are in \texttt{protocol/}.
+\end{document}

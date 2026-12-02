@@ -1,0 +1,102 @@
+[
+ {
+  "model": "chronos",
+  "variant": "pre",
+  "unit": "GunPoint",
+  "n_series": 200,
+  "T": 150,
+  "load_s": 15.88536810874939,
+  "forward_s": 3.54447078704834,
+  "ms_per_series": 17.7223539352417
+ },
+ {
+  "model": "chronos",
+  "variant": "pre",
+  "unit": "Yoga",
+  "n_series": 3300,
+  "T": 426,
+  "load_s": 15.88536810874939,
+  "forward_s": 108.0270733833313,
+  "ms_per_series": 32.73547678282767
+ },
+ {
+  "model": "chronos",
+  "variant": "pre",
+  "unit": "Wafer",
+  "n_series": 7164,
+  "T": 152,
+  "load_s": 15.88536810874939,
+  "forward_s": 96.44353342056274,
+  "ms_per_series": 13.46224642944762
+ },
+ {
+  "model": "chronos",
+  "variant": "pre",
+  "unit": "StarLightCurves",
+  "n_series": 9236,
+  "T": 1024,
+  "load_s": 15.88536810874939,
+  "forward_s": 390.3537862300873,
+  "ms_per_series": 42.264377027943624
+ },
+ {
+  "model": "chronos",
+  "variant": "pre",
+  "unit": "ElectricDevices",
+  "n_series": 16637,
+  "T": 96,
+  "load_s": 15.88536810874939,
+  "forward_s": 153.30122137069702,
+  "ms_per_series": 9.214475047826953
+ },
+ {
+  "model": "chronos",
+  "variant": "twin0",
+  "unit": "GunPoint",
+  "n_series": 200,
+  "T": 150,
+  "load_s": 45.114985942840576,
+  "forward_s": 2.4071664810180664,
+  "ms_per_series": 12.035832405090332
+ },
+ {
+  "model": "chronos",
+  "variant": "twin0",
+  "unit": "Yoga",
+  "n_series": 3300,
+  "T": 426,
+  "load_s": 45.114985942840576,
+  "forward_s": 106.40775680541992,
+  "ms_per_series": 32.24477478952119
+ },
+ {
+  "model": "chronos",
+  "variant": "twin0",
+  "unit": "Wafer",
+  "n_series": 7164,
+  "T": 152,
+  "load_s": 45.114985942840576,
+  "forward_s": 94.9842209815979,
+  "ms_per_series": 13.258545642322431
+ },
+ {
+  "model": "chronos",
+  "variant": "twin0",
+  "unit": "StarLightCurves",
+  "n_series": 9236,
+  "T": 1024,
+  "load_s": 45.114985942840576,
+  "forward_s": 354.85264253616333,
+  "ms_per_series": 38.420597935920675
+ },
+ {
+  "model": "chronos",
+  "variant": "twin0",
+  "unit": "ElectricDevices",
+  "n_series": 16637,
+  "T": 96,
+  "load_s": 45.114985942840576,
+  "forward_s": 95.34123539924622,
+  "ms_per_series": 5.730674724965211
+ }
+]

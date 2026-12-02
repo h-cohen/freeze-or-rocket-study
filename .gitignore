@@ -232,3 +232,6 @@ paper/*.log
 paper/*.bbl
 paper/*.blg
 paper/*.out
+notes/*.aux
+notes/*.log
+notes/*.out

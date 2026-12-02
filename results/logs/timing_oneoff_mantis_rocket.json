@@ -1,0 +1,102 @@
+[
+ {
+  "block": "mantis",
+  "device": "cuda",
+  "T": 96,
+  "n_series": 1000,
+  "load_s": 1.863647699356079,
+  "run_s": 0.2665388584136963,
+  "ms_per_series": 0.2665388584136963,
+  "dim": 256
+ },
+ {
+  "block": "mantis",
+  "device": "cuda",
+  "T": 1024,
+  "n_series": 1000,
+  "load_s": 1.863647699356079,
+  "run_s": 0.19217538833618164,
+  "ms_per_series": 0.19217538833618164,
+  "dim": 256
+ },
+ {
+  "block": "mantis_plus",
+  "device": "cuda",
+  "T": 96,
+  "n_series": 1000,
+  "load_s": 0.9546909332275391,
+  "run_s": 0.12092137336730957,
+  "ms_per_series": 0.12092137336730957,
+  "dim": 256
+ },
+ {
+  "block": "mantis_plus",
+  "device": "cuda",
+  "T": 1024,
+  "n_series": 1000,
+  "load_s": 0.9546909332275391,
+  "run_s": 0.1238400936126709,
+  "ms_per_series": 0.1238400936126709,
+  "dim": 256
+ },
+ {
+  "block": "mantis_v2",
+  "device": "cuda",
+  "T": 96,
+  "n_series": 1000,
+  "load_s": 0.6745326519012451,
+  "run_s": 0.10899519920349121,
+  "ms_per_series": 0.10899519920349121,
+  "dim": 256
+ },
+ {
+  "block": "mantis_v2",
+  "device": "cuda",
+  "T": 1024,
+  "n_series": 1000,
+  "load_s": 0.6745326519012451,
+  "run_s": 0.10580277442932129,
+  "ms_per_series": 0.10580277442932129,
+  "dim": 256
+ },
+ {
+  "block": "MiniRocket",
+  "device": "cpu",
+  "T": 96,
+  "n_series": 1000,
+  "load_s": 10.07165002822876,
+  "run_s": 0.31446385383605957,
+  "ms_per_series": 0.31446385383605957,
+  "dim": 9996
+ },
+ {
+  "block": "MiniRocket",
+  "device": "cpu",
+  "T": 1024,
+  "n_series": 1000,
+  "load_s": 0.41976237297058105,
+  "run_s": 1.3401405811309814,
+  "ms_per_series": 1.3401405811309814,
+  "dim": 9996
+ },
+ {
+  "block": "Hydra",
+  "device": "cpu",
+  "T": 96,
+  "n_series": 1000,
+  "load_s": 2.0757622718811035,
+  "run_s": 3.8182437419891357,
+  "ms_per_series": 3.8182437419891357,
+  "dim": 4096
+ },
+ {
+  "block": "Hydra",
+  "device": "cpu",
+  "T": 1024,
+  "n_series": 1000,
+  "load_s": 5.030995607376099,
+  "run_s": 34.80519986152649,
+  "ms_per_series": 34.80519986152649,
+  "dim": 7168
+ }
+]

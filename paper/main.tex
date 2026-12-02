@@ -8,18 +8,14 @@
 \setlength{\parskip}{3pt}
 \newcommand{\Bpre}{B(E_{\mathrm{pre}})}
 \newcommand{\Btw}{B(E_{\mathrm{twin}})}
-\title{Frozen Time-Series Foundation Models Do Not Beat MiniRocket at Few Labels\\A Preregistered Audit with Random-Weight Twins}
+\title{Frozen Time-Series Foundation Models Do Not Beat MiniRocket at Few Labels\\An Audit with Random-Weight Twins and Preregistered Fusion Tests}
 \author{Hadar Cohen\\Tel Aviv University}
 \date{December 2026}
 \begin{document}
 \maketitle
 
 \begin{abstract}\noindent
-Frozen pretrained time-series foundation models are increasingly used as feature extractors for classification, with the promise of strong accuracy when labels are scarce. We test that promise against MiniRocket, a random-kernel transform with no pretraining, at five labels per class and with the same linear classifier for every feature set. \textbf{No frozen time-series foundation model beats MiniRocket.} On 96 UCR datasets, all eight frozen models we test (MOMENT-1-large, Mantis-8M, Mantis+, MantisV2, Chronos-T5-large, Chronos-2, TimesFM-2.5-200M, Toto-Open-Base-1.0) are less accurate than MiniRocket by 3.9 to 9.6 points, every difference is significant after Holm correction, and MiniRocket is the more accurate method on 63 to 86 of the 96 datasets. The deficit persists from one label per class to the full training set, and no frozen model is above MiniRocket on average on UEA or MONSTER either.
-
-We then ask whether the frozen models are at least \emph{complementary}: fusing each frozen encoder's embedding with MiniRocket features, with random-weight twins of each architecture as a control. Under the preregistered learned-weight probe no encoder's gain over MiniRocket has an interval excluding zero, while a positive-control block (Hydra, $+1.4$ points) is clearly detected. Under the frozen block weights used for the held-out run, gains are small and positive ($+0.1$ to $+1.1$ points) and are shown to be below one point for MOMENT, Mantis+ and Chronos-T5-large at either readout. When encoder features are combined with MiniRocket's, the apparent pretraining benefit measured against a random twin is largely twin \emph{degradation}: the twin hurts the baseline more than the pretrained encoder helps it, and a fixed fusion weight turns this artifact into strong but spurious ``adds'' verdicts. We call this the \emph{twin lesson} and recommend judging an encoder by its own gain interval, with the twin as a diagnostic only.
-
-We also show how to run a confirmatory evaluation when few unexposed datasets exist: a protocol frozen before any score, a power analysis, validity checks, and a single run. A 12-dataset held-out run is too small to be decisive (all ten mean gains are positive, none survives correction, and the positive-control check fails). A second preregistered stage on 15 reprocessed UCR variants, added after seeing that result and restricted to the three encoders without documented UCR exposure, is likewise inconclusive. Pooling both (27 datasets, secondary) suggests gains near one point for the two Mantis variants, with intervals that do not exclude two or three points. The development and held-out evidence together say that any gain from fusing a frozen encoder with MiniRocket at five labels is of order one point, not that it is zero.
+Frozen time-series foundation models are widely used as feature extractors for classification when labels are scarce. We ask whether they beat MiniRocket, a random-kernel transform with no pretraining. They do not. On 96 UCR datasets at five labels per class, all eight frozen models we test trail MiniRocket, by 3.9 to 9.6 accuracy points under a shared classifier. They also trail by 2.0 to 12.0 points when each model uses the classifier its authors recommend. Every difference is significant. The gap persists from one label per class to the full training set and on the UEA and MONSTER benchmarks. Fused with MiniRocket, the frozen models add at most about one point. Random-weight twins of each architecture reveal a common pitfall: apparent pretraining gains over a random baseline mostly reflect the random network degrading the fused features. We therefore recommend judging an encoder by its own gain interval.
 \end{abstract}
 
 %% ============================================================
@@ -30,19 +26,17 @@ Time-series foundation models have become a standard tool for practitioners. Pre
 
 This raises two practical questions. When a practitioner has only a handful of labels per class, does a frozen foundation model beat MiniRocket? And if not, does it carry information that MiniRocket features do not already provide, or does it merely add parameters whose effect a randomly initialised network of the same shape could equally supply?
 
-The first question has a clear answer. Under one shared linear probe, \emph{none of eight frozen time-series foundation models is as accurate as MiniRocket}: they trail it by 3.9 to 9.6 points on 96 UCR datasets, at every label budget from one per class to the full training set, and on UEA and MONSTER as well (Section~\ref{sec:standalone}, Figure~\ref{fig:standalone}). Among the frozen models, size does not help: the 709M-parameter Chronos-T5-large is further behind than the 4--8M Mantis models. We make no claim about these models when they are fine-tuned.
+The first question has a clear answer: \emph{none of eight frozen time-series foundation models is as accurate as MiniRocket}. Under one shared ridge classifier they trail it by 3.9 to 9.6 points on 96 UCR datasets. Each encoder can also be given the classifier its authors use (a random forest or an SVM) while MiniRocket keeps its standard ridge classifier. They then trail by 2.0 to 12.0 points at five labels per class and by 3.2 to 13.0 points with all labels. The deficit holds at every label budget from one per class to the full training set, and on UEA and MONSTER as well (Section~\ref{sec:standalone}, Figure~\ref{fig:standalone}). Among the frozen models, size does not help: the 709M-parameter Chronos-T5-large is further behind than the 4--8M Mantis models. We make no claim about these models when they are fine-tuned.
 
 The second question requires more than comparing an encoder to MiniRocket in isolation, since a weaker encoder could still carry complementary information. What matters is whether pretraining yields features that \emph{complement} MiniRocket, in a way random weights cannot replicate. We therefore use \emph{conditional probing} \citep{hewitt2021conditional}, adapted from NLP: append the encoder's embedding to MiniRocket's features, train a probe, and measure the accuracy gained over MiniRocket alone. Comparing this gain with the gain of a random-weight twin of the same architecture separates the effect of pretraining from the effect of adding any extra feature block (Section~\ref{sec:method} gives the definitions).
 
-We audit five public encoders spanning three architecture families and two corpus types (real versus synthetic), each at its default output and at a readout layer chosen on development data. The study has two stages. A well-powered \emph{development} study on 96 UCR datasets can detect gains of about 0.24 accuracy points. A preregistered \emph{pilot-scale replication} on 12 held-out datasets from the 2024 UCR additions follows a protocol frozen before any held-out score was computed. Because that run was inconclusive, a second preregistered stage on 15 reprocessed UCR variants was added; this extension was decided after seeing the first result and is disclosed as such (Section~\ref{sec:heldout}). Both collections are far less powerful than the development set, and we treat them as worked examples of confirmatory evaluation under a small dataset budget rather than as the paper's main evidence.
+We audit five public encoders spanning three architecture families and two corpus types (real versus synthetic), each at its default output and at a readout layer chosen on development data. The main evidence is a development study on 96 UCR datasets that can detect gains of about 0.24 accuracy points. A preregistered replication on held-out datasets (Section~\ref{sec:heldout}) is too small to be decisive, and we report it as a worked example.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item \textbf{No frozen time-series foundation model beats MiniRocket (main result).} Eight frozen models, three benchmarks, five label budgets: every frozen model is less accurate than MiniRocket on average, by 3.9 to 9.6 points on 96 UCR datasets at five labels per class, all significant after Holm correction (Section~\ref{sec:standalone}).
-\item \textbf{Supporting: nor do they add to it (96 UCR datasets).} Under a linear probe with a learned fusion weight, no frozen encoder is shown to add to MiniRocket at five labels per class while a positive control is detected; with frozen weights gains are small and positive and bounded near one point. A nonlinear probe changes several verdicts, so conclusions are probe-conditional (Section~\ref{sec:explore}).
-\item \textbf{Supporting: the twin lesson.} When encoder features are combined with a baseline's, gains measured against a random twin mostly reflect twin degradation, and a fixed fusion weight can manufacture spurious ``adds'' verdicts. We recommend judging an encoder by whether its own gain interval lies above zero (Section~\ref{sec:twin}).
-\item \textbf{A demonstration of confirmatory evaluation at small scale.} A frozen protocol, pre-run power analysis, validity checks, and a single run on 12 held-out datasets, followed by a second preregistered stage on 15 further datasets. Both are inconclusive on their own, and we state why and how large a collection would suffice (Sections~\ref{sec:method} and~\ref{sec:heldout}).
-\item \textbf{Exploratory context,} clearly labelled, from wearable data, MONSTER, UEA, and recent encoders, with the latter three in appendices (Section~\ref{sec:wear}, Appendix~\ref{app:explore}).
+\item \textbf{No frozen time-series foundation model beats MiniRocket.} Eight frozen models, three benchmarks and five label budgets. On 96 UCR datasets at five labels per class, every model trails MiniRocket under the shared ridge classifier (3.9 to 9.6 points). Every model also trails when it uses its authors' own classifier (2.0 to 12.0 points). All differences are significant after Holm correction. We add a critical-difference analysis, a reproduction of published accuracies, an analysis of where the encoders win, and a cost measurement (Section~\ref{sec:standalone}).
+\item \textbf{Nor do they add much to it, and the twin lesson.} Fused with MiniRocket, frozen encoders add at most about one point, while a positive control is detected. Gains measured against a random-weight twin mostly reflect twin degradation, and a fixed fusion weight can manufacture spurious ``adds'' verdicts. Judge an encoder by its own gain interval (Sections~\ref{sec:explore} and~\ref{sec:twin}).
+\item \textbf{A worked example of confirmatory evaluation at small scale.} A frozen protocol, a power analysis, validity checks, and single runs on 12 and 15 held-out datasets. Both runs are inconclusive, and we state how large a collection would suffice (Section~\ref{sec:heldout}).
 \end{enumerate}
 
 %% ============================================================
@@ -153,7 +147,12 @@ Toto-Open-Base-1.0 & 62.76 & $-9.55$ [$-11.58$, $-7.67$] & $<0.001$ & 79 & 16\\\
 \caption{Frozen encoder alone minus MiniRocket alone at $n=5$, on UCR, UEA and MONSTER, with 95\% BCa intervals over datasets. No point lies to the right of zero; Chronos-2, TimesFM-2.5-200M and Toto-Open-Base-1.0 were not run on UEA.}\label{fig:standalone}
 \end{figure}
 
-\paragraph{UCR.} Every frozen model is less accurate than MiniRocket, by 3.9 to 9.6 points, and every difference is significant after Holm correction (Table~\ref{tab:standalone}). MiniRocket is the more accurate method on 63 to 86 of the 96 datasets. Among frozen models, scale does not close the gap: the two largest, Chronos-T5-large (709M parameters) and MOMENT-1-large (341M), are no better than the 4--8M Mantis models, and the forecasting-oriented models (Chronos-T5-large, Chronos-2, TimesFM-2.5-200M, Toto-Open-Base-1.0) trail the classification-oriented Mantis family by a further 2 to 6 points.
+\paragraph{UCR.} Every frozen model is less accurate than MiniRocket, by 3.9 to 9.6 points, and every difference is significant after Holm correction (Table~\ref{tab:standalone}). MiniRocket is the more accurate method on 63 to 86 of the 96 datasets. Among frozen models, scale does not close the gap: the two largest, Chronos-T5-large (709M parameters) and MOMENT-1-large (341M), are no better than the 4--8M Mantis models, and the forecasting-oriented models (Chronos-T5-large, Chronos-2, TimesFM-2.5-200M, Toto-Open-Base-1.0) trail the classification-oriented Mantis family by a further 2 to 6 points. Ranks tell the same story (Figure~\ref{fig:cd}). A Friedman test rejects equal ranks ($\chi^2_8=147$, $p<10^{-27}$). MiniRocket has the best mean rank (2.73), and pairwise Wilcoxon tests with Holm correction separate it from every frozen model.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.85\linewidth]{figures/cd_n5.pdf}
+\caption{Critical-difference diagram, 96 UCR datasets, $n=5$, shared linear probe. Lower mean rank is better. Bars join methods whose pairwise Wilcoxon signed-rank tests are not significant after Holm correction ($\alpha=0.05$). Script: \texttt{scripts/paper/s3\_cd\_winners.py}.}\label{fig:cd}
+\end{figure}
 
 \paragraph{Label budget.} The deficit is not a five-label artifact (Table~\ref{tab:standalone_n}). From one label per class to the full training set, every frozen model stays 1.7 to 9.6 points below MiniRocket, and the deficit at full labels (3.6 to 7.5 points) is as large as at five. For the three recent models, whose per-dataset results are available at every budget, all 12 intervals exclude zero.
 
@@ -172,9 +171,62 @@ Toto-Open-Base-1.0 & $-6.72$ & $-9.55$ & $-9.40$ & $-7.72$ & $-7.49$\\\bottomrul
 \end{tabular}
 \end{table}
 
+\paragraph{Each method with its published classifier.} Every method is evaluated as its authors evaluate it. MiniRocket is always paired with a ridge classifier \citep{dempster2021minirocket}, which handles its roughly 10,000 features with few labels. A frozen encoder has no fixed classifier: its authors choose a head for their own reported results. We therefore give each encoder the head from its paper, and keep MiniRocket on ridge. The Mantis models get a random forest (200 trees, three seeds) \citep{feofanov2025mantis,mantisv2}. Mantis+ and MantisV2 use the readout recommended in the MantisV2 report: layer 1 and layer 2 respectively, [CLS] token concatenated with the mean token. MOMENT-1-large gets the RBF support-vector machine of its released code \citep{goswami2024moment}. Chronos-T5-large, Chronos-2, TimesFM-2.5-200M and Toto-Open-Base-1.0 have no author-reported classification head. Each of them gets the better of the two heads, chosen by mean accuracy on these same evaluation datasets. This choice favours the encoder. Supports and draws are those of the main comparison (Table~\ref{tab:heads}; script \texttt{scripts/paper/s2\_native\_heads.py}).
+
+Even with these concessions, every model is less accurate than MiniRocket. At $n=5$ the deficits range from 2.0 to 12.0 points, and at full labels from 3.2 to 13.0. All 16 differences are significant after Holm correction ($p\le0.001$). The authors' head helps only the two models whose readout also changes: MantisV2 gains 2.0 points and Mantis+ gains 1.3 points. These two models also have the most wins, 36 and 28 of 96 datasets. For every other model, the authors' head is no better than ridge or is worse. With every model on its own head, a Friedman test again rejects equal ranks ($p<10^{-44}$). MiniRocket keeps the best mean rank at $n=5$ (2.69, against 3.14 for MantisV2, Holm $p=0.017$) and at full labels (2.00 against 3.78) (Figure~\ref{fig:cd_native}). Result 1 holds under the shared probe and with each encoder on its own published head.
+
+\begin{table}[t]\centering\small
+\caption{Each method with its published classifier: encoders with their authors' head, MiniRocket with ridge \citep{dempster2021minirocket}, 96 UCR datasets. $S$ in accuracy points; the ridge column repeats Tables~\ref{tab:standalone} and~\ref{tab:standalone_n}. Own-head $S$ with 95\% BCa intervals; all own-head differences are significant after Holm correction over the eight models ($p\le0.001$). ``Enc.\ better'' counts datasets on which the encoder is more accurate at $n=5$. $^\dagger$No author-reported head: better of RF and SVM, chosen on these datasets. MiniRocket accuracy: 72.31 ($n=5$), 85.55 (all).}\label{tab:heads}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrr}\toprule
+& & \multicolumn{3}{c}{$n=5$} & \multicolumn{2}{c}{all labels}\\\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Model & Own head & ridge $S$ & own-head $S$ [95\% BCa] & Enc.\ better & ridge $S$ & own-head $S$ [95\% BCa]\\\midrule
+MantisV2 & RF, L2 & $-3.97$ & $-2.01$ [$-3.18$, $-0.91$] & 36 & $-4.04$ & $-3.21$ [$-4.16$, $-2.32$]\\
+Mantis+ & RF, L1 & $-4.72$ & $-3.38$ [$-4.72$, $-2.18$] & 28 & $-3.83$ & $-4.26$ [$-5.35$, $-3.30$]\\
+MOMENT-1-large & SVM & $-4.49$ & $-4.76$ [$-6.07$, $-3.59$] & 16 & $-3.95$ & $-3.87$ [$-5.00$, $-2.82$]\\
+Mantis-8M & RF & $-3.93$ & $-5.37$ [$-7.34$, $-3.80$] & 22 & $-3.59$ & $-5.73$ [$-7.20$, $-4.49$]\\
+Chronos-2 & SVM$^\dagger$ & $-6.56$ & $-7.80$ [$-9.77$, $-6.02$] & 20 & $-4.14$ & $-4.93$ [$-6.28$, $-3.68$]\\
+Chronos-T5-large & SVM$^\dagger$ & $-7.12$ & $-8.37$ [$-10.35$, $-6.60$] & 17 & $-5.03$ & $-5.69$ [$-7.14$, $-4.42$]\\
+Toto-Open-Base-1.0 & RF$^\dagger$ & $-9.55$ & $-11.35$ [$-13.65$, $-9.27$] & 13 & $-7.49$ & $-11.76$ [$-13.80$, $-9.91$]\\
+TimesFM-2.5-200M & RF$^\dagger$ & $-9.21$ & $-12.02$ [$-14.11$, $-10.12$] & 9 & $-6.68$ & $-12.99$ [$-14.99$, $-11.19$]\\\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Reproduction of published numbers.} To check our embedding pipeline, we compare our full-label own-head accuracies with published per-dataset results on the datasets both evaluations share (Table~\ref{tab:repro}). For the three Mantis models we are within 0.5 points of the published mean, with per-dataset correlations of 0.97 to 0.99. We are also within 0.8 points of the MOMENT-plus-random-forest numbers reported by the Mantis authors. Our MOMENT-plus-SVM accuracy is 3.7 points \emph{above} that of \citet{goswami2024moment}. MOMENT's embeddings are therefore not under-extracted.
+
+\begin{table}[t]\centering\small
+\caption{Our full-label accuracy versus published per-dataset accuracy on shared UCR datasets. Difference = ours $-$ published, 95\% BCa interval over datasets. Script: \texttt{scripts/paper/s2b\_native\_summary.py}.}\label{tab:repro}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrr}\toprule
+Model + head (source) & Datasets & Ours & Published & Difference [95\% BCa] & Pearson $r$\\\midrule
+Mantis-8M + RF \citep{feofanov2025mantis} & 96 & 79.82 & 79.98 & $-0.16$ [$-0.94$, $+0.49$] & 0.97\\
+Mantis+ + RF \citep{mantisv2} & 96 & 81.29 & 81.50 & $-0.21$ [$-0.85$, $+0.44$] & 0.98\\
+MantisV2 + RF \citep{mantisv2} & 96 & 82.34 & 82.75 & $-0.41$ [$-1.05$, $-0.13$] & 0.99\\
+MOMENT-1-large + RF \citep{feofanov2025mantis} & 96 & 78.99 & 79.82 & $-0.83$ [$-1.57$, $-0.20$] & 0.97\\
+MOMENT-1-large + SVM \citep{goswami2024moment} & 67 & 85.07 & 81.35 & $+3.72$ [$+2.31$, $+5.71$] & 0.87\\\bottomrule
+\end{tabular}}
+\end{table}
+
 \paragraph{Other benchmarks.} On the 20 UEA multivariate datasets every encoder is again below MiniRocket on average ($-3.0$ to $-9.0$ points; significant after Holm for MOMENT and Chronos-T5-large, intervals touching zero for the Mantis family). On the 22 MONSTER datasets the means range from $-1.8$ to $-6.9$ points (significant after Holm for TimesFM-2.5-200M and Toto-Open-Base-1.0). Across 3 benchmarks, 8 frozen models and 5 label budgets, no frozen encoder is above MiniRocket on average and none is significantly better anywhere.
 
-\paragraph{Where the frozen encoders win.} The averages hide dataset-level variation: each frozen encoder is more accurate than MiniRocket on 10 to 31 of the 96 datasets (Table~\ref{tab:standalone}). We report these counts but have not characterised the datasets; doing so is an open analysis.
+\paragraph{Where the frozen encoders win.} The averages hide dataset-level variation: each frozen encoder is more accurate than MiniRocket on 10 to 31 of the 96 datasets (Table~\ref{tab:standalone}), 21\% of all encoder--dataset pairs. The wins are not spread at random (exploratory; \texttt{results/standalone/winners\_*.csv}). \emph{Number of classes} matters most: the mean deficit over the eight models is $-4.3$ points on two-class datasets, $-5.2$ on three to five classes and $-9.8$ above five (Spearman $\rho=-0.44$ between per-dataset mean $S$ and class count, $p<0.001$), and the share of winning pairs falls from 29\% to 25\% to 7\%. \emph{Domain} matters too (Kruskal--Wallis over domains with at least four datasets, $p=0.03$): on the household-electricity \emph{Device} datasets the encoders win half of all pairs, and on ScreenType and RefrigerationDevices all eight models beat MiniRocket, as they do on ChlorineConcentration. These datasets share a source and a length (720), so they count as one finding, not five. ECG (3\% of pairs won), Simulated (8\%) and Motion (15\%) are the encoders' weakest domains. \emph{Series length} and \emph{training-set size} show no relation to $S$ ($|\rho|\le 0.04$). In short, frozen encoders are competitive on coarse, few-class problems over long, smooth consumption profiles, and fall furthest behind when many fine-grained classes must be separated from five examples each.
+
+\paragraph{Cost.} The deficit is not bought back in compute. Table~\ref{tab:cost} gives the wall-clock time to extract features for all 96 datasets (train and test, 163,584 series). MiniRocket ran on 16 CPU threads; each encoder ran on one RTX~2080~Ti GPU, with model loading excluded. The three Mantis models are the only encoders faster than MiniRocket, at 0.65 to 0.76 of its time, and they need a GPU. The other encoders take 1.6 to 45 times as long. The classifier is the same for every arm and costs the same.
+
+\begin{table}[t]\centering\small
+\caption{Feature-extraction wall-clock on the 96 UCR datasets. Per-dataset times come from the main embedding run. MOMENT-1-large and Chronos-T5-large were embedded in batched jobs, so their per-dataset time is estimated as series count $\times$ median time per series from a one-off timing on five datasets of different sizes. Script: \texttt{scripts/paper/s4\_cost.py}.}\label{tab:cost}
+\begin{tabular}{llrrr}\toprule
+Method & Device & Total (s) & Median per dataset (s) & Relative to MiniRocket\\\midrule
+MantisV2 & GPU & 42 & 0.18 & 0.65\\
+Mantis+ & GPU & 45 & 0.17 & 0.70\\
+Mantis-8M & GPU & 49 & 0.19 & 0.76\\
+\textbf{MiniRocket} & CPU & 64 & 0.23 & 1.00\\
+Toto-Open-Base-1.0 & GPU & 104 & 0.38 & 1.6\\
+TimesFM-2.5-200M & GPU & 136 & 0.51 & 2.1\\
+Chronos-2 & GPU & 172 & 0.70 & 2.7\\
+MOMENT-1-large$^\ast$ & GPU & 752 & 3.39 & 11.7\\
+Chronos-T5-large$^\ast$ & GPU & 2899 & 13.06 & 45.2\\\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^\ast$Estimated from one-off timing (4.6 and 17.7 ms per series).}
+\end{table}
 
 \paragraph{What this leaves open.} A frozen encoder that is weaker on its own could still carry information MiniRocket lacks. The rest of the paper tests exactly that, by fusing the two.
 
@@ -353,7 +405,7 @@ On wearable human-activity data the picture differs from UCR. A preregistered de
 
 \begin{itemize}\itemsep0pt
 \item \textbf{Frozen use only.} Every encoder is frozen throughout. Freezing may explain part of the gap to MiniRocket; whether fine-tuning closes it is left to follow-up work \citep{cohen2026finetuned}.
-\item \textbf{The stand-alone comparison is development-stage.} Section~\ref{sec:standalone} uses the development datasets and the same linear probe for every arm; the held-out runs did not include encoder-alone arms.
+\item \textbf{The stand-alone comparison is development-stage.} Section~\ref{sec:standalone} uses the development datasets, with the same linear probe for every arm and, as a check, each encoder's own head (Table~\ref{tab:heads}); the held-out runs did not include encoder-alone arms.
 \item \textbf{Open: the nonlinear readout.} With TabPFN, three frozen encoders appear to add $+1.7$ to $+3.4$ points to MiniRocket, but that pipeline's MiniRocket baseline is 8.9 points weaker than the linear one, and TabPFN on the encoder alone was not run. This exception is unresolved. The size and consistency of the deficit (3.9 to 9.6 points, all eight models, every budget) make it unlikely to reverse, but it has not been confirmed on unseen data.
 \item \textbf{Twelve datasets (and twenty-seven) are not enough.} No margin $\Delta \leq 0.75$ reaches 80\% power, and the failed Hydra validity check confirms that even a genuinely complementary block cannot be detected reliably at this size.
 \item \textbf{C2 is not assessable}, and C1 estimates are imprecise, with intervals extending to +5 or +6 points for some encoders.
@@ -368,11 +420,11 @@ On wearable human-activity data the picture differs from UCR. A preregistered de
 \section{Conclusion}
 %% ============================================================
 
-At five labels per class, and at every other budget we tested, no frozen time-series foundation model is as accurate as MiniRocket under the same linear classifier: eight frozen models trail it by 3.9 to 9.6 points on 96 UCR datasets, and none is ahead on UEA or MONSTER. Fused with MiniRocket, the frozen models add at most about one point. The second message is a change in how such claims are tested when encoder features are combined with a baseline's.
+At five labels per class, and at every other budget we tested, no frozen time-series foundation model is as accurate as MiniRocket, whether under the same linear classifier or under the classifier its authors use: eight frozen models trail it by 3.9 to 9.6 points on 96 UCR datasets, and none is ahead on UEA or MONSTER. Fused with MiniRocket, the frozen models add at most about one point. The second message is a change in how such claims are tested when encoder features are combined with a baseline's.
 
 \paragraph{For those evaluating encoders.} Report the gain of the encoder over the conditioning baseline, $\Bpre$, with its interval, and call an encoder useful only if that interval lies above zero. Report the random twin as a diagnostic of what extra parameters alone do, never as the reference of a verdict. Avoid fixed fusion weights that force the probe to use a block that hurts, since they manufacture verdicts: on our data they turned two encoders with no gain into apparent ``adds'' of $+2.6$ and $+3.6$ points. Include a positive control (here Hydra) so a null can be told from an insensitive test.
 
-\paragraph{For practitioners with five labels per class.} For frozen use, start with MiniRocket: on 96 UCR datasets it is 3.9 to 9.6 points more accurate than any of the eight frozen foundation models we tested, at a fraction of the cost. No frozen encoder demonstrably improves over MiniRocket under a learned-weight linear probe, and with frozen weights gains are at most about one point (and shown below one point for MOMENT, Mantis+ and Chronos-T5-large at the default readout). The held-out collections are consistent with gains near one point for the Mantis variants but cannot exclude zero or three points. Adding more random-kernel blocks (Hydra, MR-Hydra) is at least as promising a first step. A nonlinear probe and wearable data are the two places where larger gains from frozen encoders appear, and neither is confirmed.
+\paragraph{For practitioners with five labels per class.} For frozen use, start with MiniRocket: on 96 UCR datasets it is 3.9 to 9.6 points more accurate than any of the eight frozen foundation models we tested, and it needs no GPU. On a CPU its feature extraction is as fast as the small Mantis models on a GPU and 1.6 to 45 times faster than the larger models (Section~\ref{sec:standalone}). No frozen encoder demonstrably improves over MiniRocket under a learned-weight linear probe, and with frozen weights gains are at most about one point (and shown below one point for MOMENT, Mantis+ and Chronos-T5-large at the default readout). The held-out collections are consistent with gains near one point for the Mantis variants but cannot exclude zero or three points. Adding more random-kernel blocks (Hydra, MR-Hydra) is at least as promising a first step. A nonlinear probe and wearable data are the two places where larger gains from frozen encoders appear, and neither is confirmed.
 
 \paragraph{For confirmatory studies with few datasets.} Do the power analysis first and let it set the study's role. Our 12-dataset replication could not bound a gain below about 1 point and could not pass its own sensitivity check, yet it remains useful as a frozen, single-run record whose interval widths tell the next study how many datasets it needs: roughly 30 to approach a 0.75-point margin, and 96 for 0.24. Our second stage shows the cost of extending after the fact: pooling to 27 datasets tightens intervals, but the extension was decided after seeing the first result, so it can only be reported as secondary. We do not claim pretraining is useless, and we make no claim about fine-tuned encoders. We claim that at this operating point (five labels, frozen encoder, linear probe, MiniRocket baseline) no frozen encoder beats MiniRocket, that any gain from fusing the two is of order one point, and that a random twin combined with the baseline cannot be used to measure it. The open questions within frozen use are the nonlinear probe, the wearable setting, and a larger unexposed collection.
 
@@ -408,6 +460,12 @@ Tools & 310 & 134 & 2926 & 5\\\bottomrule
 \end{table}
 
 \section{Additional Exploratory Evidence}\label{app:explore}
+\begin{figure}[h]\centering
+\includegraphics[width=.8\linewidth]{figures/cd_native_n5.pdf}\\[4pt]
+\includegraphics[width=.8\linewidth]{figures/cd_native_all.pdf}
+\caption{Critical-difference diagrams with each encoder on its authors' head and MiniRocket on ridge, 96 UCR datasets, $n=5$ (top) and full labels (bottom). Lower mean rank is better. Bars join methods whose pairwise Wilcoxon tests are not significant after Holm correction ($\alpha=0.05$).}\label{fig:cd_native}
+\end{figure}
+
 All results here are development-stage and exploratory.
 
 \paragraph{MONSTER (22 datasets).} Four encoders ``add'' on this collection, but the gains concentrate in two datasets (WISDM2 and LenDB). Removing WISDM2 leaves only MantisV2 and Chronos-T5-large with positive verdicts, and against MR-Hydra no encoder adds.
