@@ -1,0 +1,5 @@
+96 datasets
+[Parallel(n_jobs=6)]: Using backend LokyBackend with 6 concurrent workers.
+[Parallel(n_jobs=6)]: Done   6 tasks      | elapsed:  6.7min
+[Parallel(n_jobs=6)]: Done  60 tasks      | elapsed: 11.4min
+[Parallel(n_jobs=6)]: Done  96 out of  96 | elapsed: 20.8min finished

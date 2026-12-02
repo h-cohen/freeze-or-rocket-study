@@ -1,0 +1,9 @@
+1056 tasks, 0 already done
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
+[Parallel(n_jobs=32)]: Done   8 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=32)]: Done  98 tasks      | elapsed: 28.3min
+[Parallel(n_jobs=32)]: Done 224 tasks      | elapsed: 57.5min
+[Parallel(n_jobs=32)]: Done 386 tasks      | elapsed: 70.8min
+[Parallel(n_jobs=32)]: Done 584 tasks      | elapsed: 77.7min
+[Parallel(n_jobs=32)]: Done 818 tasks      | elapsed: 83.4min
+[Parallel(n_jobs=32)]: Done 1056 out of 1056 | elapsed: 175.2min finished

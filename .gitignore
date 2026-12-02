@@ -235,3 +235,4 @@ paper/*.out
 notes/*.aux
 notes/*.log
 notes/*.out
+!data/ucr_DataSummary.csv
