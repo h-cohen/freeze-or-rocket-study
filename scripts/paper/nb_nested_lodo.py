@@ -1,5 +1,5 @@
 """NB (EXPLORATORY, not confirmatory; deviation note reports/new/XB_deviation.md): nested leave-one-dataset-out
-re-selection of the P3 fusion weight and the P2 readout cell, UCR rkjepa set (96 datasets, n = 5).
+re-selection of the P3 fusion weight and the P2 readout cell, UCR freeze_or_rocket set (96 datasets, n = 5).
 
 CPU arithmetic over committed CSVs only; nothing is embedded or fitted.
   weight: results/phase0/p3/p3_loo_choices.csv (L4(a): argmax of mean accuracy over the other 95 datasets, from
@@ -17,7 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa import metrics as M  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
 
 P2 = ROOT / "results" / "phase0" / "p2"
 OUT = ROOT / "results" / "new" / "nested_lodo"

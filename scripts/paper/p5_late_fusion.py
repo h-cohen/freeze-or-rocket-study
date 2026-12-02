@@ -64,7 +64,7 @@ VARIANTS = ("pre",) + tuple(f"twin{t}" for t in C.TWINS)
 def scores(K_SS, K_ES, y_S, classes):
     """Decision scores for E rows and LOO scores for support rows of one block (kernel ridge, LOO
     alpha)."""
-    from rkjepa import probe_linear as PL
+    from freeze_or_rocket import probe_linear as PL
 
     classes = np.asarray(classes)
     Y = PL._onehot(y_S, classes)
@@ -104,7 +104,7 @@ def stack_scores(SR_E, SR_S_loo, SE_E, SE_S_loo, y_S, y_E):
     """
     from sklearn.linear_model import RidgeClassifier
 
-    from rkjepa.metrics import accuracy
+    from freeze_or_rocket.metrics import accuracy
 
     F_S = np.concatenate([SR_S_loo, SE_S_loo], 1)
     F_E = np.concatenate([SR_E, SE_E], 1)
@@ -117,8 +117,8 @@ def stack_scores(SR_E, SR_S_loo, SE_E, SE_S_loo, y_S, y_E):
 
 def run_unit(u, Xp, up, lambdas=LAMBDAS):
     """One (dataset, encoder, variant) unit: pairing accuracy at each lambda and the stack."""
-    from rkjepa.metrics import accuracy
-    from rkjepa.pipeline import GramSet
+    from freeze_or_rocket.metrics import accuracy
+    from freeze_or_rocket.pipeline import GramSet
 
     G = GramSet(Xp, up.P, up.Erows, None)
     GR = up.R
@@ -150,8 +150,8 @@ def run_unit(u, Xp, up, lambdas=LAMBDAS):
 
 
 def run(args):
-    from rkjepa.pipeline import UnitProbe
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import UnitProbe
+    from freeze_or_rocket.units import get_unit
 
     datasets = args.datasets or C.audit_datasets()
     assert len(set(datasets)) == len(datasets)
@@ -228,7 +228,7 @@ def loo_choice(A: np.ndarray) -> tuple[int, np.ndarray, float]:
 def select(args):
     import pandas as pd
 
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
 
     df = pd.read_csv(args.out_dir / "p5_units.csv")
     datasets = sorted(df.dataset.unique())
@@ -312,9 +312,9 @@ def select(args):
 def repro_check(args):
     import pandas as pd
 
-    from rkjepa.metrics import accuracy
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.metrics import accuracy
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     ds = args.repro_dataset or C.audit_datasets()[0]
     enc = args.repro_encoder
@@ -360,8 +360,8 @@ def dry_run(args):
     """Synthetic unit through the fusion/stacking path, then planted-answer selection."""
     import pandas as pd
 
-    from rkjepa import probe_linear as PL
-    from rkjepa.units import Unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.units import Unit
 
     rng = np.random.default_rng(args.seed)
     yF = np.repeat(np.arange(2), 3).astype(np.int64)
@@ -372,7 +372,7 @@ def dry_run(args):
 
     Rfake = rng.normal(size=(len(yF) + len(yE), 8)).astype(np.float32)
     Xfake = Rfake + rng.normal(0.3, size=Rfake.shape).astype(np.float32)
-    from rkjepa.pipeline import UnitProbe
+    from freeze_or_rocket.pipeline import UnitProbe
 
     up = UnitProbe(u, Rfake, device=None, budgets=(2,), draws=(0, 1))
     rows, cpu = run_unit(u, Xfake, up)
@@ -461,7 +461,7 @@ def main():
     ap.add_argument("--repro-encoder", default="mantis")
     ap.add_argument("--repro-tolerance", type=float, default=1e-9)
     ap.add_argument("--dry-dataset", default="dry")
-    ap.add_argument("--dry-dir", type=Path, default=Path("/tmp/rkjepa/phase0_dry"))
+    ap.add_argument("--dry-dir", type=Path, default=Path("/tmp/freeze_or_rocket/phase0_dry"))
     ap.add_argument("--expect-datasets", type=int, default=96)
     ap.add_argument("--no-select", action="store_true")
     ap.add_argument("--seed", type=int, default=20261125)

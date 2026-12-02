@@ -60,8 +60,8 @@ def _unit_rows(u, draws, n, alphas, baseline_names=BASELINES):
     """Fit each baseline on each support draw, predict E; returns (rows, timing)."""
     from sklearn.linear_model import RidgeClassifierCV
 
-    from rkjepa.metrics import accuracy
-    from rkjepa.units import draw_support
+    from freeze_or_rocket.metrics import accuracy
+    from freeze_or_rocket.units import draw_support
 
     blocks, prep = _prepared_blocks(u, baseline_names)
     nF = len(u.yF)
@@ -91,7 +91,7 @@ def _unit_rows(u, draws, n, alphas, baseline_names=BASELINES):
 
 
 def run(args):
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.units import get_unit
 
     datasets = args.datasets or C.audit_datasets()
     assert len(set(datasets)) == len(datasets), "duplicate dataset in --datasets"
@@ -149,7 +149,7 @@ def _probe_r_rows(dataset: str, n: int, draws: int):
 def summarize(args):
     import pandas as pd
 
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
 
     units_csv = args.out_dir / "p4_units.csv"
     df = pd.read_csv(units_csv)
@@ -185,8 +185,8 @@ def summarize(args):
 
 def repro_check(args):
     """Prepared R + the probe's R-alone arm must reproduce the committed results/audit R rows."""
-    from rkjepa.pipeline import UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     ds = args.repro_dataset or C.audit_datasets()[0]
     u = get_unit(ds, 0)
@@ -216,8 +216,8 @@ def repro_check(args):
 
 def dry_run(args):
     """Synthetic unit through the same fitting path; planted answer on the paired machinery."""
-    from rkjepa import metrics as M
-    from rkjepa.units import Unit
+    from freeze_or_rocket import metrics as M
+    from freeze_or_rocket.units import Unit
 
     assert len(args.alphas) == 10, args.alphas
     rng = np.random.default_rng(args.seed)

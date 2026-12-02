@@ -73,7 +73,7 @@ def transform_params(pre, twin, kind, seed):
 
 def build_mantis(fam, variant, device):
     sys.path.insert(0, str(ROOT / "src"))
-    from rkjepa.blocks import mantis as MB
+    from freeze_or_rocket.blocks import mantis as MB
 
     m = re.fullmatch(r"L(\d+)(pre|twin(\d+))", variant)
     if m:
@@ -108,7 +108,7 @@ def run(family, variant, jobs, batch, device="cuda"):
     hook = {}
     if family in ("mantis", "mantis_plus", "mantis_v2"):
         sys.path.insert(0, str(ROOT / "src"))
-        from rkjepa.blocks import mantis as MB
+        from freeze_or_rocket.blocks import mantis as MB
         net = build_mantis(family, variant, device)
         emb = lambda X: MB.embed(net, X, device)  # noqa: E731
     elif family == "moment":

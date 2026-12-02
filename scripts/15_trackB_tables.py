@@ -15,8 +15,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import ROOT  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import ROOT  # noqa: E402
 
 AUD = ROOT / "results" / "audit"
 E1 = ROOT / "results" / "exploratory" / "e1"
@@ -41,7 +41,7 @@ class Scorer:
     """Pooled (all folds of a dataset) or single-unit scorer with a subject bootstrap."""
 
     def __init__(self, keys):
-        from rkjepa.units import get_unit
+        from freeze_or_rocket.units import get_unit
         self.keys = keys
         ys, gs, cls = [], [], set()
         for k in keys:
@@ -95,7 +95,7 @@ def table(sc, base_root, base_block, alone_root, fused_root, extra_refs=(), **kw
 
 
 def run(name, base_root, base_block, alone_root, fused_root, refs):
-    from rkjepa.units import trackb_unit_keys
+    from freeze_or_rocket.units import trackb_unit_keys
     rd, ru = [], []
     for ds in DS:
         keys = trackb_unit_keys((ds,))

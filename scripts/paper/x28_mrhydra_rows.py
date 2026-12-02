@@ -39,7 +39,7 @@ CAP_S = 5 * 3600
 
 
 def unit_keys():
-    from rkjepa.units import ucr_set
+    from freeze_or_rocket.units import ucr_set
 
     return [(d, 0) for d in ucr_set("audit_set")]
 
@@ -78,9 +78,9 @@ def _add_overwritten(out_dir: Path, cpu_s: float) -> None:
 
 
 def refit_unit(key, args, out_dir: Path):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.probe_linear import W_GRID
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.probe_linear import W_GRID
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(*key)
     d = unit_dir(out_dir)
@@ -157,9 +157,9 @@ def run_units(args):
 
 
 def repro_check(args):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.probe_linear import W_GRID
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.probe_linear import W_GRID
+    from freeze_or_rocket.units import get_unit
 
     ds = args.repro_dataset
     u = get_unit(ds, 0)
@@ -209,7 +209,7 @@ def estimate(args):
     per-weight probe refits, which are pool-only and independent of width; the proxy is stated in
     DEVIATIONS X28. Rows/eval counts are those the probe uses (support_pool=True, n = 5, 10 draws).
     """
-    from rkjepa.units import draw_support, get_unit
+    from freeze_or_rocket.units import draw_support, get_unit
 
     meas = json.loads(Path(args.measured_json).read_text())
     w_meas = int(meas.get("raw_width", meas["width"]))   # raw cache width, same basis as the totals
@@ -243,9 +243,9 @@ def estimate(args):
 
 
 def dry_run(args):
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.probe_linear import W_GRID
-    from rkjepa.units import Unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.probe_linear import W_GRID
+    from freeze_or_rocket.units import Unit
 
     rng = np.random.default_rng(args.seed)
     yF, yE = np.array([0, 0, 0, 1, 1, 1]), np.array([0, 1, 0, 1])

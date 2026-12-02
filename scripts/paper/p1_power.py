@@ -3,7 +3,7 @@
 Block for one series (spec): z = sqrt(rho) * P r + sqrt(1-rho) * (gamma M[y] + eps)
   r   standardised MiniRocket vector (the probe's prepared R block, / sqrt(width));
   P   fixed 128 x width Gaussian projection, columns scaled to unit variance on the fit cap;
-  M, eps from rkjepa.blocks.planted (gamma * M[class] + eps, seed = the cell's planted seed).
+  M, eps from freeze_or_rocket.blocks.planted (gamma * M[class] + eps, seed = the cell's planted seed).
 
 Grid (X24 / addendum): rho in {0, 0.5, 0.8, 0.95}; gamma in the repo's planted grid
 {0, 0.5, 1, 2, 4, 8}; 5 block seeds (0, 7, 42, 123, 2026); 10 replicates; n = 5; 10 draws; 96 UCR
@@ -63,7 +63,7 @@ def projected_r(u, seed: int, dim: int = DIM, Xp: np.ndarray | None = None) -> n
     ``Xp`` is the already prepared R block (the run passes its guarded copy); by default it comes from
     ``pipeline.prepared_block``.
     """
-    from rkjepa.pipeline import prepared_block
+    from freeze_or_rocket.pipeline import prepared_block
 
     if Xp is None:
         Xp, _ = prepared_block(u, "R")
@@ -85,7 +85,7 @@ def planted_seed(block_seed: int, replicate: int) -> int:
 
 def cell_block(U: np.ndarray, y_all: np.ndarray, n_classes: int, rho: float, gamma: float,
                seed: int) -> np.ndarray:
-    from rkjepa.blocks.planted import planted
+    from freeze_or_rocket.blocks.planted import planted
 
     Z = (np.sqrt(rho) * U + np.sqrt(1.0 - rho) * planted(y_all, n_classes, gamma,
                                                          dim=U.shape[1], seed=seed)).astype(np.float32)
@@ -105,7 +105,7 @@ def run_dataset(u, args):
     Per cell: one probe run per fixed-weight arm (PI ruling: w = 0.75 and w = 0.90, separate arms) and
     one learned-LOO-weight run.
     """
-    from rkjepa.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
 
     Rp, dropped_R, _ = C.guarded_block(u, "R")
     up = UnitProbe(u, Rp, device=None, budgets=(args.n,), draws=tuple(range(args.draws)))
@@ -169,7 +169,7 @@ def _check_stored_arms(units_csv: Path, fixed_weights) -> None:
 
 
 def run(args):
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.units import get_unit
 
     print(f"P1 fixed-weight arms {list(args.fixed_weights)} + learned LOO weight", flush=True)
     datasets = args.datasets or C.audit_datasets()
@@ -249,7 +249,7 @@ def test_family(B, groups, alpha, n_flips, flip_seed, n_boot, bca_seed, deltas):
 
     C1 rejection rule (X24 addendum, PI ruling): Holm p < alpha AND the Holm-level BCa lower bound > 0.
     """
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
 
     n = B.shape[0]
     p = np.array([M.signflip_test(B[m], n_flips=n_flips, seed=flip_seed) for m in range(n)])
@@ -387,8 +387,8 @@ def repro_check(args):
     """Prepared R + probe R-alone must reproduce the committed results/audit R rows (same draws)."""
     import pandas as pd
 
-    from rkjepa.pipeline import UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     ds = args.repro_dataset or C.audit_datasets()[0]
     u = get_unit(ds, 0)
@@ -419,8 +419,8 @@ def repro_check(args):
 
 def dry_run(args):
     """Synthetic unit through the cell path + planted-answer check of the power/MDB machinery."""
-    from rkjepa import metrics as M
-    from rkjepa.units import Unit
+    from freeze_or_rocket import metrics as M
+    from freeze_or_rocket.units import Unit
 
     rng = np.random.default_rng(args.seed)
     yF = np.repeat(np.arange(2), 2).astype(np.int64)
@@ -429,7 +429,7 @@ def dry_run(args):
              np.zeros((len(yE), 1, 8), np.float32), yE, None, None, np.arange(len(yF)),
              np.arange(2))
 
-    import rkjepa.pipeline as P
+    import freeze_or_rocket.pipeline as P
 
     orig = P.prepared_block
     P.prepared_block = lambda uu, name: (rng.normal(size=(len(yF) + len(yE), 12)).astype(np.float32),
@@ -571,7 +571,7 @@ def main():
     ap.add_argument("--repro-dataset", default=None)
     ap.add_argument("--repro-tolerance", type=float, default=1e-9)
     ap.add_argument("--dry-dataset", default="dry")
-    ap.add_argument("--dry-dir", type=Path, default=Path("/tmp/rkjepa/phase0_dry"))
+    ap.add_argument("--dry-dir", type=Path, default=Path("/tmp/freeze_or_rocket/phase0_dry"))
     ap.add_argument("--no-stats", action="store_true")
     ap.add_argument("--seed", type=int, default=20261125)
     ap.add_argument("--dry-run", action="store_true")

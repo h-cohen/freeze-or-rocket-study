@@ -98,13 +98,13 @@ B_COLS = ["dataset", "encoder", "readout", "cell", "acc_R", "acc_pre", "acc_twin
           "B_pre_points", "B_twin_points", "G_cond_points", "acc_learned_pre",
           "B_learned_pre_points", "learned_probe", "w_pre", "w_twin", "twin_arm", "n_draws",
           "guard_dropped_pre", "width_default", "width_chosen"]
-# the frozen ridge grid (src/rkjepa/probe_linear.py line 23); asserted equal to PL.ALPHA_GRID in main
+# the frozen ridge grid (src/freeze_or_rocket/probe_linear.py line 23); asserted equal to PL.ALPHA_GRID in main
 ALPHAS = tuple(float(a) for a in np.logspace(-3, 3, 10))
 assert len(ALPHAS) == 10
 
 
 def assert_alphagrid() -> None:
-    from rkjepa import probe_linear as PL
+    from freeze_or_rocket import probe_linear as PL
 
     assert ALPHAS == tuple(float(x) for x in PL.ALPHA_GRID), (ALPHAS, PL.ALPHA_GRID)
 
@@ -115,7 +115,7 @@ def heldout_names() -> set[str]:
 
 
 def guard_no_heldout(names) -> None:
-    """Stages without .go never touch H, H2 or W by name (synthetic/rkjepa data only)."""
+    """Stages without .go never touch H, H2 or W by name (synthetic/freeze_or_rocket data only)."""
     bad = sorted(set(names) & heldout_names())
     if bad:
         raise SystemExit(f"refusing held-out dataset(s) {bad} outside the guarded run")
@@ -163,8 +163,8 @@ def heldout_unit(name: str):
 
     from aeon.datasets import load_classification
 
-    from rkjepa.common import load_config
-    from rkjepa.units import Unit, draw_cap
+    from freeze_or_rocket.common import load_config
+    from freeze_or_rocket.units import Unit, draw_cap
 
     assert name in TARGET, f"{name} is not in the frozen collection H2"
     if not GO_FILE.exists():
@@ -195,7 +195,7 @@ def heldout_unit(name: str):
 
 
 def audit_unit(name: str):
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.units import get_unit
 
     assert name in C.audit_datasets(), f"{name} is not one of the 96 UCR audit-set datasets"
     return get_unit(name, 0)
@@ -258,7 +258,7 @@ def default_block(family: str, variant: str) -> str:
 
 # ================================================================================== embeddings
 def set_emb_dir(path: Path) -> None:
-    from rkjepa.blocks import cache
+    from freeze_or_rocket.blocks import cache
 
     cache.EMB = Path(path)
     cache.EMB.mkdir(parents=True, exist_ok=True)
@@ -269,13 +269,13 @@ def series_path(ds: str) -> Path:
 
 
 def _emb() -> Path:
-    from rkjepa.blocks import cache
+    from freeze_or_rocket.blocks import cache
 
     return cache.EMB
 
 
 def ensure_series(u) -> None:
-    from rkjepa.prepare import znorm
+    from freeze_or_rocket.prepare import znorm
 
     p = series_path(u.dataset)
     if p.exists():
@@ -293,8 +293,8 @@ def ensure_series(u) -> None:
 
 def cpu_blocks(u, args) -> dict:
     """R, Hydra, QUANT, MultiRocket fitted on the F cap rows (the 02_embed.py functions)."""
-    from rkjepa.blocks import cache, reference
-    from rkjepa.blocks.minirocket import minirocket
+    from freeze_or_rocket.blocks import cache, reference
+    from freeze_or_rocket.blocks.minirocket import minirocket
 
     Xz = np.load(series_path(u.dataset))
     assert Xz.shape[0] == len(u.yF) + len(u.yE)
@@ -338,7 +338,7 @@ def embed_family(u, family: str, variant: str, args, gpu_uuid: str) -> dict:
         cmd.append("--measure-only")
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=gpu_uuid)
     if family in ("moment", "chronos"):
-        from rkjepa._secrets import HF_TOKEN
+        from freeze_or_rocket._secrets import HF_TOKEN
 
         env["HF_TOKEN"] = HF_TOKEN
     print("RUN " + " ".join(cmd), flush=True)
@@ -356,7 +356,7 @@ def embed_family(u, family: str, variant: str, args, gpu_uuid: str) -> dict:
 
 
 def _save_block(ds: str, block: str, Z: np.ndarray, meta: dict) -> None:
-    from rkjepa.blocks import cache
+    from freeze_or_rocket.blocks import cache
 
     assert Z.ndim == 2 and Z.shape[0] > 0 and Z.shape[1] > 0, (block, Z.shape)
     assert np.isfinite(Z).all(), block
@@ -418,7 +418,7 @@ def embed_mantis_both(family, variant, Xz, device, batch):
     """Default output (final CLS) and the P2 chosen cell (mean over non-CLS tokens) in one pass."""
     import torch
 
-    from rkjepa.blocks import mantis as MB
+    from freeze_or_rocket.blocks import mantis as MB
 
     if variant == "pre":
         net = MB.load(family, device)
@@ -481,10 +481,10 @@ def embed_moment_both(variant, Xz, device, batch):
 
     import torch
 
-    from rkjepa._secrets import HF_TOKEN
+    from freeze_or_rocket._secrets import HF_TOKEN
 
     spec = importlib.util.spec_from_file_location(
-        "moment_worker", ROOT / "src" / "rkjepa" / "blocks" / "moment_worker.py")
+        "moment_worker", ROOT / "src" / "freeze_or_rocket" / "blocks" / "moment_worker.py")
     W = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(W)
     from momentfm.utils.masking import Masking
@@ -531,10 +531,10 @@ def embed_chronos_both(variant, Xz, device, batch):
 
     import torch
 
-    from rkjepa._secrets import HF_TOKEN
+    from freeze_or_rocket._secrets import HF_TOKEN
 
     spec = importlib.util.spec_from_file_location(
-        "chronos_worker", ROOT / "src" / "rkjepa" / "blocks" / "chronos_worker.py")
+        "chronos_worker", ROOT / "src" / "freeze_or_rocket" / "blocks" / "chronos_worker.py")
     W = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(W)
     ckpt, rev = CHRONOS
@@ -588,7 +588,7 @@ def embed_all(u, settings, args, gpu_uuid: str, variants_override=None) -> dict:
 # ================================================================================== probe
 def _alpha_smallest_tie(K_SS, K_ES, yS, classes):
     """Ridge strength by closed-form LOO; ties go to the smaller ridge strength (addendum 3 s3)."""
-    from rkjepa import probe_linear as PL
+    from freeze_or_rocket import probe_linear as PL
 
     classes = np.asarray(classes)
     Y = PL._onehot(yS, classes)
@@ -609,7 +609,7 @@ def _alpha_smallest_tie(K_SS, K_ES, yS, classes):
 
 def predict_primary(up, G, w=None):
     """Primary probe rows (one per support draw) with the addendum tie rule; G None -> R alone."""
-    from rkjepa import probe_linear as PL
+    from freeze_or_rocket import probe_linear as PL
 
     rows = []
     for n, d, s in up.settings:
@@ -640,8 +640,8 @@ def alone_rows(u, preps, draws, n, alphas) -> list[dict]:
     """MiniRocket / MultiRocket / MR-Hydra alone with aeon's default RidgeClassifierCV (P4 path)."""
     from sklearn.linear_model import RidgeClassifierCV
 
-    from rkjepa.metrics import accuracy
-    from rkjepa.units import draw_support
+    from freeze_or_rocket.metrics import accuracy
+    from freeze_or_rocket.units import draw_support
 
     nF = len(u.yF)
     rows = []
@@ -681,7 +681,7 @@ def unit_row(**kw) -> dict:
 
 def score_dataset(u, settings, args, out_rows: dict) -> dict:
     """All scores of one dataset (never call on held-out data without --confirm-heldout)."""
-    from rkjepa.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
 
     preps, dropped, widths = {}, {}, {}
     for name in ("R", "hydra", "quant", "multirocket", "mr_hydra"):
@@ -976,7 +976,7 @@ def _unused_marker():
 
 def acquire_gpu_lock(uuid: str):
     """Approved UUID, free check BY INDEX (the host's UUID query errors), O_EXCL lock file."""
-    from rkjepa.common import GPU_UUID
+    from freeze_or_rocket.common import GPU_UUID
 
     assert uuid in C.ALLOWED_GPUS, f"unapproved GPU UUID {uuid}"
     idx = {v: k for k, v in GPU_UUID.items()}[uuid]
@@ -1088,7 +1088,7 @@ class Ragged(list):
 
 def _c1c2_table(df, encs, tier: str, c2_assessable: bool, source: str):
     """C1/C2 table for one family (encs x READOUTS), Holm within the family (addendum 4 section 3)."""
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
 
     tests = [(f, r) for f in encs for r in READOUTS]
     rows, dsets = [], []
@@ -1150,7 +1150,7 @@ def stats(args, c2_assessable: bool | None = None, out_dir: Path | None = None,
     encoders present in h2_b.csv form a separate EXPLORATORY family (labelled, never confirmatory)."""
     import pandas as pd
 
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
 
     od = Path(out_dir) if out_dir is not None else OUT
     if frozen_check:
@@ -1192,7 +1192,7 @@ def stats(args, c2_assessable: bool | None = None, out_dir: Path | None = None,
                             C3=bool(lo > 0.0), confirmatory=(j == best),
                             selection=("largest mean B_pre over the 6 confirmatory tests (addendum 3 "
                                        "rule, H2 data)" if j == best else
-                                       "not selected; reported for rkjepa only"),
+                                       "not selected; reported for freeze_or_rocket only"),
                             source="results/phase2/H2/h2_b.csv, h2_baselines.csv [derived here]"))
     C.write_csv(od / "h2_c3.csv", c3_rows)
     comp = []
@@ -1273,9 +1273,9 @@ def validity(args) -> dict:
     import pandas as pd
 
     import p1_power as P1
-    from rkjepa import metrics as M
-    from rkjepa.blocks.planted import planted
-    from rkjepa.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket import metrics as M
+    from freeze_or_rocket.blocks.planted import planted
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
 
     guard_confirm(args, list(TARGET))
     assert args.n == 5 and args.draws == 10, (args.n, args.draws)
@@ -1386,7 +1386,7 @@ def measure_embed(args) -> None:
     deleted logic-wise by living under --scratch. GPU: whatever CUDA_VISIBLE_DEVICES / --gpu-uuid says
     (index 0 or 6 for dry runs). No GPU lock is taken, no result row under results/ is written.
     """
-    from rkjepa.prepare import znorm
+    from freeze_or_rocket.prepare import znorm
 
     ds = args.measure_embed
     assert ds in TARGET, ds
@@ -1422,9 +1422,9 @@ def measure_embed(args) -> None:
 # ================================================================================== dry run
 def dry_run(args) -> None:
     """Synthetic unit through the whole path (no models, no GPU) and the guard/stat machinery."""
-    from rkjepa import metrics as M
-    from rkjepa.pipeline import UnitProbe
-    from rkjepa.units import Unit
+    from freeze_or_rocket import metrics as M
+    from freeze_or_rocket.pipeline import UnitProbe
+    from freeze_or_rocket.units import Unit
 
     assert DELTA == 1.00 and LEAD_W == 0.90
     assert len(HELDOUT_H) == 12 and len(TARGET) == 15 and len(HELDOUT_W) == 3
@@ -1457,7 +1457,7 @@ def dry_run(args) -> None:
     except SystemExit:
         pass
     # the addendum tie rule picks the smaller alpha on an exact tie
-    from rkjepa import probe_linear as _PL
+    from freeze_or_rocket import probe_linear as _PL
 
     a1, a2 = _alpha_smallest_tie(np.eye(4), np.eye(4)[:2], np.array([0, 0, 1, 1]),
                                  np.array([0, 1]))
@@ -1628,7 +1628,7 @@ def main():
                     help="planted-check tolerance (addendum 3 section 6: +/- 15 percentage points)")
     ap.add_argument("--repro-dataset", default="ACSF1")
     ap.add_argument("--measure-unit", default=None,
-                    help="one rkjepa-set UCR dataset, full unit, scratch cache (cost measurement)")
+                    help="one audit-set UCR dataset, full unit, scratch cache (cost measurement)")
     ap.add_argument("--stage", choices=("embed-worker",), default=None)
     ap.add_argument("--family", default="mantis")
     ap.add_argument("--variant", default="pre")

@@ -15,8 +15,8 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import ROOT  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import ROOT  # noqa: E402
 
 OUT = ROOT / "results" / "exploratory"
 AUD = ROOT / "results" / "audit"
@@ -47,7 +47,7 @@ def fused_wide(df, arm="fused"):
 # ------------------------------------------------------------------ Track B pooled helper
 class Pooled:
     def __init__(self, ds, n_boot=2000):
-        from rkjepa.units import get_unit, trackb_unit_keys
+        from freeze_or_rocket.units import get_unit, trackb_unit_keys
         self.keys = [k for k in trackb_unit_keys((ds,))]
         ys, gs, cls = [], [], set()
         for k in self.keys:

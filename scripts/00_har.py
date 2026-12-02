@@ -11,8 +11,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa import data_har as H  # noqa: E402
-from rkjepa.common import ROOT, load_config, config_hash, git_commit  # noqa: E402
+from freeze_or_rocket import data_har as H  # noqa: E402
+from freeze_or_rocket.common import ROOT, load_config, config_hash, git_commit  # noqa: E402
 
 
 def check_config():

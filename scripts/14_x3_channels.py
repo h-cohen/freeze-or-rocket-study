@@ -35,7 +35,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rkjepa.common import ROOT, config_hash, git_commit  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, git_commit  # noqa: E402
 
 OUT = ROOT / "results" / "x3"
 LOG = ROOT / "results" / "logs" / "x3_failures.log"
@@ -44,10 +44,10 @@ CHANNEL0 = {"uci_har": "body_acc_x", "mhealth": "chest_acc_x", "harth": "back_x"
 
 def baseline(u, Xz, kind):
     """Cached raw baseline block: 'R_perchannel' (X3a) or 'R_ch0' (X3b)."""
-    from rkjepa.blocks import cache
-    from rkjepa.blocks.minirocket import minirocket
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.blocks.minirocket import minirocket
     if kind == "R512":
-        from rkjepa.pipeline import _load
+        from freeze_or_rocket.pipeline import _load
         return _load(u, "R512")
     if cache.exists(u.key, kind):
         return cache.load(u.key, kind)
@@ -61,30 +61,30 @@ def baseline(u, Xz, kind):
 
 
 def prep(u, Z):
-    from rkjepa.blocks.reference import impute_nan
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket.blocks.reference import impute_nan
+    from freeze_or_rocket.prepare import BlockPrep
     Z, _ = impute_nan(np.asarray(Z, np.float32), u.cap)
     return BlockPrep.fit(Z[u.cap]).transform(Z).astype(np.float32)
 
 
 def run_unit(key, exp):
-    from rkjepa.blocks import cache
-    from rkjepa.pipeline import GramSet, UnitProbe, encoder_blocks
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, encoder_blocks
+    from freeze_or_rocket.units import get_unit
     u = get_unit(*key)
     d = (ROOT / "results" / "a3" / "r512_probe" / u.key) if exp == "a3r512" else (OUT / exp / u.key)
     d.mkdir(parents=True, exist_ok=True)
-    from rkjepa.data_new import NEW_DATASETS
-    from rkjepa.pipeline import ENCODERS, NEW_ENCODERS
+    from freeze_or_rocket.data_new import NEW_DATASETS
+    from freeze_or_rocket.pipeline import ENCODERS, NEW_ENCODERS
     # PREREG-ADDENDUM-2 A2 (descriptive): on the new datasets X3a also covers the three new encoders
-    from rkjepa.data_a3 import A3_DATASETS
+    from freeze_or_rocket.data_a3 import A3_DATASETS
     blocks = encoder_blocks(ENCODERS + NEW_ENCODERS) if u.dataset in NEW_DATASETS + A3_DATASETS else encoder_blocks()
     base = {"x3a": "R_perchannel", "x3b": "R_ch0", "a3r512": "R512"}[exp]
     if all((d / f"{b}.csv").exists() for b in [base] + blocks):
         return
     Xz = import_module("02_embed").Xz_of(u)
     C = Xz.shape[1]
-    from rkjepa.data_har import load as har_load  # channel names, to record the channel used
+    from freeze_or_rocket.data_har import load as har_load  # channel names, to record the channel used
     ch = list(har_load(u.dataset, ROOT)["channels"])
     if exp == "x3b":
         assert ch[0] == CHANNEL0[u.dataset], (u.dataset, ch[0])
@@ -117,7 +117,7 @@ def run_unit(key, exp):
             t1 = time.time()
             Z = cache.load(u.key, b)
             if exp in ("x3a", "a3r512"):
-                from rkjepa.pipeline import prepared_block
+                from freeze_or_rocket.pipeline import prepared_block
                 Xp, _ = prepared_block(u, b)            # Stage 1 Track B block (PCA rule included)
             else:
                 assert Z.shape[1] % C == 0, (b, Z.shape, C)
@@ -134,7 +134,7 @@ def run_unit(key, exp):
 
 
 def main():
-    from rkjepa.units import trackb_unit_keys
+    from freeze_or_rocket.units import trackb_unit_keys
     ap = argparse.ArgumentParser()
     ap.add_argument("exp", choices=["x3a", "x3b", "a3r512"])
     ap.add_argument("--shard", default="0/1")

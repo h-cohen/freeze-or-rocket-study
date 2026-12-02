@@ -17,8 +17,8 @@ from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import ROOT  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import ROOT  # noqa: E402
 
 S3 = import_module("03_stats")
 OUT = ROOT / "results" / "secondary"

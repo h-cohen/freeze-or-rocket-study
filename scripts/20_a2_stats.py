@@ -39,11 +39,11 @@ from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import config_hash, git_commit  # noqa: E402
-from rkjepa.data_new import NEW_DATASETS  # noqa: E402
-from rkjepa.pipeline import ENCODERS, NEW_ENCODERS, PLANTED_GAMMA, TWIN_SEEDS  # noqa: E402
-from rkjepa.units import get_unit, trackb_unit_keys  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import config_hash, git_commit  # noqa: E402
+from freeze_or_rocket.data_new import NEW_DATASETS  # noqa: E402
+from freeze_or_rocket.pipeline import ENCODERS, NEW_ENCODERS, PLANTED_GAMMA, TWIN_SEEDS  # noqa: E402
+from freeze_or_rocket.units import get_unit, trackb_unit_keys  # noqa: E402
 
 AUD = ROOT / "results" / "audit"
 X3A = ROOT / "results" / "x3" / "x3a"

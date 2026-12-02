@@ -34,8 +34,8 @@ def keys():
 
 
 def cpu_one(key):
-    from rkjepa.blocks import reference
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.blocks import reference
+    from freeze_or_rocket.units import get_unit
     E = import_module("02_embed")
     u = get_unit(*key)
     npy, js = EMB / u.key / "multirocket.npy", EMB / u.key / "multirocket.json"
@@ -58,9 +58,9 @@ def gpu_total():
 def gpu(g, shard):
     import pandas as pd
     import numpy as np
-    from rkjepa.common import config_hash, git_commit
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.common import config_hash, git_commit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
     os.environ["CUDA_VISIBLE_DEVICES"] = UUID[g]
     lock = ROOT / "results" / "logs" / "gpu_locks" / f"{UUID[g]}.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +109,7 @@ def gpu(g, shard):
 def stats():
     import numpy as np
     import pandas as pd
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
     S3 = import_module("03_stats")
     S2 = import_module("07_stage2")
     k3 = S2._load(OUT)

@@ -65,18 +65,18 @@ def orchestrate(units, models, gpu):
     sys.path.insert(0, str(ROOT / "scripts"))
     from importlib import import_module
 
-    from rkjepa._secrets import HF_TOKEN
-    from rkjepa.blocks import cache
-    from rkjepa.common import gpu_visible, manifest
-    from rkjepa.pipeline import TWIN_SEEDS
-    from rkjepa.units import get_unit
+    from freeze_or_rocket._secrets import HF_TOKEN
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.common import gpu_visible, manifest
+    from freeze_or_rocket.pipeline import TWIN_SEEDS
+    from freeze_or_rocket.units import get_unit
 
     E = import_module("02_embed")
     P = _pilot()
     keys = E.unit_keys(units)
     # Track B (PREREG-ADDENDUM-2 A2): frozen encoders embed each dataset once ("<ds>__all", cache order),
     # and per-fold files are row slices (02_embed.slice_folds), as for the existing encoders.
-    from rkjepa.units import TRACK_B
+    from freeze_or_rocket.units import TRACK_B
     trackb = [k for k in keys if k[0] in TRACK_B]
     targets = [k for k in keys if k[0] not in TRACK_B] + E.embed_targets(trackb)
     for k in targets:

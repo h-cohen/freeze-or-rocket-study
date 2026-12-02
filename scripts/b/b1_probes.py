@@ -36,7 +36,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import probe_linear as PL  # noqa: E402
+from freeze_or_rocket import probe_linear as PL  # noqa: E402
 
 OUT = ROOT / "results" / "b1"
 S_MULT = (0.5, 1.0, 2.0)
@@ -44,7 +44,7 @@ MLP = dict(hidden=256, lr=1e-2, steps=300, wd=1e-2, seed=0)
 
 
 def default_blocks():
-    from rkjepa.pipeline import ENCODERS, NEW_ENCODERS, encoder_blocks
+    from freeze_or_rocket.pipeline import ENCODERS, NEW_ENCODERS, encoder_blocks
     return encoder_blocks(ENCODERS) + encoder_blocks(NEW_ENCODERS) + ["hydra", "planted__g0", "planted__g1"]
 
 
@@ -157,9 +157,9 @@ def combine_w(SR_loo, P_loo, Y):
 
 # ------------------------------------------------------------------------------------------ runner
 def run_unit(key, probes, blocks, gpu):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block, raw_block
-    from rkjepa.probe_nonlinear import reduce_std, tabpfn_fit_predict
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block, raw_block
+    from freeze_or_rocket.probe_nonlinear import reduce_std, tabpfn_fit_predict
+    from freeze_or_rocket.units import get_unit
     A = import_module("02_audit")
     u = get_unit(*key)
     d = OUT / u.key
@@ -283,7 +283,7 @@ def main():
     ap.add_argument("--gpu", default=None)
     a = ap.parse_args()
     if a.gpu is not None:
-        from rkjepa.common import gpu_visible
+        from freeze_or_rocket.common import gpu_visible
         os.environ["CUDA_VISIBLE_DEVICES"] = gpu_visible(a.gpu)
     keys = import_module("02_embed").unit_keys(a.units)
     i, k = map(int, a.shard.split("/"))

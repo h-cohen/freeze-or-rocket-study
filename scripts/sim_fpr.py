@@ -14,8 +14,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import ROOT  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import ROOT  # noqa: E402
 
 
 def draw(kind, rng, size):

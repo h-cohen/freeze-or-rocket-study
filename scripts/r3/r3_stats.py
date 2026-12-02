@@ -15,7 +15,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "scripts/b"))
-from rkjepa.units import monster_set, uea_set  # noqa: E402
+from freeze_or_rocket.units import monster_set, uea_set  # noqa: E402
 
 S = import_module("03_stats")
 A4 = import_module("24_a4_stats")

@@ -14,8 +14,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "scripts/paper"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.units import all_unit_keys, trackb_unit_keys  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.units import all_unit_keys, trackb_unit_keys  # noqa: E402
 
 S = import_module("03_stats")
 P3 = import_module("p3_e3")

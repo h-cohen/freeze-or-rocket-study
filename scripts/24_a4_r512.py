@@ -23,7 +23,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rkjepa.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
 
 LOG = ROOT / "results" / "logs" / "a4" / "r512_failures.log"
 
@@ -37,11 +37,11 @@ def main():
     if a.gpu is not None:
         os.environ["CUDA_VISIBLE_DEVICES"] = gpu_visible(a.gpu)
         dev = "cuda"
-    from rkjepa.blocks.minirocket import minirocket
-    from rkjepa.blocks.reference import impute_nan
-    from rkjepa.pipeline import ENCODERS, NEW_ENCODERS, GramSet, UnitProbe, encoder_blocks, prepared_block, resample512
-    from rkjepa.prepare import BlockPrep
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.blocks.minirocket import minirocket
+    from freeze_or_rocket.blocks.reference import impute_nan
+    from freeze_or_rocket.pipeline import ENCODERS, NEW_ENCODERS, GramSet, UnitProbe, encoder_blocks, prepared_block, resample512
+    from freeze_or_rocket.prepare import BlockPrep
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(a.dataset, 0)
     d = ROOT / "results" / "a4" / "r512_probe" / u.key

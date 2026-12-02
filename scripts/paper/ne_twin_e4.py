@@ -1,6 +1,6 @@
 """EXPLORATORY (NE/E4). Twin degradation on UEA (20 datasets, Track U) and MONSTER (22 datasets, Track M) development
 runs: B(E_pre), B(E_twin), G_cond at learned w and at fixed w=0.5, n=5, linear probe, 95% percentile/BCa bootstrap.
-Reads results/rkjepa only (held-out collections H, H2, W are not touched; asserted by dataset names).
+Reads results/freeze_or_rocket only (held-out collections H, H2, W are not touched; asserted by dataset names).
 Output results/new/twin/e4_uea_monster_twin.csv, e4_check_committed.csv"""
 import sys, re
 from importlib import import_module

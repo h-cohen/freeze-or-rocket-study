@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from rkjepa import data_har as H
+from freeze_or_rocket import data_har as H
 
 ROOT = Path(__file__).resolve().parents[1]
 

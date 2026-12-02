@@ -32,7 +32,7 @@ from sklearn.decomposition import PCA
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rkjepa.common import ROOT, config_hash, gpu_visible  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, gpu_visible  # noqa: E402
 
 OUT = ROOT / "results" / "x2" / "c2"
 LOG = ROOT / "results" / "logs" / "c2_failures.log"
@@ -43,7 +43,7 @@ M_LEVELS = (250, 1000, 4000, "all")
 
 
 def unit_keys(spec):
-    from rkjepa.units import is_large_fit, trackb_unit_keys
+    from freeze_or_rocket.units import is_large_fit, trackb_unit_keys
     A = [k for k in import_module("02_embed").unit_keys("A") if is_large_fit(k[0])]
     B = trackb_unit_keys()
     return {"large": A + B, "A": A, "B": B}[spec]
@@ -64,7 +64,7 @@ class Maps:
             self.fits.append((tr, te, pca.transform(Rp[tr]), pca.transform(Rp[te])))
 
     def predict(self, X):
-        from rkjepa.residual import ALPHA_GRID, _ridge_paths
+        from freeze_or_rocket.residual import ALPHA_GRID, _ridge_paths
         sse = np.zeros((len(P_GRID), len(ALPHA_GRID)))
         sst = 0.0
         for tr, te, Str, Ste in self.fits:
@@ -85,12 +85,12 @@ class Maps:
 
 def run_unit(key):
     import torch
-    from rkjepa import probe_linear as PL
-    from rkjepa.metrics import accuracy, macro_f1
-    from rkjepa.pipeline import prepared_block
-    from rkjepa.prepare import BlockPrep
-    from rkjepa.residual import cv_folds
-    from rkjepa.units import budget_ok, draw_support, get_unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.metrics import accuracy, macro_f1
+    from freeze_or_rocket.pipeline import prepared_block
+    from freeze_or_rocket.prepare import BlockPrep
+    from freeze_or_rocket.residual import cv_folds
+    from freeze_or_rocket.units import budget_ok, draw_support, get_unit
 
     u = get_unit(*key)
     out = OUT / f"{u.key}.csv"

@@ -23,8 +23,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa.common import ROOT, gpu_visible, load_config  # noqa: E402
-from rkjepa.units import LAZY_DATASETS, TRACK_B, all_unit_keys, base_dataset, get_unit, is_large_fit  # noqa: E402
+from freeze_or_rocket.common import ROOT, gpu_visible, load_config  # noqa: E402
+from freeze_or_rocket.units import LAZY_DATASETS, TRACK_B, all_unit_keys, base_dataset, get_unit, is_large_fit  # noqa: E402
 
 LOG = ROOT / "results" / "logs"
 
@@ -36,17 +36,17 @@ def unit_keys(spec):
     if spec in ("A", "B"):
         return all_unit_keys(spec)
     if spec == "UEA":   # part D (X2): embeddings only, no probe before the user's reply
-        from rkjepa.units import uea_set
+        from freeze_or_rocket.units import uea_set
         return [(n, 0) for n in uea_set()]
     if spec == "MONSTER":   # PREREG-ADDENDUM-2 A4 (DEVIATIONS X10)
-        from rkjepa.units import monster_set
+        from freeze_or_rocket.units import monster_set
         return [(n, 0) for n in monster_set()]
     if spec == "all":
         return all_unit_keys("A") + all_unit_keys("B")
     out = []
     for n in spec.split(","):
         if n in TRACK_B:
-            from rkjepa.units import trackb_unit_keys
+            from freeze_or_rocket.units import trackb_unit_keys
             out += trackb_unit_keys((n,))
         else:
             out.append((n, 0))
@@ -64,7 +64,7 @@ def series_path(u):
 
 
 def Xz_of(u):
-    from rkjepa.prepare import znorm
+    from freeze_or_rocket.prepare import znorm
 
     p = series_path(u)
     if p.exists():
@@ -80,8 +80,8 @@ def Xz_of(u):
 # ---- Track B: encoder embeddings do not depend on the fold (no fitting), so each dataset's windows are
 # embedded once ("<ds>__all", rows in cache order) and every fold's file is a row slice of it.
 def ds_series(ds):
-    from rkjepa import data_har
-    from rkjepa.prepare import znorm
+    from freeze_or_rocket import data_har
+    from freeze_or_rocket.prepare import znorm
 
     p = ROOT / "data" / "emb" / f"{ds}__all" / "series.npy"
     if not p.exists():
@@ -94,7 +94,7 @@ def ds_series(ds):
 
 
 def fold_rows(ds, fold):
-    from rkjepa.units import fold_rows as fr
+    from freeze_or_rocket.units import fold_rows as fr
     return fr(ds, fold)
 
 
@@ -107,7 +107,7 @@ FROZEN_FAMILIES = ("moment", "moment_small", "mantis", "mantis_plus", "mantis_v2
 
 def slice_folds(keys, name):
     """Write per-fold files of Track B encoder block ``name`` from the dataset-level file."""
-    from rkjepa.blocks import cache
+    from freeze_or_rocket.blocks import cache
 
     if name.split("__")[0] not in FROZEN_FAMILIES:
         raise ValueError(f"{name}: only frozen encoder blocks may be shared across folds")
@@ -139,8 +139,8 @@ def target_series(k):
 
 
 def do_cpu(u):
-    from rkjepa.blocks import cache, reference
-    from rkjepa.blocks.minirocket import minirocket
+    from freeze_or_rocket.blocks import cache, reference
+    from freeze_or_rocket.blocks.minirocket import minirocket
 
     jobs = {"R": minirocket, "hydra": reference.hydra, "catch22": reference.catch22,
             "quant": reference.quant, "multirocket": reference.multirocket}
@@ -162,8 +162,8 @@ def tkey(k):
 
 
 def do_mantis(keys, device):
-    from rkjepa.blocks import cache, mantis
-    from rkjepa.pipeline import TWIN_SEEDS
+    from freeze_or_rocket.blocks import cache, mantis
+    from freeze_or_rocket.pipeline import TWIN_SEEDS
 
     for fam in mantis.CHECKPOINTS:
         for var in ["pre"] + [f"twin{s}" for s in TWIN_SEEDS]:
@@ -184,9 +184,9 @@ def do_mantis(keys, device):
 
 
 def do_ts2vec(keys, device):
-    from rkjepa.blocks import cache
-    from rkjepa.blocks.ts2vec_block import train_embed
-    from rkjepa.pipeline import TS2VEC_SEEDS, TWIN_SEEDS
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.blocks.ts2vec_block import train_embed
+    from freeze_or_rocket.pipeline import TS2VEC_SEEDS, TWIN_SEEDS
 
     variants = [(f"s{s}", s, True) for s in TS2VEC_SEEDS] + [(f"twin{s}", s, False) for s in TWIN_SEEDS]
     for k in keys:
@@ -210,9 +210,9 @@ def do_ts2vec(keys, device):
 
 
 def do_moment(keys, gpu, size="large"):
-    from rkjepa._secrets import HF_TOKEN
-    from rkjepa.blocks import cache
-    from rkjepa.pipeline import TWIN_SEEDS
+    from freeze_or_rocket._secrets import HF_TOKEN
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.pipeline import TWIN_SEEDS
 
     ckpt = {"large": "AutonLab/MOMENT-1-large", "small": "AutonLab/MOMENT-1-small"}[size]
     fam = "moment" if size == "large" else "moment_small"
@@ -260,16 +260,16 @@ VARIANTS = None   # --variants: restrict the chronos / moment variants of this p
 
 
 def _variants():
-    from rkjepa.pipeline import TWIN_SEEDS
+    from freeze_or_rocket.pipeline import TWIN_SEEDS
     v = ["pre"] + [f"twin{s}" for s in TWIN_SEEDS]
     return [x for x in v if VARIANTS is None or x in VARIANTS]
 
 
 def do_chronos(keys, gpu):
     """Chronos-T5-large, pretrained + twins, in .venv-chronos (frozen: Track B shared across folds)."""
-    from rkjepa._secrets import HF_TOKEN
-    from rkjepa.blocks import cache
-    from rkjepa.pipeline import TWIN_SEEDS
+    from freeze_or_rocket._secrets import HF_TOKEN
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.pipeline import TWIN_SEEDS
 
     ckpt, rev = CHRONOS
     targets = embed_targets(keys)

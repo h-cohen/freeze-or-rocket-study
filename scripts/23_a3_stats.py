@@ -36,11 +36,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import config_hash, git_commit  # noqa: E402
-from rkjepa.data_a3 import A3_DATASETS  # noqa: E402
-from rkjepa.pipeline import ENCODERS, NEW_ENCODERS, PLANTED_GAMMA, TWIN_SEEDS  # noqa: E402
-from rkjepa.units import trackb_unit_keys  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import config_hash, git_commit  # noqa: E402
+from freeze_or_rocket.data_a3 import A3_DATASETS  # noqa: E402
+from freeze_or_rocket.pipeline import ENCODERS, NEW_ENCODERS, PLANTED_GAMMA, TWIN_SEEDS  # noqa: E402
+from freeze_or_rocket.units import trackb_unit_keys  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("a2stats", ROOT / "scripts" / "20_a2_stats.py")
 A2 = importlib.util.module_from_spec(_spec)
@@ -89,7 +89,7 @@ class _LOO(_ClusterW):
 
 class FastScorer(Scorer):
     def __init__(self, ds, seed=0, n_boot=NB):
-        from rkjepa.units import get_unit
+        from freeze_or_rocket.units import get_unit
         self.keys = [f"{d}__f{f}" for d, f in trackb_unit_keys((ds,))]
         ys, gs, cls = [], [], set()
         for i, k in enumerate(self.keys):
@@ -129,7 +129,7 @@ _FOLD_Y = {}
 
 def fold_scores(ds, block, arm, probe="linear", n="5"):
     """Per-fold macro-F1 (x100), mean over draws."""
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.units import get_unit
     out = []
     for d_, f in trackb_unit_keys((ds,)):
         if (ds, f) not in _FOLD_Y:

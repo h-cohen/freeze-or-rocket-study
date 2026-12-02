@@ -58,9 +58,9 @@ def stored(root, key, block):
 
 def e3_unit(key, blocks, tag=""):
     """blocks: list of (block, csv_root). Same computation as 05_exploratory.e3_unit."""
-    from rkjepa import probe_linear as PL
-    from rkjepa.pipeline import prepared_block
-    from rkjepa.units import draw_support, get_unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.pipeline import prepared_block
+    from freeze_or_rocket.units import draw_support, get_unit
     E = import_module("05_exploratory")
     u = get_unit(*key)
     p = OUT / "e3" / f"{u.key}{tag}.csv"
@@ -102,7 +102,7 @@ def lblocks(root):
 
 
 def cpu_jobs():
-    from rkjepa.units import all_unit_keys, trackb_unit_keys, uea_set
+    from freeze_or_rocket.units import all_unit_keys, trackb_unit_keys, uea_set
     jobs = []
     for d in uea_set():
         jobs.append(((d, 0), [(f"{f}__pre", AUD) for f in ENC] + lblocks(R3), ""))
@@ -157,12 +157,12 @@ def embed_l(units, logname):
 MANTIS_PRE = """
 import os, sys, time
 sys.path.insert(0, 'src'); sys.path.insert(0, 'scripts')
-from rkjepa.common import gpu_visible
+from freeze_or_rocket.common import gpu_visible
 os.environ['CUDA_VISIBLE_DEVICES'] = gpu_visible(sys.argv[2])
 from importlib import import_module
-from rkjepa.blocks import cache, mantis
+from freeze_or_rocket.blocks import cache, mantis
 E = import_module('02_embed')
-from rkjepa.units import get_unit
+from freeze_or_rocket.units import get_unit
 u = get_unit(sys.argv[1], 0)
 X = E.Xz_of(u)
 for fam in mantis.CHECKPOINTS:
@@ -176,7 +176,7 @@ for fam in mantis.CHECKPOINTS:
 
 
 def monster_group(group):
-    from rkjepa.data_monster import link_cache
+    from freeze_or_rocket.data_monster import link_cache
     ds = group[0]
     if all((OUT / "e3" / f"{m}__f0.csv").exists() for m in group):
         return

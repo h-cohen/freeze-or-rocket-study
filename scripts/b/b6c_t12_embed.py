@@ -1,7 +1,7 @@
-"""B6c (EXPLORATORY, DEVIATIONS X16): the earlier in-house encoder (T12, RK-JEPA from ../decomp) + 5 twins,
+"""B6c (EXPLORATORY, DEVIATIONS X16): the earlier in-house encoder (T12, in-house from ../decomp) + 5 twins,
 outside the primary family, through the current protocol.
 
-Checkpoint (read-only): ../decomp/results/models/<unit>__p4_seed0.pt (the RK-JEPA seed-0 encoder that decomp's
+Checkpoint (read-only): ../decomp/results/models/<unit>__p4_seed0.pt (the in-house seed-0 encoder that decomp's
 T12 evaluation uses for seed 0; key "model", prefix "encoder."). It was trained per unit on that unit's fit set
 in decomp. The unit must be identical in both repos: the raw fit and eval series of the audit unit are asserted
 equal to decomp's before embedding; a unit that differs is skipped and logged.
@@ -34,9 +34,9 @@ def main():
         m = importlib.util.module_from_spec(spec); sys.modules[name] = m; spec.loader.exec_module(m); return m
     enc = load("dec_encoder", DEC / "src/decomp/encoder.py")
     feat = load("dec_features", DEC / "src/decomp/features.py")
-    from rkjepa.blocks import cache
-    from rkjepa.pipeline import TWIN_SEEDS
-    from rkjepa.units import all_unit_keys, get_unit
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.pipeline import TWIN_SEEDS
+    from freeze_or_rocket.units import all_unit_keys, get_unit
     sys.path.insert(0, str(DEC / "src"))
     from decomp.units import get_unit as dget
     keys = all_unit_keys("A") + all_unit_keys("B")

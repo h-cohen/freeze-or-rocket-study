@@ -15,8 +15,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "scripts/b"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.units import monster_set  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.units import monster_set  # noqa: E402
 
 BS = import_module("bstats")
 TIE = 0.005
@@ -91,7 +91,7 @@ def rb():
 
 
 def rc():
-    from rkjepa.units import all_unit_keys
+    from freeze_or_rocket.units import all_unit_keys
     names = [k[0] for k in all_unit_keys("A")]
     d = BS.load_dir(ROOT / "results" / "rc")
     d = d[d.dataset.isin(names)].copy()

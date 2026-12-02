@@ -2,7 +2,7 @@
 
 No score is produced for any Phase 0 quantity: every number printed here is a wall/CPU/GPU
 second count and an extrapolation. Nothing is written under results/ (scratch only, default
-/tmp/rkjepa/phase0_timing).
+/tmp/freeze_or_rocket/phase0_timing).
 
 Items
   p3        load/aggregate one dataset's K2 fixed-w refit -> LOO weight rule (arithmetic only)
@@ -88,7 +88,7 @@ def report(item, unit, measured, extra, estimate):
 # ----------------------------------------------------------------------------------- P3
 def p3(args):
     """One dataset's K2 frame: parse + per-family fixed-w means (the L4(a) rule's inputs)."""
-    from rkjepa.probe_linear import W_GRID
+    from freeze_or_rocket.probe_linear import W_GRID
 
     path = ROOT / "results" / "k2" / f"{args.dataset}__f0.csv"
     assert path.exists(), path
@@ -124,11 +124,11 @@ def p3(args):
 def p4(args):
     from sklearn.linear_model import RidgeClassifierCV
 
-    from rkjepa.blocks import cache
-    from rkjepa.blocks.reference import impute_nan
-    from rkjepa.pipeline import prepared_block
-    from rkjepa.prepare import BlockPrep
-    from rkjepa.units import draw_support, get_unit
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.blocks.reference import impute_nan
+    from freeze_or_rocket.pipeline import prepared_block
+    from freeze_or_rocket.prepare import BlockPrep
+    from freeze_or_rocket.units import draw_support, get_unit
 
     u = get_unit(args.dataset, 0)
     blocks = {}
@@ -173,7 +173,7 @@ def p4(args):
 # ----------------------------------------------------------------------------------- P1
 def _projected_r(u, seed: int):
     """P r for all rows: fixed 128 x 9996 projection, columns scaled to unit variance on the fit cap."""
-    from rkjepa.pipeline import prepared_block
+    from freeze_or_rocket.pipeline import prepared_block
 
     Xp, _ = prepared_block(u, "R")
     rng = np.random.default_rng(seed)
@@ -186,17 +186,17 @@ def _projected_r(u, seed: int):
 
 def _planted_cell(U, y_all, n_classes, rho, gamma, seed):
     """sqrt(rho) U + sqrt(1-rho) (gamma M[y] + eps), the spec's partly redundant block."""
-    from rkjepa.blocks.planted import planted
+    from freeze_or_rocket.blocks.planted import planted
 
     return (np.sqrt(rho) * U + np.sqrt(1.0 - rho) * planted(y_all, n_classes, gamma, seed=seed)).astype(
         np.float32)
 
 
 def p1(args):
-    from rkjepa import probe_linear as PL
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.prepare import BlockPrep
-    from rkjepa.units import get_unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.prepare import BlockPrep
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(args.dataset, 0)
     y_all = np.concatenate([u.yF, u.yE])
@@ -240,7 +240,7 @@ def p1(args):
 # ----------------------------------------------------------------------------------- P5
 def _scores(K1_SS, K1_ES, y_S, classes, K2_SS=None, K2_ES=None, w=None):
     """Decision scores for E rows and LOO scores for the support rows (kernel ridge, LOO alpha)."""
-    from rkjepa import probe_linear as PL
+    from freeze_or_rocket import probe_linear as PL
 
     classes = np.asarray(classes)
     Y = PL._onehot(y_S, classes)
@@ -275,9 +275,9 @@ def _softmax(S):
 def p5(args):
     from sklearn.linear_model import Ridge
 
-    from rkjepa import metrics as M
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import draw_support, get_unit
+    from freeze_or_rocket import metrics as M
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import draw_support, get_unit
 
     u = get_unit(args.dataset, 0)
     nF = len(u.yF)
@@ -359,10 +359,10 @@ def p2_embed(args):
         import torch
         import torch.nn.functional as F
 
-        from rkjepa._secrets import HF_TOKEN
+        from freeze_or_rocket._secrets import HF_TOKEN
 
         spec = importlib.util.spec_from_file_location(
-            "chronos_worker", ROOT / "src" / "rkjepa" / "blocks" / "chronos_worker.py")
+            "chronos_worker", ROOT / "src" / "freeze_or_rocket" / "blocks" / "chronos_worker.py")
         W = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(W)
         CK, REV = "amazon/chronos-t5-large", "0e46c9c7e2e9f74b53db0617fdfcfe42a413e54a"
@@ -426,9 +426,9 @@ def p2_embed(args):
 
 
 def p2_score(args):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.prepare import BlockPrep
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.prepare import BlockPrep
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(args.dataset, 0)
     Rp, _ = prepared_block(u, "R")
@@ -455,9 +455,9 @@ def p2_score(args):
 # ----------------------------------------------------------------------------------- dry runs
 def dry_run(args):
     rng = np.random.default_rng(args.seed)
-    from rkjepa import probe_linear as PL
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.units import Unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.units import Unit
 
     yF = np.array([0, 0, 0, 1, 1, 1])
     yE = np.array([0, 1, 0, 1])
@@ -470,7 +470,7 @@ def dry_run(args):
     fused, _ = up.run(G, arms=("fused",))
     assert len(base) == len(fused) == 2
     z = rng.normal(size=(10, 128)).astype(np.float32)
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket.prepare import BlockPrep
     bp = BlockPrep.fit(z[:6])
     Xp = bp.transform(z)
     assert Xp.shape == (10, 128)
@@ -503,7 +503,7 @@ def main():
     ap.add_argument("--gpu-uuid", choices=sorted({
         "GPU-21b34dcc-0659-c023-ebc5-79493108b99a", "GPU-7d513fa3-4201-a1b3-7d45-cdd984b56c57",
         "GPU-3e8744fb-7aff-6a5a-4d03-52ea0ae8b3a4"}))
-    ap.add_argument("--scratch", type=Path, default=Path("/tmp/rkjepa/phase0_timing"))
+    ap.add_argument("--scratch", type=Path, default=Path("/tmp/freeze_or_rocket/phase0_timing"))
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     if args.dataset is None:

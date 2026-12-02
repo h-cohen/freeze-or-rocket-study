@@ -15,7 +15,7 @@ Label variants sharing one series set (S2Agri-17/-34, S2Agri-10pc-17/-34, DREAME
 arrays by LFS oid and identical fold-0 files) select identical rows; their unit caches share one
 directory (data/emb/<second>__f0 is a symlink to the first's), since every cached block is label-free.
 
-Usage: python -m rkjepa.data_monster <ds> [<ds> ...]
+Usage: python -m freeze_or_rocket.data_monster <ds> [<ds> ...]
 """
 from __future__ import annotations
 

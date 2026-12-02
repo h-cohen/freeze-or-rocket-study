@@ -17,8 +17,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "scripts/b"))
 import bstats as BS  # noqa: E402
-from rkjepa.pipeline import TWIN_SEEDS  # noqa: E402
-from rkjepa.units import all_unit_keys  # noqa: E402
+from freeze_or_rocket.pipeline import TWIN_SEEDS  # noqa: E402
+from freeze_or_rocket.units import all_unit_keys  # noqa: E402
 
 S = BS.S
 ENC = ["moment", "mantis", "mantis_plus", "mantis_v2", "chronos"]

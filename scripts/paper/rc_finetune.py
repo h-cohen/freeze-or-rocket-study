@@ -33,7 +33,7 @@ LOG = ROOT / "results" / "logs" / "rc"
 
 def x512(Xz):
     import torch
-    from rkjepa.blocks.encoders_common import resize_linear
+    from freeze_or_rocket.blocks.encoders_common import resize_linear
     out = []
     for i in range(0, len(Xz), 4096):
         out.append(resize_linear(torch.as_tensor(np.ascontiguousarray(Xz[i:i + 4096]), dtype=torch.float32), 512).numpy())
@@ -42,9 +42,9 @@ def x512(Xz):
 
 def finetune(u, enc, n, d, device="cuda"):
     from mantis.trainer import MantisTrainer
-    from rkjepa.blocks import mantis as MB
-    from rkjepa.blocks.encoders_common import set_determinism
-    from rkjepa.units import draw_support
+    from freeze_or_rocket.blocks import mantis as MB
+    from freeze_or_rocket.blocks.encoders_common import set_determinism
+    from freeze_or_rocket.units import draw_support
     Xz = np.load(ROOT / "data" / "emb" / u.key / "series.npy")
     nF = len(u.yF)
     sF = draw_support(u.yF, u.classes, n, d)
@@ -60,10 +60,10 @@ def finetune(u, enc, n, d, device="cuda"):
 
 
 def time_pilots(gpu):
-    from rkjepa.common import gpu_visible
+    from freeze_or_rocket.common import gpu_visible
     os.environ["CUDA_VISIBLE_DEVICES"] = gpu_visible(gpu)
     from importlib import import_module
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.units import get_unit
     keys = import_module("02_embed").unit_keys("pilot")
     rows = []
     for k in keys:
@@ -71,7 +71,7 @@ def time_pilots(gpu):
         for enc in ("mantis", "mantis_v2"):
             for n in (5, "all"):
                 _, _, _, s = finetune(u, enc, n, 0)
-                from rkjepa.units import draw_support
+                from freeze_or_rocket.units import draw_support
                 rows.append(dict(unit=u.key, encoder=enc, budget=str(n), n_support=len(draw_support(u.yF, u.classes, n, 0)),
                                  seconds=s))
                 print(rows[-1], flush=True)
@@ -80,18 +80,18 @@ def time_pilots(gpu):
 
 
 def run_one(u, enc, n, d, device="cuda"):
-    from rkjepa import pipeline as PP
-    from rkjepa.blocks import mantis as MB
-    from rkjepa.blocks.reference import impute_nan
-    from rkjepa.metrics import accuracy
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket import pipeline as PP
+    from freeze_or_rocket.blocks import mantis as MB
+    from freeze_or_rocket.blocks.reference import impute_nan
+    from freeze_or_rocket.metrics import accuracy
+    from freeze_or_rocket.prepare import BlockPrep
     A = __import__("importlib").import_module("02_audit")
     p = OUT / u.key / f"{enc}__ft{n}_d{d}.csv"
     if p.exists():
         return 0.0
     t0 = time.time()
     tr, Xz, nF, secs = finetune(u, enc, n, d, device)
-    from rkjepa.units import draw_support
+    from freeze_or_rocket.units import draw_support
     cls = np.unique(u.yF[draw_support(u.yF, u.classes, n, d)])
     XE = Xz[nF:][u.probeE]
     pred = cls[tr.predict(x512(XE))]
@@ -118,9 +118,9 @@ def run_one(u, enc, n, d, device="cuda"):
 
 
 def run(enc, budget, gpu, draws, shard, cap_s):
-    from rkjepa.common import gpu_visible
+    from freeze_or_rocket.common import gpu_visible
     os.environ["CUDA_VISIBLE_DEVICES"] = gpu_visible(gpu)
-    from rkjepa.units import all_unit_keys, get_unit
+    from freeze_or_rocket.units import all_unit_keys, get_unit
     n = budget if budget == "all" else int(budget)
     keys = all_unit_keys("A")
     i, k = map(int, shard.split("/"))

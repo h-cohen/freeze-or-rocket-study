@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from sklearn.linear_model import RidgeClassifier
 
-from rkjepa import probe_linear as P
+from freeze_or_rocket import probe_linear as P
 
 
 def _data(seed=0, nS=40, nE=30, d1=50, d2=20, C=3):

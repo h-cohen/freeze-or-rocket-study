@@ -25,7 +25,7 @@ RAW = tuple(f"{d}_raw" for d in ORIG)
 
 
 def apply():
-    from rkjepa import data_har, units
+    from freeze_or_rocket import data_har, units
     if getattr(units, "_B2_PATCHED", False):
         return
     units.TRACK_B = tuple(units.TRACK_B) + WIN + RAW
@@ -43,7 +43,7 @@ def apply():
 def prepare_raw():
     """Split copies and raw series files for the <ds>_raw units (idempotent)."""
     apply()
-    from rkjepa import data_har, units
+    from freeze_or_rocket import data_har, units
     for ds in ORIG:
         sp = ROOT / "data" / "splits" / f"{ds}_raw.json"
         if not sp.exists():

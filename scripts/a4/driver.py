@@ -20,8 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa.common import GPU_UUID  # noqa: E402
-from rkjepa.data_monster import LONG, SHARED  # noqa: E402
+from freeze_or_rocket.common import GPU_UUID  # noqa: E402
+from freeze_or_rocket.data_monster import LONG, SHARED  # noqa: E402
 
 PY = str(ROOT / ".venv" / "bin" / "python")
 A4 = ROOT / "results" / "logs" / "a4"
@@ -158,7 +158,7 @@ def embed(ds, gpu):
 
 
 def missing(ds):
-    from rkjepa.pipeline import ENCODERS, NEW_ENCODERS, REFERENCE, encoder_blocks, planted_blocks
+    from freeze_or_rocket.pipeline import ENCODERS, NEW_ENCODERS, REFERENCE, encoder_blocks, planted_blocks
     blocks = ["R"] + encoder_blocks(ENCODERS + NEW_ENCODERS) + list(REFERENCE) + planted_blocks()
     d = ROOT / "results" / "audit" / f"{ds}__f0"
     return [b for b in blocks if not (d / f"{b}~5-20.csv").exists()]
@@ -209,7 +209,7 @@ def gpu_worker(gpu):
             log(f"gpu{gpu} start {group} (need ~{need:.0f} GB, free {free_gb():.0f} GB)")
             for m in group:
                 if m in SHARED:
-                    from rkjepa.data_monster import link_cache
+                    from freeze_or_rocket.data_monster import link_cache
                     link_cache(m)
             cpu = None
             if not cpu_done(ds):   # disk (X10): CPU blocks are computed alongside the group's embedding

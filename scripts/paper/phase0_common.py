@@ -115,7 +115,7 @@ def unit_line(item: str, unit: str, wall: float, cpu: float, gpu: float = 0.0, *
 # ---------------------------------------------------------------------------------- data / settings
 def audit_datasets() -> list[str]:
     """The 96 UCR audit-set datasets (sorted), from data/eligible.csv."""
-    from rkjepa.units import ucr_set
+    from freeze_or_rocket.units import ucr_set
 
     names = ucr_set("audit_set")
     assert len(names) == 96, len(names)
@@ -144,7 +144,7 @@ def depth_layers(n_layers: int, fracs=DEPTH_FRACS) -> list[int]:
 
 def guarded_prepare(Z, fit_rows):
     """BlockPrep with the Phase 0 numerical guard. Returns (prepared, prep, n_dropped_by_guard)."""
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket.prepare import BlockPrep
 
     bp, dropped = BlockPrep.fit_guarded(Z[fit_rows])
     Xp = bp.transform(Z)
@@ -158,7 +158,7 @@ def guarded_block(u, name):
     """A committed/pipeline block through the Phase 0 guard (X24 addendum ruling 4: every Phase 0
     block). Returns (prepared, n_dropped_by_guard, meta). For committed-row repros use
     ``pipeline.prepared_block`` (unguarded, as stored) and report the guarded count next to it."""
-    from rkjepa.pipeline import raw_block
+    from freeze_or_rocket.pipeline import raw_block
 
     Z, meta = raw_block(u, name)
     Xp, bp, dropped = guarded_prepare(Z, u.cap)
@@ -176,7 +176,7 @@ def np_isfinite(X) -> bool:
 def _lock_path(path: Path) -> Path:
     """Cross-process lock file for one results CSV, kept outside the repo so nothing is committed."""
     p = Path(path).resolve()
-    d = Path("/tmp/rkjepa/phase0_locks")
+    d = Path("/tmp/freeze_or_rocket/phase0_locks")
     d.mkdir(parents=True, exist_ok=True)
     return d / (hashlib.sha1(str(p).encode()).hexdigest()[:16] + ".lock")
 

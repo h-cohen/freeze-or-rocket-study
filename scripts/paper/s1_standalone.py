@@ -21,7 +21,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa.metrics import bca_ci, holm, signflip_test  # noqa: E402
+from freeze_or_rocket.metrics import bca_ci, holm, signflip_test  # noqa: E402
 
 OUT = ROOT / "results/standalone"
 OUT.mkdir(parents=True, exist_ok=True)

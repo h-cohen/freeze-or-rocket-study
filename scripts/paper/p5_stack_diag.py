@@ -31,11 +31,11 @@ import argparse  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-import rkjepa.probe_linear as PL  # noqa: E402
+import freeze_or_rocket.probe_linear as PL  # noqa: E402
 import p5_late_fusion as P5  # noqa: E402
-from rkjepa.metrics import accuracy  # noqa: E402
-from rkjepa.pipeline import GramSet, UnitProbe  # noqa: E402
-from rkjepa.units import get_unit  # noqa: E402
+from freeze_or_rocket.metrics import accuracy  # noqa: E402
+from freeze_or_rocket.pipeline import GramSet, UnitProbe  # noqa: E402
+from freeze_or_rocket.units import get_unit  # noqa: E402
 from sklearn.linear_model import RidgeClassifier  # noqa: E402
 
 

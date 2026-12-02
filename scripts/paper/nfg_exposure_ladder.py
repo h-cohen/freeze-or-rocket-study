@@ -1,6 +1,6 @@
 """EXPLORATORY (reports/new/XFG_deviation.md). Tasks F (exposure split) and G (label sweep), Track A, linear probe,
-UCR rkjepa set (96 development datasets). No held-out collection (H, H2, W) is read. Points x 100 (accuracy).
-Intervals: percentile bootstrap over datasets, 10,000 resamples, seed 0 (rkjepa.metrics.bootstrap_means).
+UCR freeze_or_rocket set (96 development datasets). No held-out collection (H, H2, W) is read. Points x 100 (accuracy).
+Intervals: percentile bootstrap over datasets, 10,000 resamples, seed 0 (freeze_or_rocket.metrics.bootstrap_means).
 Run: .venv/bin/python scripts/paper/nfg_exposure_ladder.py
 """
 import sys
@@ -13,7 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import metrics as M  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
 
 S3 = import_module("03_stats")
 ENC = ["moment", "mantis", "mantis_plus", "mantis_v2", "chronos"]
@@ -48,16 +48,16 @@ def main():
     A = st[st.track == "A"]
     pdf = S3.per_dataset(A, "linear")
     el = pd.read_csv(ROOT / "data/eligible.csv").set_index("name")
-    rkjepa = set(el[el.audit_set].index)
+    freeze_or_rocket = set(el[el.audit_set].index)
     ex = pd.read_csv(ROOT / "data/exposure.csv")
     ex = ex[ex.track == "A"]
 
     # per (n, enc) per-dataset quantities
     Q = {(n, e): S3.quantities(pdf, n, e) for n in NS for e in ENC}
-    sets = {n: set.intersection(*[set(Q[(n, e)].index) for e in ENC]) & rkjepa for n in NS}
+    sets = {n: set.intersection(*[set(Q[(n, e)].index) for e in ENC]) & freeze_or_rocket for n in NS}
     common = set.intersection(*sets.values())
     ladder = {d for d in common if el.loc[d, "ladder"]}
-    print("rkjepa", len(rkjepa), {n: len(s) for n, s in sets.items()}, "common", len(common), "ladder&common", len(ladder))
+    print("freeze_or_rocket", len(freeze_or_rocket), {n: len(s) for n, s in sets.items()}, "common", len(common), "ladder&common", len(ladder))
 
     # ---------------- Task F
     rows, drows = [], []

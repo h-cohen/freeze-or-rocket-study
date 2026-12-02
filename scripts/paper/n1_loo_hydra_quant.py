@@ -40,7 +40,7 @@ CAP_S = 6 * 3600
 
 def unit_keys():
     from importlib import import_module
-    from rkjepa.units import ucr_set
+    from freeze_or_rocket.units import ucr_set
 
     keys = [(d, 0) for d in ucr_set("audit_set")]
     return keys
@@ -58,9 +58,9 @@ def used(out_dir: Path) -> float:
 
 
 def refit_unit(key, args, out_dir: Path):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.probe_linear import W_GRID
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.probe_linear import W_GRID
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(*key)
     d = unit_dir(out_dir)
@@ -129,9 +129,9 @@ def _load_unit(path: Path) -> pd.DataFrame:
 
 
 def summarize(args):
-    from rkjepa import metrics as M
-    from rkjepa.probe_linear import W_GRID
-    from rkjepa.units import ucr_set
+    from freeze_or_rocket import metrics as M
+    from freeze_or_rocket.probe_linear import W_GRID
+    from freeze_or_rocket.units import ucr_set
 
     files = sorted((args.out_dir / "units").glob("*__f0.csv"))
     assert files, "no unit CSVs"
@@ -203,7 +203,7 @@ def paired_vs_pre(per_df: pd.DataFrame, args) -> pd.DataFrame:
     dataset: both sources average the same draws 0-9 of the same UCR units, and the shared
     MiniRocket arm mean is checked against the committed K2 R rows.
     """
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
 
     l4a = pd.read_csv(args.l4a_csv)
     required = {"dataset", "encoder", "w_pre", "B_pre"}
@@ -247,9 +247,9 @@ def paired_vs_pre(per_df: pd.DataFrame, args) -> pd.DataFrame:
 
 
 def repro_check(args):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.probe_linear import W_GRID
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.probe_linear import W_GRID
+    from freeze_or_rocket.units import get_unit
 
     ds = args.repro_dataset
     u = get_unit(ds, 0)
@@ -281,9 +281,9 @@ def repro_check(args):
 
 
 def dry_run(args):
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.probe_linear import W_GRID
-    from rkjepa.units import Unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.probe_linear import W_GRID
+    from freeze_or_rocket.units import Unit
 
     rng = np.random.default_rng(args.seed)
     yF, yE = np.array([0, 0, 0, 1, 1, 1]), np.array([0, 1, 0, 1])

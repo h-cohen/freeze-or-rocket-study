@@ -61,9 +61,9 @@ CPU = """
 import sys, time
 sys.path.insert(0, 'src'); sys.path.insert(0, 'scripts')
 from importlib import import_module
-from rkjepa.blocks import cache, reference
-from rkjepa.blocks.minirocket import minirocket
-from rkjepa.units import get_unit
+from freeze_or_rocket.blocks import cache, reference
+from freeze_or_rocket.blocks.minirocket import minirocket
+from freeze_or_rocket.units import get_unit
 E = import_module('02_embed')
 u = get_unit(sys.argv[1], 0)
 X = None
@@ -79,12 +79,12 @@ for name, fn in (('R', minirocket), ('hydra', reference.hydra), ('multirocket', 
 PROBE = """
 import sys, os, time
 sys.path.insert(0, 'src'); sys.path.insert(0, 'scripts')
-from rkjepa.common import gpu_visible
+from freeze_or_rocket.common import gpu_visible
 os.environ['CUDA_VISIBLE_DEVICES'] = gpu_visible(sys.argv[2])
 from importlib import import_module
 from pathlib import Path
-from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-from rkjepa.units import get_unit
+from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+from freeze_or_rocket.units import get_unit
 A = import_module('02_audit')
 u = get_unit(sys.argv[1], 0)
 d = Path('results/rb') / u.key
@@ -109,7 +109,7 @@ for b in sys.argv[3].split(','):
 
 
 def group(g):
-    from rkjepa.data_monster import link_cache
+    from freeze_or_rocket.data_monster import link_cache
     ds = g[0]
     if all((OUT / f"{m}__f0" / f"{b}.csv").exists() for m in g for b in BLOCKS + ["R"]):
         return

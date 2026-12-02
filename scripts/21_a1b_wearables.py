@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 A2 = import_module("20_a2_stats")
-from rkjepa.pipeline import NEW_ENCODERS  # noqa: E402
+from freeze_or_rocket.pipeline import NEW_ENCODERS  # noqa: E402
 
 OUT = ROOT / "results" / "a1b_wearables"
 DS = ("uci_har", "mhealth", "harth", "wisdm")

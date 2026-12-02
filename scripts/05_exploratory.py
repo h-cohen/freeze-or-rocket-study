@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
 
 OUT = ROOT / "results" / "exploratory"
 LOG = ROOT / "results" / "logs" / "exploratory_failures.log"
@@ -38,7 +38,7 @@ TWINS = ["twin0", "twin7", "twin42", "twin123", "twin2026"]
 
 
 def unit_keys(spec):
-    from rkjepa.units import trackb_unit_keys
+    from freeze_or_rocket.units import trackb_unit_keys
     sys.path.insert(0, str(ROOT / "scripts"))
     from importlib import import_module
     if spec == "B":
@@ -56,8 +56,8 @@ def log_fail(what, key, block, e):
 
 # ------------------------------------------------------------------ E1 (GPU)
 def e1_unit(key, args):
-    from rkjepa.pipeline import GramSet, UnitProbe, encoder_blocks, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, encoder_blocks, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(*key)
     d = OUT / "e1" / u.key
@@ -104,7 +104,7 @@ def e1_unit(key, args):
 def loo_accuracy(K_SS, y_S, classes, alpha):
     """Closed-form leave-one-out class accuracy on the support set at a fixed alpha.
     Uses the same smoother as probe_linear.loo_errors: LOO fitted = Y - resid / (1 - S_ii)."""
-    from rkjepa import probe_linear as PL
+    from freeze_or_rocket import probe_linear as PL
     Y = PL._onehot(y_S, classes)
     Yc = Y - Y.mean(0, keepdims=True)
     Kc, _ = PL.center_grams(K_SS, K_SS)
@@ -120,9 +120,9 @@ def loo_accuracy(K_SS, y_S, classes, alpha):
 
 
 def e3_unit(key, args):
-    from rkjepa import probe_linear as PL
-    from rkjepa.pipeline import prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.pipeline import prepared_block
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(*key)
     p = OUT / "e3" / f"{u.key}.csv"
@@ -135,7 +135,7 @@ def e3_unit(key, args):
         return
     Rp, _ = prepared_block(u, "R")
     # support rows as in the audit (same draw_support), without building full Grams
-    from rkjepa.units import draw_support
+    from freeze_or_rocket.units import draw_support
     rows = []
     RS = {}
     for dr in range(10):

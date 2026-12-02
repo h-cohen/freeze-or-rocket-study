@@ -11,8 +11,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa import probe_linear as PL  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket import probe_linear as PL  # noqa: E402
 
 ENCODERS = ("moment", "mantis", "mantis_plus", "mantis_v2", "chronos")
 TWINS = ("twin0", "twin7", "twin42", "twin123", "twin2026")

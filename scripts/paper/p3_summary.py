@@ -15,8 +15,8 @@ from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "scripts/paper"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.units import monster_set, uea_set  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.units import monster_set, uea_set  # noqa: E402
 
 P = import_module("p3_e3")
 OUT = ROOT / "results" / "p3"

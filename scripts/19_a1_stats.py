@@ -23,10 +23,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import config_hash, git_commit  # noqa: E402
-from rkjepa.pipeline import NEW_ENCODERS  # noqa: E402
-from rkjepa.units import all_unit_keys, get_unit  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import config_hash, git_commit  # noqa: E402
+from freeze_or_rocket.pipeline import NEW_ENCODERS  # noqa: E402
+from freeze_or_rocket.units import all_unit_keys, get_unit  # noqa: E402
 
 S = import_module("03_stats")
 U = import_module("17_uea_stats")

@@ -12,10 +12,10 @@ import b2_patch  # noqa: E402
 
 b2_patch.apply()
 E = import_module("02_embed")
-from rkjepa.blocks import cache  # noqa: E402
-from rkjepa.blocks.minirocket import minirocket  # noqa: E402
-from rkjepa.pipeline import encoder_blocks  # noqa: E402
-from rkjepa.units import get_unit, trackb_unit_keys  # noqa: E402
+from freeze_or_rocket.blocks import cache  # noqa: E402
+from freeze_or_rocket.blocks.minirocket import minirocket  # noqa: E402
+from freeze_or_rocket.pipeline import encoder_blocks  # noqa: E402
+from freeze_or_rocket.units import get_unit, trackb_unit_keys  # noqa: E402
 
 keys = trackb_unit_keys(b2_patch.WIN)
 for k in keys:

@@ -30,9 +30,9 @@ def used():
 
 
 def unit(key):
-    from rkjepa import probe_linear as PL
-    from rkjepa.pipeline import GramSet, UnitProbe, encoder_blocks, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, encoder_blocks, prepared_block
+    from freeze_or_rocket.units import get_unit
     if used() > CAP_S:
         return key, "skipped (cap)"
     u = get_unit(*key)

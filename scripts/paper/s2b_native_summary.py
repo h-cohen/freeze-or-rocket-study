@@ -24,7 +24,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa.metrics import bca_ci, holm, signflip_test  # noqa: E402
+from freeze_or_rocket.metrics import bca_ci, holm, signflip_test  # noqa: E402
 
 D = ROOT / "results/native_heads"
 OWN = {"Mantis-8M": ("Mantis-8M", "rf"), "Mantis+": ("Mantis+ (L1 combined)", "rf"),

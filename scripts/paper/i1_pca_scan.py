@@ -18,9 +18,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa.pipeline import ENCODERS, NEW_ENCODERS, raw_block  # noqa: E402
-from rkjepa.prepare import COL_STD_FLOOR, pca_reduce  # noqa: E402
-from rkjepa.units import get_unit  # noqa: E402
+from freeze_or_rocket.pipeline import ENCODERS, NEW_ENCODERS, raw_block  # noqa: E402
+from freeze_or_rocket.prepare import COL_STD_FLOOR, pca_reduce  # noqa: E402
+from freeze_or_rocket.units import get_unit  # noqa: E402
 
 FAMS = set(ENCODERS + NEW_ENCODERS + ("moment_small",))
 SE3_FAMS = set(ENCODERS)   # 07_stage2.blocks_for("se3") = encoder_blocks()

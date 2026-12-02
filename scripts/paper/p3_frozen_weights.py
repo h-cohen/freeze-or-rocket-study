@@ -38,7 +38,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa.probe_linear import W_GRID  # noqa: E402
+from freeze_or_rocket.probe_linear import W_GRID  # noqa: E402
 
 ENCODERS = ("moment", "mantis", "mantis_plus", "mantis_v2", "chronos")
 TWINS = (0, 7, 42, 123, 2026)

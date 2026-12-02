@@ -20,11 +20,11 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa.blocks.minirocket import minirocket  # noqa: E402
-from rkjepa.common import ROOT, load_config, manifest  # noqa: E402
-from rkjepa.pipeline import GramSet, UnitProbe, prepared_block  # noqa: E402
-from rkjepa.prepare import BlockPrep, znorm  # noqa: E402
-from rkjepa.synthetic import synthetic_unit  # noqa: E402
+from freeze_or_rocket.blocks.minirocket import minirocket  # noqa: E402
+from freeze_or_rocket.common import ROOT, load_config, manifest  # noqa: E402
+from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block  # noqa: E402
+from freeze_or_rocket.prepare import BlockPrep, znorm  # noqa: E402
+from freeze_or_rocket.synthetic import synthetic_unit  # noqa: E402
 
 
 def main():

@@ -34,9 +34,9 @@ def partition_subjects(subjects, sizes, seed):
 
 
 def make_units(seed):
-    from rkjepa import data_har
-    from rkjepa.common import load_config
-    from rkjepa.units import Unit, draw_cap
+    from freeze_or_rocket import data_har
+    from freeze_or_rocket.common import load_config
+    from freeze_or_rocket.units import Unit, draw_cap
 
     split = json.loads((ROOT / "data" / "splits" / "hhar.json").read_text())
     d = data_har.load("hhar", ROOT)
@@ -61,15 +61,15 @@ def make_units(seed):
 
 
 def custom_prepared(u, rows, block):
-    from rkjepa.blocks import cache
-    from rkjepa.blocks.reference import impute_nan
-    from rkjepa.prepare import BlockPrep, pca_reduce
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.blocks.reference import impute_nan
+    from freeze_or_rocket.prepare import BlockPrep, pca_reduce
 
     if block == "R":
         all_z = np.load(cache.EMB / "hhar__all" / "series.npy", mmap_mode="r")
         z = np.asarray(all_z[rows], dtype=np.float32)
         assert z.shape[0] == len(u.yF) + len(u.yE)
-        from rkjepa.blocks.minirocket import minirocket
+        from freeze_or_rocket.blocks.minirocket import minirocket
         raw = minirocket(z, u.cap)
     else:
         raw_all = cache.load("hhar__all", block)
@@ -116,8 +116,8 @@ def run(args):
         all_users = set(split["subjects"])
         partition_set = set()
         rows_out = []
-        from rkjepa.metrics import macro_f1
-        from rkjepa.pipeline import GramSet, UnitProbe
+        from freeze_or_rocket.metrics import macro_f1
+        from freeze_or_rocket.pipeline import GramSet, UnitProbe
 
         for seed in args.partition_seeds:
             units = make_units(seed)
@@ -184,8 +184,8 @@ def run(args):
 
 def repro_check(args):
     # Refit one stored A2 HHAR unit on CPU and compare the base and fused baseline rows.
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit("hhar", 0)
     rp, _ = prepared_block(u, "R")
@@ -215,8 +215,8 @@ def repro_check(args):
 
 def dry_run(args):
     rng = np.random.default_rng(args.seed)
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.units import Unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.units import Unit
 
     subjects = np.arange(9)
     groups = partition_subjects(subjects, (3, 3, 3), args.partition_seeds[0])

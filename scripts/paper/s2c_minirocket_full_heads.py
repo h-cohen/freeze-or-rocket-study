@@ -90,15 +90,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--datasets", nargs="*")
-    ap.add_argument("--emb", default=os.environ.get("RKJEPA_EMB", str(ROOT / "data/emb")))
+    ap.add_argument("--emb", default=os.environ.get("FREEZE_OR_ROCKET_EMB", str(ROOT / "data/emb")))
     ap.add_argument("--out", default=str(ROOT / "results/native_heads/per_dataset_raw_R_full.csv"))
     a = ap.parse_args()
     from joblib import Parallel, delayed
-    import rkjepa.data_ucr as DU
-    from rkjepa.units import ucr_set, ucr_unit
+    import freeze_or_rocket.data_ucr as DU
+    from freeze_or_rocket.units import ucr_set, ucr_unit
 
-    if os.environ.get("RKJEPA_UCR_RAW"):
-        DU.RAW = Path(os.environ["RKJEPA_UCR_RAW"])
+    if os.environ.get("FREEZE_OR_ROCKET_UCR_RAW"):
+        DU.RAW = Path(os.environ["FREEZE_OR_ROCKET_UCR_RAW"])
     dss = a.datasets or ucr_set("audit_set")
     out = Path(a.out)
     done = set(pd.read_csv(out).dataset) if out.exists() else set()

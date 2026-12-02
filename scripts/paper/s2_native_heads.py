@@ -8,12 +8,12 @@ Heads (fit on the raw block output, no standardisation, as in the authors' code)
   ridge  (MiniRocket's own head) is the kernel-ridge probe of the main study; its numbers are read from
        the existing per-dataset files, not recomputed here.
 
-Same 96 UCR development datasets, same support draws (rkjepa.units.draw_support) as the main study:
+Same 96 UCR development datasets, same support draws (freeze_or_rocket.units.draw_support) as the main study:
 n = 5 labels per class (10 draws; RF random_state = draw) and the full training set (RF: 3 seeds, as in the
 Mantis papers; SVM: one fit). Blocks: default outputs of all eight encoders, plus the authors' recommended
 readouts for Mantis+ (layer 1) and MantisV2 (layer 2), CLS and token mean concatenated ("combined").
 Embeddings: the cached raw blocks (data/emb/<dataset>__f0/<block>.npy, rows = train then test), read from
---emb (default: $RKJEPA_EMB or data/emb).
+--emb (default: $FREEZE_OR_ROCKET_EMB or data/emb).
 
 Output: results/native_heads/per_dataset_raw.csv (one row per dataset x block x head x budget x draw).
 Usage: python scripts/paper/s2_native_heads.py [--jobs 36] [--datasets A B ...]
@@ -33,7 +33,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa.units import budget_ok, draw_support, ucr_set, ucr_unit  # noqa: E402
+from freeze_or_rocket.units import budget_ok, draw_support, ucr_set, ucr_unit  # noqa: E402
 
 BLOCKS = {"R": "MiniRocket", "mantis__pre": "Mantis-8M", "mantis_plus__pre": "Mantis+",
           "mantis_v2__pre": "MantisV2", "moment__pre": "MOMENT-1-large", "chronos__pre": "Chronos-T5-large",
@@ -65,10 +65,10 @@ def fit_rf(X, y, seed):
 
 def labels(ds):
     """Labels only (loaded once per dataset in the parent; workers never read the .ts files).
-    $RKJEPA_UCR_RAW overrides the UCR .ts directory (default data/raw/ucr)."""
-    if os.environ.get("RKJEPA_UCR_RAW"):
-        import rkjepa.data_ucr as DU
-        DU.RAW = Path(os.environ["RKJEPA_UCR_RAW"])
+    $FREEZE_OR_ROCKET_UCR_RAW overrides the UCR .ts directory (default data/raw/ucr)."""
+    if os.environ.get("FREEZE_OR_ROCKET_UCR_RAW"):
+        import freeze_or_rocket.data_ucr as DU
+        DU.RAW = Path(os.environ["FREEZE_OR_ROCKET_UCR_RAW"])
     u = ucr_unit(ds)
     return dict(yF=u.yF, yE=u.yE, classes=u.classes)
 
@@ -107,7 +107,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=36)
     ap.add_argument("--datasets", nargs="*")
-    ap.add_argument("--emb", default=os.environ.get("RKJEPA_EMB", str(ROOT / "data/emb")))
+    ap.add_argument("--emb", default=os.environ.get("FREEZE_OR_ROCKET_EMB", str(ROOT / "data/emb")))
     a = ap.parse_args()
     from joblib import Parallel, delayed
 

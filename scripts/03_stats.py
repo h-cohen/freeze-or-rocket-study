@@ -20,8 +20,8 @@ import pandas as pd
 from scipy.stats import skew
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.common import ROOT, config_hash, git_commit, load_config  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, git_commit, load_config  # noqa: E402
 
 ENC = ["moment", "mantis", "mantis_plus", "mantis_v2", "chronos"]  # chronos: A13
 OUTSIDE = ["ts2vec"]
@@ -220,7 +220,7 @@ def planted_ratio(pdf, n):
 
 # ------------------------------------------------------------------ Track B (section 7.2, supporting)
 def trackB(df, families, n="5", n_boot=2000):
-    from rkjepa.units import get_unit, trackb_unit_keys
+    from freeze_or_rocket.units import get_unit, trackb_unit_keys
 
     rows = []
     for ds in sorted(df[df.track == "B"].dataset.unique()):

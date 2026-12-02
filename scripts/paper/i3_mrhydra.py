@@ -67,12 +67,12 @@ def run(cmd, logname, gpu=None):
 PROBE = """
 import sys, os, time
 sys.path.insert(0, 'src'); sys.path.insert(0, 'scripts')
-from rkjepa.common import gpu_visible
+from freeze_or_rocket.common import gpu_visible
 os.environ['CUDA_VISIBLE_DEVICES'] = gpu_visible(sys.argv[3])
 from importlib import import_module
 from pathlib import Path
-from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-from rkjepa.units import get_unit
+from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+from freeze_or_rocket.units import get_unit
 A = import_module('02_audit')
 u = get_unit(sys.argv[1], int(sys.argv[2]))
 tag = sys.argv[4]
@@ -112,7 +112,7 @@ def cpu_ready(ds):
 
 
 def cpu_worker(shard):
-    from rkjepa.data_monster import link_cache
+    from freeze_or_rocket.data_monster import link_cache
     Q = import_module("driver").QUEUE
     i, k = map(int, shard.split("/"))
     for g in Q[i::k]:
@@ -122,7 +122,7 @@ def cpu_worker(shard):
         for m in g:
             link_cache(m)
         code = ("import sys,time;sys.path.insert(0,'src');sys.path.insert(0,'scripts');from importlib import import_module;"
-                "from rkjepa.blocks import cache, reference;from rkjepa.units import get_unit;E=import_module('02_embed');"
+                "from freeze_or_rocket.blocks import cache, reference;from freeze_or_rocket.units import get_unit;E=import_module('02_embed');"
                 "u=get_unit(sys.argv[1],0);X=None\n"
                 "for n,fn in (('multirocket',reference.multirocket),('hydra',reference.hydra)):\n"
                 " if cache.exists(u.key,n): continue\n"

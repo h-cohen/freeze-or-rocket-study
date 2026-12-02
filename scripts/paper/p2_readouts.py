@@ -91,7 +91,7 @@ ENV_PYTHON = {"mantis": ROOT / ".venv" / "bin" / "python",
               "chronos": ROOT / ".venv-chronos" / "bin" / "python"}
 MOMENT_CKPT = "AutonLab/MOMENT-1-large"
 # scratch dir for the arrays handed to the MOMENT worker (set from --scratch in main; never results/)
-WORK_TMP = Path("/tmp/rkjepa/phase0_p2/worker")
+WORK_TMP = Path("/tmp/freeze_or_rocket/phase0_p2/worker")
 
 
 def embed_python(family: str) -> str:
@@ -160,7 +160,7 @@ def embed_family(family: str, variant: str, Xz: np.ndarray, device: str, batch: 
 def _embed_mantis(family, variant, Xz, device, batch, depths, need):
     import torch
 
-    from rkjepa.blocks import mantis as MB
+    from freeze_or_rocket.blocks import mantis as MB
 
     net = MB.load(family, device) if variant == "pre" else MB.twin(family, variant_seed(variant),
                                                                    device)
@@ -240,7 +240,7 @@ def _embed_moment(variant, Xz, device, batch, depths, need):
     import shutil
     import tempfile
 
-    from rkjepa._secrets import HF_TOKEN
+    from freeze_or_rocket._secrets import HF_TOKEN
 
     assert Xz.ndim == 3 and C.np_isfinite(Xz), Xz.shape
     want = sorted({k for (k, _) in need})
@@ -278,7 +278,7 @@ def _embed_chronos(variant, Xz, device, batch, depths, need):
     import torch
     import torch.nn.functional as F
 
-    from rkjepa._secrets import HF_TOKEN
+    from freeze_or_rocket._secrets import HF_TOKEN
 
     spec = importlib.util.spec_from_file_location(
         "chronos_worker", ROOT / "src" / "audit" / "blocks" / "chronos_worker.py")
@@ -334,7 +334,7 @@ def _embed_chronos(variant, Xz, device, batch, depths, need):
 
 # ---------------------------------------------------------------------------------- stage: embed
 def stage_embed(args):
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.units import get_unit
 
     assert args.family in C.ENCODERS
     if args.family == "moment":      # the model runs in .venv-moment through the repo's MOMENT worker
@@ -392,7 +392,7 @@ def stage_embed(args):
 # ---------------------------------------------------------------------------------- stage: score
 def b5_array(family: str, variant: str, layer: int, pooling: str, source: str, u) -> np.ndarray:
     """A cell read from a committed B5 block (no re-embedding)."""
-    from rkjepa.blocks import cache
+    from freeze_or_rocket.blocks import cache
 
     block = f"{family}__L{layer}{variant}"
     assert cache.exists(u.key, block), f"{block} missing in the B5 cache"
@@ -410,7 +410,7 @@ def b5_array(family: str, variant: str, layer: int, pooling: str, source: str, u
 
 
 def probe_acc(up, Xp, w):
-    from rkjepa.pipeline import GramSet
+    from freeze_or_rocket.pipeline import GramSet
 
     G = GramSet(Xp, up.P, up.Erows, None)
     rows, _ = up.run(G, arms=("fused",), fixed_w=w)
@@ -461,8 +461,8 @@ def score_cells(u, up, family, variant, w, cells, arrays, acc_R, dropped_R, n, d
 
 
 def stage_score(args):
-    from rkjepa.pipeline import UnitProbe
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import UnitProbe
+    from freeze_or_rocket.units import get_unit
 
     assert args.family in C.ENCODERS
     fw = C.frozen_weights(args.frozen_weights)
@@ -643,8 +643,8 @@ def repro_check(args):
     """The default-output scoring path must reproduce the committed K2 fixed-w rows for one unit."""
     import pandas as pd
 
-    from rkjepa.pipeline import UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     fam = args.repro_family
     fw = C.frozen_weights(args.frozen_weights)
@@ -677,8 +677,8 @@ def repro_check(args):
         Z = b5_array(fam, "pre", layer, pooling, reused_cells(fam)[(layer, pooling)], u)
         assert Z.shape[0] == len(u.yF) + len(u.yE) and Z.shape[1] > 0 and C.np_isfinite(Z)
     # the B5 block behind the reused cells must reproduce the committed B5 probe rows (learned w)
-    from rkjepa.blocks import cache
-    from rkjepa.pipeline import GramSet
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.pipeline import GramSet
 
     layer = sorted(reused_cells(fam))[0][0]
     Zc = np.asarray(np.load(cache.path(u.key, f"{fam}__L{layer}pre")))
@@ -702,7 +702,7 @@ def dry_run(args):
     """No model, no GPU: cell bookkeeping, guard, probe path, B5 split, collect/choice logic."""
     import pandas as pd
 
-    from rkjepa.units import Unit
+    from freeze_or_rocket.units import Unit
 
     assert C.depth_layers(6) == [1, 2, 3, 5] and C.depth_layers(24) == [5, 11, 17, 23]
     # MOMENT's embed stage loads the data here and delegates the model to .venv-moment's worker
@@ -725,7 +725,7 @@ def dry_run(args):
     for fam in ("moment", "chronos"):
         assert len({cell_key(fam, k, p) for (k, p) in cells_of(fam)}) == 4, fam
 
-    from rkjepa.pipeline import UnitProbe
+    from freeze_or_rocket.pipeline import UnitProbe
 
     rng = np.random.default_rng(args.seed)
     yF = np.repeat(np.arange(2), 3).astype(np.int64)
@@ -807,7 +807,7 @@ def dry_run(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out-dir", type=Path, default=C.RESULTS / "p2")
-    ap.add_argument("--scratch", type=Path, default=Path("/tmp/rkjepa/phase0_p2"))
+    ap.add_argument("--scratch", type=Path, default=Path("/tmp/freeze_or_rocket/phase0_p2"))
     ap.add_argument("--frozen-weights", type=Path, default=C.FROZEN_WEIGHTS)
     ap.add_argument("--families", nargs="+", default=list(C.ENCODERS))
     ap.add_argument("--family", default="mantis")

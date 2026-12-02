@@ -20,8 +20,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import metrics as M  # noqa: E402
-from rkjepa.units import uea_set  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
+from freeze_or_rocket.units import uea_set  # noqa: E402
 
 S = import_module("03_stats")
 U = import_module("17_uea_stats")
@@ -110,7 +110,7 @@ class FineScorer(T.Scorer):
 
 
 def trackB():
-    from rkjepa.units import trackb_unit_keys
+    from freeze_or_rocket.units import trackb_unit_keys
     rows = []
     for ds in T.DS:
         sc = FineScorer(trackb_unit_keys((ds,)))

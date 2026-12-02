@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from rkjepa.blocks import minirocket, reference  # noqa: E402
+from freeze_or_rocket.blocks import minirocket, reference  # noqa: E402
 
 ds, batch = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 100
 small = functools.partial(minirocket.transform_batched, batch=batch)

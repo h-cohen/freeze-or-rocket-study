@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa.common import ROOT  # noqa: E402
-from rkjepa.units import ucr_set  # noqa: E402
+from freeze_or_rocket.common import ROOT  # noqa: E402
+from freeze_or_rocket.units import ucr_set  # noqa: E402
 
 MOMENT_SRC = ("MOMENT paper arXiv 2402.03885 (Time Series Pile): 'UCR/UEA classification archive ... "
               "comprises of 159 time series datasets'; 'We only use the training splits'")

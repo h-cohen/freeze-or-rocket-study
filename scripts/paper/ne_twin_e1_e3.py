@@ -1,7 +1,7 @@
 """EXPLORATORY (NE, deviation note reports/new/XE_deviation.md). No new inference; reads committed per-dataset files.
 
 E1: w=0.5 sensitivity (SE2) per-dataset B(E_pre), B(E_twin), G_cond with 95% bootstrap CIs (percentile + BCa),
-    96 UCR dev datasets, n=5, linear probe, from results/rkjepa (probe linear_w05 fused + linear R).
+    96 UCR dev datasets, n=5, linear probe, from results/freeze_or_rocket (probe linear_w05 fused + linear R).
 E3: fixed-w refits in results/k2 (already contain every twin block of MOMENT/Chronos at every W_GRID weight,
     incl. w=0.90, 5 seeds). B(E_pre), B(E_twin), G_cond vs w, 96 UCR dev datasets.
 Outputs results/new/twin/e1_w05_intervals.csv, e3_w090_twins.csv, e3_curve_by_w.csv, e3_per_dataset_w090.csv,
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import metrics as M
+from freeze_or_rocket import metrics as M
 OUT = ROOT / "results" / "new" / "twin"; OUT.mkdir(parents=True, exist_ok=True)
 ENC = ["moment", "mantis", "mantis_plus", "mantis_v2", "chronos"]
 TW = [0, 7, 42, 123, 2026]

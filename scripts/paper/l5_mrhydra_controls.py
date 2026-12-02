@@ -10,7 +10,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import metrics as M  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
 
 DEFAULT_PLANTED_GAMMAS = (0.0, 1.0, 2.0)
 
@@ -20,8 +20,8 @@ def blocks(args):
 
 
 def unit_keys(scope):
-    from rkjepa.data_monster import DATASETS
-    from rkjepa.units import ucr_set
+    from freeze_or_rocket.data_monster import DATASETS
+    from freeze_or_rocket.units import ucr_set
     keys = []
     if scope in ("ucr", "both"):
         keys.extend((d, 0) for d in ucr_set("audit_set"))
@@ -31,7 +31,7 @@ def unit_keys(scope):
 
 
 def ensure_mrh_cache(u):
-    from rkjepa.blocks import cache, reference
+    from freeze_or_rocket.blocks import cache, reference
     from importlib import import_module
 
     if u.dataset in __import__("audit.data_monster", fromlist=["DATASETS"]).DATASETS:
@@ -50,8 +50,8 @@ def ensure_mrh_cache(u):
 
 
 def run_one(key, args):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(*key)
     out = args.out_dir / f"{u.key}.csv"
@@ -113,8 +113,8 @@ def summarize(args):
 
 
 def repro_check(args):
-    from rkjepa.pipeline import UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     cases = (
         ("ACSF1", ("ACSF1", 0), ROOT / "results" / "exploratory" / "e1" /
@@ -149,8 +149,8 @@ def repro_check(args):
 
 def dry_run(args):
     rng = np.random.default_rng(args.seed)
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.units import Unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.units import Unit
 
     yF, yE = np.array([0, 0, 0, 1, 1, 1]), np.array([0, 1, 0, 1])
     u = Unit("dry", 0, "A", np.zeros((6, 1, 8), np.float32), yF,
@@ -188,7 +188,7 @@ def main():
     if args.repro_check:
         repro_check(args)
     if args.run:
-        from rkjepa.units import get_unit
+        from freeze_or_rocket.units import get_unit
         args.out_dir.mkdir(parents=True, exist_ok=True)
         t0 = time.process_time()
         keys = unit_keys(args.scope)

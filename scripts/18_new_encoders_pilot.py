@@ -254,8 +254,8 @@ def main():
     if a.worker:
         return worker(a.worker, a.series.split(","))
 
-    from rkjepa._secrets import HF_TOKEN
-    from rkjepa.common import gpu_visible
+    from freeze_or_rocket._secrets import HF_TOKEN
+    from freeze_or_rocket.common import gpu_visible
 
     log = ROOT / "results" / "logs" / "new_enc_pilot.log"
     log.parent.mkdir(parents=True, exist_ok=True)

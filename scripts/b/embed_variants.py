@@ -30,10 +30,10 @@ def main():
     ap.add_argument("--variants", required=True)
     ap.add_argument("--gpu", required=True)
     a = ap.parse_args()
-    from rkjepa._secrets import HF_TOKEN
-    from rkjepa.blocks import cache
-    from rkjepa.common import gpu_visible
-    from rkjepa.units import TRACK_B, get_unit
+    from freeze_or_rocket._secrets import HF_TOKEN
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.common import gpu_visible
+    from freeze_or_rocket.units import TRACK_B, get_unit
     E = import_module("02_embed")
     keys = E.unit_keys(a.units)
     trackb = [k for k in keys if k[0] in TRACK_B]

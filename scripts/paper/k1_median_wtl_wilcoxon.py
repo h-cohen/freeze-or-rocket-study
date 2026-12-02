@@ -20,7 +20,7 @@ from scipy.stats import wilcoxon
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import metrics as M  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
 
 NAMES = {"moment": "MOMENT", "mantis": "Mantis-8M", "mantis_plus": "Mantis+", "mantis_v2": "MantisV2",
          "chronos": "Chronos-T5"}

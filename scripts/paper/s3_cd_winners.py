@@ -22,7 +22,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results/standalone"
 sys.path.insert(0, str(ROOT / "src"))
-from rkjepa.metrics import holm  # noqa: E402
+from freeze_or_rocket.metrics import holm  # noqa: E402
 NAMES = {"moment": "MOMENT-1-large", "mantis": "Mantis-8M", "mantis_plus": "Mantis+", "mantis_v2": "MantisV2",
          "chronos": "Chronos-T5-large", "chronos2": "Chronos-2", "timesfm": "TimesFM-2.5-200M", "toto": "Toto-Open-Base-1.0"}
 

@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from rkjepa.common import ROOT
+from freeze_or_rocket.common import ROOT
 
 torch = pytest.importorskip("torch")
 cuda = pytest.mark.skipif(not torch.cuda.is_available(), reason="no cuda")
@@ -39,7 +39,7 @@ def twin_report(pre_sd, twin_sds):
 @cuda
 @pytest.mark.parametrize("name", ["mantis", "mantis_plus", "mantis_v2"])
 def test_mantis_twins_and_determinism(name):
-    from rkjepa.blocks import mantis as M
+    from freeze_or_rocket.blocks import mantis as M
 
     pre = M.load(name, "cuda")
     twins = [M.twin(name, s, "cuda") for s in SEEDS]
@@ -68,7 +68,7 @@ def test_mantis_twins_and_determinism(name):
 
 
 def test_wrappers_take_no_labels():
-    from rkjepa.blocks import mantis, ts2vec_block, minirocket, reference
+    from freeze_or_rocket.blocks import mantis, ts2vec_block, minirocket, reference
 
     for f in [mantis.embed, mantis.load, mantis.twin, ts2vec_block.train_embed, minirocket.minirocket,
               reference.hydra, reference.catch22, reference.quant, reference.multirocket]:
@@ -80,7 +80,7 @@ def test_wrappers_take_no_labels():
 
 def test_planted_gamma0_independent_of_labels():
     """AMENDMENT 4: planted block with gamma = 0 is independent of labels."""
-    from rkjepa.blocks.planted import planted
+    from freeze_or_rocket.blocks.planted import planted
 
     y = np.random.default_rng(1).integers(0, 4, 300)
     a = planted(y, 4, 0)
@@ -98,7 +98,7 @@ def test_planted_gamma0_independent_of_labels():
 
 @cuda
 def test_ts2vec_twin_and_trained_deterministic_shapes():
-    from rkjepa.blocks.ts2vec_block import train_embed
+    from freeze_or_rocket.blocks.ts2vec_block import train_embed
 
     X = np.random.default_rng(0).standard_normal((30, 2, 40)).astype(np.float32)
     z0, m = train_embed(X, np.arange(20), seed=0, trained=False)

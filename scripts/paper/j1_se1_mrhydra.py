@@ -14,7 +14,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from rkjepa import metrics as M  # noqa: E402
+from freeze_or_rocket import metrics as M  # noqa: E402
 
 S2 = import_module("07_stage2")
 S3 = import_module("03_stats")

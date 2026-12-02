@@ -10,8 +10,8 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa.common import ROOT, load_config, write_manifest  # noqa: E402
-from rkjepa.data_ucr import describe_dataset, ucr_names  # noqa: E402
+from freeze_or_rocket.common import ROOT, load_config, write_manifest  # noqa: E402
+from freeze_or_rocket.data_ucr import describe_dataset, ucr_names  # noqa: E402
 
 COLS = ["name", "T", "T_max", "n_train", "n_test", "n_classes", "n_classes_test", "min_class_train",
         "equal_length", "missing", "audit_set", "audit_fail", "large_fit", "large_fit_fail",

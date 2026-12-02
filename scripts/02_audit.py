@@ -28,15 +28,15 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
 
 OUT = ROOT / "results" / "audit"
 LOG = ROOT / "results" / "logs"
 
 
 def block_list(u, fams=None, new_encoders=False):
-    from rkjepa.pipeline import NEW_ENCODERS, REFERENCE, encoder_blocks, planted_blocks, ts2vec_blocks
-    from rkjepa.units import is_large_fit
+    from freeze_or_rocket.pipeline import NEW_ENCODERS, REFERENCE, encoder_blocks, planted_blocks, ts2vec_blocks
+    from freeze_or_rocket.units import is_large_fit
 
     if new_encoders:   # PREREG-ADDENDUM-2 A1: only the new encoder blocks (opt-in)
         blocks = encoder_blocks(NEW_ENCODERS)
@@ -88,8 +88,8 @@ def save(u, block, df, preds):
 
 def nonlinear_rows(u, up, R256, X64, args):
     """TabPFN probe: arms R (once per unit, stored under block R), alone, fused."""
-    from rkjepa import probe_nonlinear as PN
-    from rkjepa.units import draw_support
+    from freeze_or_rocket import probe_nonlinear as PN
+    from freeze_or_rocket.units import draw_support
 
     rows, preds = [], {}
     yP, yE = up.yP, up.yE
@@ -114,17 +114,17 @@ def nonlinear_rows(u, up, R256, X64, args):
 
 
 def run_unit(key, args):
-    from rkjepa.pipeline import ENCODERS, GramSet, UnitProbe, prepared_block, raw_block
-    from rkjepa.prepare import pca_reduce
-    from rkjepa.probe_nonlinear import reduce_std
-    from rkjepa.residual import fit_residual, prepare_R
-    from rkjepa.units import get_unit, is_large_fit
+    from freeze_or_rocket.pipeline import ENCODERS, GramSet, UnitProbe, prepared_block, raw_block
+    from freeze_or_rocket.prepare import pca_reduce
+    from freeze_or_rocket.probe_nonlinear import reduce_std
+    from freeze_or_rocket.residual import fit_residual, prepare_R
+    from freeze_or_rocket.units import get_unit, is_large_fit
 
     u = get_unit(*key)
     dev = None if args.cpu_solver else "cuda"   # X9: --cpu-solver, same math on CPU (GPU OOM when shared)
     t_unit = time.time()
     Rp, Rmeta = prepared_block(u, "R")
-    from rkjepa.pipeline import BUDGETS
+    from freeze_or_rocket.pipeline import BUDGETS
     bud = tuple(b for b in BUDGETS if b in args.budgets)
     up = UnitProbe(u, Rp, device=dev, budgets=bud, support_pool=args.support_pool)
     nF = len(u.yF)
@@ -178,7 +178,7 @@ def run_unit(key, args):
                     Rprep = prepare_R(Rraw, u.cap, gcap)
                 Z = raw_block(u, block)[0]
                 Zperp, info = fit_residual(Rraw, Z, u.cap, gcap, prep=Rprep)
-                from rkjepa.prepare import BlockPrep
+                from freeze_or_rocket.prepare import BlockPrep
                 Zp = BlockPrep.fit(Zperp[u.cap]).transform(Zperp)
                 Gr = GramSet(Zp, up.P, up.Erows, dev)
                 r3, p3 = up.run(Gr, arms=("alone",), tag="resid", keep_pred=keepB)

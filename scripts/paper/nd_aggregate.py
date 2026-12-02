@@ -63,7 +63,7 @@ def main():
     S.to_csv(OUT / "summary_probe_x_encoder.csv", index=False)
     # paper-ready table (pre readout)
     L = [f"# ND: fair multi-probe comparison (EXPLORATORY) [derived here]\n",
-         f"Datasets scored: {nds} of 96 UCR rkjepa-set datasets; n = 5 labels/class; support draws {df.draw.nunique()} "
+         f"Datasets scored: {nds} of 96 UCR audit-set datasets; n = 5 labels/class; support draws {df.draw.nunique()} "
          "(mean over draws within dataset, then bootstrap over datasets, 10,000 resamples, seed 0). "
          "Encoders at the P2 chosen readout; B = acc(R+E_pre) - acc(R) under the same probe, percentage points.\n",
          "Source: results/new/fair_probes/summary_probe_x_encoder.csv, acc_by_dataset.csv (scripts/paper/nd_fair_probes.py, nd_aggregate.py).\n",

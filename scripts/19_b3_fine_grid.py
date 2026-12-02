@@ -27,7 +27,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rkjepa.common import ROOT  # noqa: E402
+from freeze_or_rocket.common import ROOT  # noqa: E402
 
 OUT = ROOT / "results" / "b3"
 LOG = ROOT / "results" / "logs" / "b3_failures.log"
@@ -35,14 +35,14 @@ TAG = "linear_fine"
 
 
 def blocks():
-    from rkjepa.pipeline import REFERENCE, encoder_blocks, planted_blocks
+    from freeze_or_rocket.pipeline import REFERENCE, encoder_blocks, planted_blocks
     return encoder_blocks() + list(REFERENCE) + planted_blocks()
 
 
 def run_unit(key):
-    from rkjepa import probe_linear as PL
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
     A = import_module("02_audit")
     u = get_unit(*key)
     d = OUT / u.key

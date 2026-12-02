@@ -17,7 +17,7 @@ U = import_module("17_uea_stats")
 A4 = import_module("24_a4_stats")
 BS = import_module("bstats")
 B45 = import_module("b45_stats")
-from rkjepa.units import monster_set  # noqa: E402
+from freeze_or_rocket.units import monster_set  # noqa: E402
 
 DROP = "WISDM2"
 LN = {"mantis": "Mantis-8M@L2", "mantis_plus": "Mantis+@L1", "mantis_v2": "MantisV2@L2"}

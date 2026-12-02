@@ -36,8 +36,8 @@ def main():
     data = {T: resample(X0, T) for T in (96, 1024)}
     out = []
     if which == "cpu":
-        from rkjepa.blocks.minirocket import minirocket
-        from rkjepa.blocks.reference import hydra
+        from freeze_or_rocket.blocks.minirocket import minirocket
+        from freeze_or_rocket.blocks.reference import hydra
         for name, fn in (("MiniRocket", minirocket), ("Hydra", hydra)):
             for T, X in data.items():
                 t0 = time.time(); fn(X[:50], np.arange(50)); warm = time.time() - t0
@@ -47,7 +47,7 @@ def main():
                 print(out[-1], flush=True)
     else:
         import torch
-        from rkjepa.blocks import mantis
+        from freeze_or_rocket.blocks import mantis
         for fam in mantis.CHECKPOINTS:
             torch.cuda.synchronize(); t0 = time.time()
             net = mantis.load(fam, "cuda")

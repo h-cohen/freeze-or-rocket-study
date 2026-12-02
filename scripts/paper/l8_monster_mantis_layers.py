@@ -29,7 +29,7 @@ def block_names(args):
 
 
 def ensure_mrh_cache(u):
-    from rkjepa.blocks import cache, reference
+    from freeze_or_rocket.blocks import cache, reference
     from importlib import import_module
 
     import_module("audit.data_monster").link_cache(u.dataset)
@@ -46,7 +46,7 @@ def ensure_mrh_cache(u):
 
 
 def embed_layers(u, args, device):
-    from rkjepa.blocks import cache, mantis as MB
+    from freeze_or_rocket.blocks import cache, mantis as MB
     from importlib import import_module
 
     import_module("audit.data_monster").link_cache(u.dataset)
@@ -89,7 +89,7 @@ def acquire_lock(uuid):
 
 
 def run_one(u, args):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
 
     embed_seconds = embed_layers(u, args, "cuda")
     ensure_mrh_cache(u)
@@ -127,8 +127,8 @@ def run(args):
     secfile = logdir / f"gpu_seconds_{args.gpu_uuid}.txt"
     t0 = time.time()
     try:
-        from rkjepa.data_monster import DATASETS
-        from rkjepa.units import get_unit
+        from freeze_or_rocket.data_monster import DATASETS
+        from freeze_or_rocket.units import get_unit
         assert len(DATASETS) == args.n_datasets
         args.out_dir.mkdir(parents=True, exist_ok=True)
         for ds in DATASETS:
@@ -147,7 +147,7 @@ def run(args):
 
 
 def summarize(args):
-    from rkjepa import metrics as M
+    from freeze_or_rocket import metrics as M
 
     rows = []
     for p in sorted(args.out_dir.glob("*__f0.csv")):
@@ -184,9 +184,9 @@ def summarize(args):
 
 def repro_check(args):
     # Recompute only one stored MRH baseline (CPU, no encoder re-embedding) against I3.
-    from rkjepa.blocks import reference
-    from rkjepa.pipeline import UnitProbe
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.blocks import reference
+    from freeze_or_rocket.pipeline import UnitProbe
+    from freeze_or_rocket.units import get_unit
     from importlib import import_module
 
     ds = args.repro_dataset
@@ -195,7 +195,7 @@ def repro_check(args):
     xz = E.Xz_of(u)
     r = reference.multirocket(xz, u.cap)
     h = reference.hydra(xz, u.cap)
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket.prepare import BlockPrep
     z = np.concatenate([r, h], axis=1)
     z, _ = reference.impute_nan(z, u.cap)
     bp = BlockPrep.fit(z[u.cap])
@@ -218,8 +218,8 @@ def repro_check(args):
 
 def dry_run(args):
     rng = np.random.default_rng(args.seed)
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.units import Unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.units import Unit
 
     x = rng.normal(size=(10, 6)).astype(np.float32)
     gram = x @ x.T

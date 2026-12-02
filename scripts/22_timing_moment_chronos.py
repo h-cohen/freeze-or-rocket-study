@@ -19,7 +19,7 @@ CK = {"moment": ("moment_worker", "AutonLab/MOMENT-1-large", None),
 def main():
     model = sys.argv[1]
     mod, ck, rev = CK[model]
-    spec = importlib.util.spec_from_file_location(mod, ROOT / "src" / "rkjepa" / "blocks" / f"{mod}.py")
+    spec = importlib.util.spec_from_file_location(mod, ROOT / "src" / "freeze_or_rocket" / "blocks" / f"{mod}.py")
     W = importlib.util.module_from_spec(spec); spec.loader.exec_module(W)
     import os
     tok = os.environ.get("HF_TOKEN")

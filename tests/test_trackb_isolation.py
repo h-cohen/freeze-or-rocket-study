@@ -6,8 +6,8 @@ import json
 import numpy as np
 import pytest
 
-from rkjepa.common import ROOT
-from rkjepa.units import har_units
+from freeze_or_rocket.common import ROOT
+from freeze_or_rocket.units import har_units
 
 spec = importlib.util.spec_from_file_location("embed", ROOT / "scripts" / "02_embed.py")
 E = importlib.util.module_from_spec(spec)
@@ -36,8 +36,8 @@ def test_cap_rows_are_training_subjects_only(name):
 
 @pytest.mark.parametrize("name", ["uci_har", "mhealth"])
 def test_fold_rows_match_unit_order(name):
-    from rkjepa import data_har
-    from rkjepa.prepare import znorm
+    from freeze_or_rocket import data_har
+    from freeze_or_rocket.prepare import znorm
 
     X = data_har.load(name, ROOT)["X"]
     for u in har_units(name):
@@ -48,8 +48,8 @@ def test_fold_rows_match_unit_order(name):
 
 def test_fitted_block_and_preparation_ignore_eval_rows():
     """A fitted block (MiniRocket) and the preparation step give identical F rows whatever E holds."""
-    from rkjepa.blocks.minirocket import minirocket
-    from rkjepa.prepare import BlockPrep, znorm
+    from freeze_or_rocket.blocks.minirocket import minirocket
+    from freeze_or_rocket.prepare import BlockPrep, znorm
 
     r = np.random.default_rng(0)
     XF = r.normal(size=(80, 3, 128)).astype(np.float32)
@@ -64,7 +64,7 @@ def test_fitted_block_and_preparation_ignore_eval_rows():
 
 def test_shared_slice_equals_per_fold_embedding():
     """Existing per-fold uci_har__f0 encoder files equal the slice of the dataset-level file."""
-    from rkjepa.blocks import cache
+    from freeze_or_rocket.blocks import cache
 
     hits = 0
     for name in ["mantis__pre", "mantis_v2__twin7", "moment__pre"]:

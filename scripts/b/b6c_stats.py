@@ -1,4 +1,4 @@
-"""B6c (EXPLORATORY, DEVIATIONS X16): T12 (in-house RK-JEPA encoder from ../decomp) + 5 twins, outside the primary
+"""B6c (EXPLORATORY, DEVIATIONS X16): T12 (in-house in-house encoder from ../decomp) + 5 twins, outside the primary
 family (raw p, no Holm). UCR units that have a T12 checkpoint (Track A, accuracy, dataset = unit) and the wearables
 with a checkpoint for every fold (Track B, pooled macro-F1, subject bootstrap).  -> results/b6/b6c_trackA.csv,
 b6c_trackB.csv"""
@@ -11,7 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/b"))
 import bstats as BS  # noqa: E402
-from rkjepa.units import trackb_unit_keys  # noqa: E402
+from freeze_or_rocket.units import trackb_unit_keys  # noqa: E402
 
 S = BS.S
 R6 = ROOT / "results" / "b6c"

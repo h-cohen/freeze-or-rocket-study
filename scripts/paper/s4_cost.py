@@ -29,12 +29,12 @@ ONEOFF = {"moment": "MOMENT-1-large", "chronos": "Chronos-T5-large"}
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--emb", default=os.environ.get("RKJEPA_EMB", str(ROOT / "data/emb")))
+    ap.add_argument("--emb", default=os.environ.get("FREEZE_OR_ROCKET_EMB", str(ROOT / "data/emb")))
     ap.add_argument("--logs", default=str(ROOT / "results/logs"))
     a = ap.parse_args()
     import sys
     sys.path.insert(0, str(ROOT / "src"))
-    from rkjepa.units import ucr_set
+    from freeze_or_rocket.units import ucr_set
 
     rows = []
     for ds in ucr_set("audit_set"):

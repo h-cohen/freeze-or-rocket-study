@@ -22,9 +22,9 @@ DEFAULT_TWIN_SEEDS = (0, 7, 42, 123, 2026)
 
 
 def raw_prepared(u, kind):
-    from rkjepa.blocks import reference
-    from rkjepa.blocks.minirocket import minirocket
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket.blocks import reference
+    from freeze_or_rocket.blocks.minirocket import minirocket
+    from freeze_or_rocket.prepare import BlockPrep
 
     X = np.concatenate([u.XF, u.XE], axis=0).astype(np.float32, copy=False)
     assert X.ndim == 3 and X.shape[0] == len(u.yF) + len(u.yE)
@@ -54,8 +54,8 @@ def acquire_lock(uuid):
 
 
 def run_unit(key, args):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit(*key)
     target = args.out_dir / f"{u.key}.csv"
@@ -103,7 +103,7 @@ def run(args):
     secfile = logdir / f"gpu_seconds_{args.gpu_uuid}.txt"
     t0 = time.time()
     try:
-        from rkjepa.units import trackb_unit_keys
+        from freeze_or_rocket.units import trackb_unit_keys
         keys = trackb_unit_keys(args.datasets)
         expected_folds = {
             ds: len(json.loads((ROOT / "data" / "splits" / f"{ds}.json").read_text())["folds"])
@@ -124,8 +124,8 @@ def run(args):
 
 def repro_check(args):
     # Reproduce normalized-window baseline R and R + Mantis-pre on the stored HHAR fold 0.
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
 
     u = get_unit("hhar", 0)
     rp, _ = prepared_block(u, "R")
@@ -153,8 +153,8 @@ def repro_check(args):
 
 def dry_run(args):
     rng = np.random.default_rng(args.seed)
-    from rkjepa.pipeline import GramSet, UnitProbe
-    from rkjepa.units import Unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe
+    from freeze_or_rocket.units import Unit
 
     raw = rng.normal(size=(24, 3, 16)).astype(np.float32)
     assert raw.ndim == 3 and raw.shape == (24, 3, 16)

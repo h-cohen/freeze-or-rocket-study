@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rkjepa.common import ROOT, config_hash, gpu_visible  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, gpu_visible  # noqa: E402
 
 OUT = ROOT / "results" / "x2" / "b2b"
 ENC = ["moment", "mantis", "mantis_plus", "mantis_v2", "chronos"]
@@ -29,11 +29,11 @@ TWINS = ["twin0", "twin7", "twin42", "twin123", "twin2026"]
 
 
 def run(name, controls=False):
-    from rkjepa import probe_nonlinear as PN
-    from rkjepa.metrics import accuracy
-    from rkjepa.pipeline import REFERENCE, planted_blocks, raw_block
-    from rkjepa.prepare import BlockPrep
-    from rkjepa.units import draw_support, get_unit
+    from freeze_or_rocket import probe_nonlinear as PN
+    from freeze_or_rocket.metrics import accuracy
+    from freeze_or_rocket.pipeline import REFERENCE, planted_blocks, raw_block
+    from freeze_or_rocket.prepare import BlockPrep
+    from freeze_or_rocket.units import draw_support, get_unit
     u = get_unit(name, 0)
     out = (OUT.parent / "b2b_controls" if controls else OUT) / f"{u.key}.csv"
     done = pd.read_csv(out) if out.exists() else pd.DataFrame(columns=["arm", "block", "draw"])

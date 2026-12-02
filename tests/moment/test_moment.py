@@ -18,7 +18,7 @@ SEEDS = (0, 7, 42, 123, 2026)
 
 def _token():
     sys.path.insert(0, str(ROOT / "src"))
-    from rkjepa._secrets import HF_TOKEN
+    from freeze_or_rocket._secrets import HF_TOKEN
     return HF_TOKEN
 
 

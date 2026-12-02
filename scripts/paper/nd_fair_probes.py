@@ -1,6 +1,6 @@
 """ND (EXPLORATORY, see reports/new/XD_deviation.md): fair multi-probe comparison of the five encoders.
 
-For each of the 96 UCR rkjepa-set datasets, 10 support draws, n = 5 labels/class, the five encoders at the
+For each of the 96 UCR audit-set datasets, 10 support draws, n = 5 labels/class, the five encoders at the
 P2 chosen readout (pre and twin 0), and each probe P:
   acc_P(R), acc_P(R + E)          -> B_P = acc_P(R + E) - acc_P(R)
 Probes (same support sets, same test rows for every arm and probe):
@@ -98,7 +98,7 @@ def load_chosen(u, fam, var, args):
 
 
 def impute(Z, cap):
-    from rkjepa.blocks.reference import impute_nan
+    from freeze_or_rocket.blocks.reference import impute_nan
     return impute_nan(Z, cap)[0]
 
 
@@ -109,7 +109,7 @@ class BlockGram:
 
     def __init__(self, Xp, P, Erows, cap, device="cuda"):
         import torch
-        from rkjepa import probe_linear as PL
+        from freeze_or_rocket import probe_linear as PL
         XP, XE = Xp[P], Xp[Erows]
         self.K_PP = PL.gram(XP, XP, device)
         self.K_EP = PL.gram(XE, XP, device)
@@ -173,7 +173,7 @@ def mlp_predict(XS, yS, XE, ncls, seed, device="cuda"):
 
 def pca_probe(name, XS, yS, XE, ncls, seed):
     if name == "tabpfn":
-        from rkjepa import probe_nonlinear as PN
+        from freeze_or_rocket import probe_nonlinear as PN
         return PN.tabpfn_fit_predict(XS, yS, XE, "cuda")
     if name == "mlp":
         return mlp_predict(XS, yS, XE, ncls, seed)
@@ -188,9 +188,9 @@ def pca_probe(name, XS, yS, XE, ncls, seed):
 
 # ---------------------------------------------------------------------------------------- one dataset
 def run_dataset(ds, args):
-    from rkjepa import probe_linear as PL
-    from rkjepa.metrics import accuracy
-    from rkjepa.units import draw_support, get_unit
+    from freeze_or_rocket import probe_linear as PL
+    from freeze_or_rocket.metrics import accuracy
+    from freeze_or_rocket.units import draw_support, get_unit
     guard([ds])
     T = {}
     t0 = time.time()
@@ -216,7 +216,7 @@ def run_dataset(ds, args):
         rows.append(dict(dataset=ds, probe=probe, k=k, encoder=enc, variant=var, draw=d, w=w,
                          acc=accuracy(yE, pred), n_eval=len(yE), **kw))
 
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket.prepare import BlockPrep
     R = impute(np.load(ROOT / "data" / "emb" / f"{ds}__f0" / "R.npy"), u.cap)
     bpR = BlockPrep.fit_guarded(R[u.cap])[0]
     Rp = bpR.transform(R)

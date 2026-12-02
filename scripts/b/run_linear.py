@@ -28,11 +28,11 @@ sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
 
 
 def prepared(u, name):
-    from rkjepa.pipeline import prepared_block
-    from rkjepa.prepare import BlockPrep
+    from freeze_or_rocket.pipeline import prepared_block
+    from freeze_or_rocket.prepare import BlockPrep
     if name.startswith("Rrs"):
-        from rkjepa.blocks.minirocket import minirocket
-        from rkjepa.blocks.reference import impute_nan
+        from freeze_or_rocket.blocks.minirocket import minirocket
+        from freeze_or_rocket.blocks.reference import impute_nan
         Xz = np.load(ROOT / "data" / "emb" / u.key / "series.npy")
         Z, _ = impute_nan(minirocket(Xz, u.cap, random_state=int(name[3:])), u.cap)
         bp = BlockPrep.fit(Z[u.cap])
@@ -41,8 +41,8 @@ def prepared(u, name):
 
 
 def run_unit(key, item, blocks, budgets):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
     A = import_module("02_audit")
     u = get_unit(*key)
     d = ROOT / "results" / item / u.key

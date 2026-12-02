@@ -27,7 +27,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from rkjepa.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
+from freeze_or_rocket.common import ROOT, config_hash, git_commit, gpu_visible  # noqa: E402
 
 OUT = ROOT / "results" / "stage2"
 LOG = ROOT / "results" / "logs" / "stage2_failures.log"
@@ -36,15 +36,15 @@ TWINS = ["twin0", "twin7", "twin42", "twin123", "twin2026"]
 
 
 def blocks_for(se):
-    from rkjepa.pipeline import encoder_blocks
+    from freeze_or_rocket.pipeline import encoder_blocks
     if se == "se3":
         return encoder_blocks()
     return encoder_blocks(("moment_small",))
 
 
 def run_unit(key, se):
-    from rkjepa.pipeline import GramSet, UnitProbe, prepared_block
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.pipeline import GramSet, UnitProbe, prepared_block
+    from freeze_or_rocket.units import get_unit
     u = get_unit(*key)
     d = OUT / se / u.key
     d.mkdir(parents=True, exist_ok=True)

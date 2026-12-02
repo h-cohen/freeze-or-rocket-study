@@ -59,9 +59,9 @@ def uea():
 
 
 def r_block(ds):
-    from rkjepa.blocks import cache
-    from rkjepa.blocks.minirocket import minirocket
-    from rkjepa.units import get_unit
+    from freeze_or_rocket.blocks import cache
+    from freeze_or_rocket.blocks.minirocket import minirocket
+    from freeze_or_rocket.units import get_unit
     from importlib import import_module
     E = import_module("02_embed")
     u = get_unit(ds, 0)
@@ -84,7 +84,7 @@ def cleanup(ds):
 
 
 def monster_group(group):
-    from rkjepa.data_monster import link_cache
+    from freeze_or_rocket.data_monster import link_cache
     ds = group[0]
     for m in group:
         link_cache(m)
