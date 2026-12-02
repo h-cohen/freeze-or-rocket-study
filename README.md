@@ -1,4 +1,4 @@
-# Do Frozen Time-Series Encoders Add to MiniRocket at Five Labels per Class?
+# Frozen Time-Series Foundation Models Do Not Beat MiniRocket at Few Labels
 
 A preregistered measurement audit with random-weight twins. Code, protocol, result files and paper.
 
@@ -22,7 +22,8 @@ A preregistered measurement audit with random-weight twins. Code, protocol, resu
 
 | Result | Script | Output |
 |---|---|---|
-| 96-dataset encoder table (Table 2) | `scripts/03_stats.py` | `results/stats/primary_trackA.csv`, `results/headline.csv` |
+| Stand-alone comparison vs MiniRocket (Section 4, Tables 3-4, Fig. 3) | `scripts/paper/s1_standalone.py` | `results/standalone/`, `paper/figures/standalone.pdf` |
+| 96-dataset encoder table (Table 5) | `scripts/03_stats.py` | `results/stats/primary_trackA.csv`, `results/headline.csv` |
 | Fig. 1 (headline) | `scripts/16_headline_figure.py` | `paper/figures/headline.pdf` |
 | Fig. 2 (twin lesson), fixed-$w$ sensitivity | `scripts/16b_twin_figure.py`, `scripts/07_stage2.py` | `paper/figures/twin.pdf`, `results/sensitivity.csv` |
 | Nonlinear probe | `scripts/03_stats.py` | `results/stats/nonlinear_trackA.csv` |

@@ -1147,6 +1147,8 @@ without EigenWorms).
   91/96; MantisV2 n = 5 89/96 with all 10 draws, "all" 95/96). R-C is reported with the weight-selection caveat: the
   fine-tuned encoder was trained on the same support labels that leave-one-out uses to choose w, so w on R is about
   0.01 and B(E_ft) is not a clean "adds to R" measure. Only acc(FT) − acc(R) counts as a result.
+- R-C status (added 2026-12-02): Exploratory; not reported in the paper; the question is covered by follow-up work
+  (Cohen and Giryes, in preparation).
 - P2 figure: the four non-human datasets in the published HAR/Motion categories (Worms, WormsTwoClass, EigenWorms,
   ArticularyWordRecognition) stay filled. Legend reworded to "published category HAR or Motion, or wearable dataset".
   `scripts/paper/fig_map.py` now keeps only budget = 5 rows (R-B added budget "all" rows to per_dataset_all.csv).
