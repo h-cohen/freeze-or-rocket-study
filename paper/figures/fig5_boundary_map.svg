@@ -1,17 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <defs>
-    <filter id="shadow5" x="-2%" y="-2%" width="104%" height="106%">
-      <feDropShadow dx="0" dy="1.2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
-    </filter>
-  </defs>
-
   <rect width="960" height="400" fill="#ffffff"/>
-
-  <!-- Title -->
   <text x="20" y="30" font-size="14.5" font-weight="700" fill="#0f172a">Boundary Conditions: Where Frozen Encoders Add vs. Where They Do Not (n = 5 labels/class)</text>
   <text x="20" y="48" font-size="10.5" fill="#64748b">Synthesis of confirmatory (Section 6) and exploratory (Sections 4, 7 &amp; Appendix B) evidence across benchmarks, probes, and controls</text>
 
-  <!-- Table Header -->
   <rect x="20" y="64" width="920" height="34" rx="6" fill="#f1f5f9"/>
   <text x="36" y="85" font-size="10.5" font-weight="700" fill="#1e293b">Setting / Benchmark</text>
   <text x="230" y="85" font-size="10.5" font-weight="700" fill="#1e293b">Stage</text>
@@ -19,7 +10,6 @@
   <text x="520" y="85" font-size="10.5" font-weight="700" fill="#1e293b">vs. MR-Hydra / Controls</text>
   <text x="720" y="85" font-size="10.5" font-weight="700" fill="#1e293b">Key Takeaway</text>
 
-  <!-- Row 1: UCR-96 Linear -->
   <rect x="20" y="104" width="920" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="36" y="123" font-size="10.5" font-weight="700" fill="#0f172a">UCR-96 (Linear Probe)</text>
   <text x="36" y="137" font-size="9" fill="#64748b">5 encoders · Sec. 4.1</text>
@@ -31,7 +21,6 @@
   <text x="720" y="123" font-size="9.2" font-weight="600" fill="#1e293b">Well-powered null (Δ = 0.24)</text>
   <text x="720" y="136" font-size="8.5" fill="#64748b">G_cond &gt; 0 is twin degradation</text>
 
-  <!-- Row 2: UCR-96 Nonlinear -->
   <rect x="20" y="152" width="920" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="36" y="171" font-size="10.5" font-weight="700" fill="#0f172a">UCR-96 (TabPFN Probe)</text>
   <text x="36" y="185" font-size="9" fill="#64748b">256-PC R · Sec. 4.2</text>
@@ -43,7 +32,6 @@
   <text x="720" y="171" font-size="9.2" font-weight="600" fill="#1e293b">Verdicts are probe-conditional</text>
   <text x="720" y="184" font-size="8.5" fill="#64748b">MOMENT, Mantis-8M, Chronos flip</text>
 
-  <!-- Row 3: UCR-12 Held-Out -->
   <rect x="20" y="200" width="920" height="42" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
   <text x="36" y="219" font-size="10.5" font-weight="700" fill="#1e3a8a">UCR-12 Held-Out (2024)</text>
   <text x="36" y="233" font-size="9" fill="#3b82f6">Unexposed · Sec. 6</text>
@@ -55,7 +43,6 @@
   <text x="720" y="219" font-size="9.2" font-weight="600" fill="#1e3a8a">Too small for Δ &lt; 1.00</text>
   <text x="720" y="232" font-size="8.5" fill="#3b82f6">Needs ~30+ datasets for Δ ≤ 0.75</text>
 
-  <!-- Row 4: Wearables -->
   <rect x="20" y="248" width="920" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="36" y="267" font-size="10.5" font-weight="700" fill="#0f172a">Wearables (HAR)</text>
   <text x="36" y="281" font-size="9" fill="#64748b">Capture-24, HHAR, PAMAP2</text>
@@ -67,7 +54,6 @@
   <text x="720" y="267" font-size="9.2" font-weight="600" fill="#1e293b">Real but unconfirmed signal</text>
   <text x="720" y="280" font-size="8.5" fill="#64748b">Motivated C4 (not executed)</text>
 
-  <!-- Row 5: MONSTER & UEA -->
   <rect x="20" y="296" width="920" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="36" y="315" font-size="10.5" font-weight="700" fill="#0f172a">MONSTER &amp; UEA</text>
   <text x="36" y="329" font-size="9" fill="#64748b">22 ds / multivariate · App. B</text>
@@ -79,7 +65,6 @@
   <text x="720" y="315" font-size="9.2" font-weight="600" fill="#1e293b">Driven by WISDM2 &amp; LenDB</text>
   <text x="720" y="328" font-size="8.5" fill="#64748b">UEA: MiniRocket adds everywhere</text>
 
-  <!-- Row 6: Recent Encoders -->
   <rect x="20" y="344" width="920" height="42" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
   <text x="36" y="363" font-size="10.5" font-weight="700" fill="#0f172a">Recent Encoders (UCR-96)</text>
   <text x="36" y="377" font-size="9" fill="#64748b">Chronos-2, TimesFM-2.5, Toto</text>

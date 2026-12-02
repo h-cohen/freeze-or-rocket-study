@@ -30,6 +30,7 @@ A preregistered measurement audit with random-weight twins. Code, protocol, resu
 | Held-out run (Tables 5-6) | `scripts/paper/phase2_h.py` | `results/phase2/H/` |
 | Held-out collection | `scripts/26_p6_heldout.py` | `results/p6/` |
 | Appendix B (UEA, recent encoders, MONSTER, wearables) | `scripts/17_uea_stats.py`, `scripts/19_a1_stats.py`, `scripts/24_a4_stats.py`, `scripts/20_a2_stats.py` | `results/uea/`, `results/a1/`, `results/a4/`, `results/a2/` |
+| Illustrative figures (pipeline, power, probe sensitivity, held-out forest, boundary map) | `scripts/paper/make_illustrative_figures.py` | `paper/figures/fig{1..5}_*.{svg,pdf,png,tikz}` |
 
 Raw data and embedding caches (`data/`) are not tracked; scripts download public datasets and checkpoints. The per-unit
 audit outputs (`results/audit/`, about 760 MB) are not included; `scripts/02_audit.py` regenerates them.
@@ -51,6 +52,7 @@ MOMENT and Chronos need separate environments (`requirements-moment.lock.txt`, `
 ```bash
 python scripts/16_headline_figure.py
 python scripts/16b_twin_figure.py
+python scripts/paper/make_illustrative_figures.py
 make -C paper
 ```
 

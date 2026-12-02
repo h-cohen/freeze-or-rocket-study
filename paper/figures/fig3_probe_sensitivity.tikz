@@ -9,7 +9,7 @@
   yticklabels={Chronos-T5-large, MantisV2, Mantis+, Mantis-8M, MOMENT-1-large},
   xmin=-1.2, xmax=6.4, ymin=0.4, ymax=5.6,
   grid=major, grid style={gray!15},
-  legend style={draw=none, fill=none, font=\scriptsize, at={(0.98,0.02)}, anchor=south east}
+  legend style={draw=none, fill=none, font=\scriptsize, at={(0.5,-0.24)}, anchor=north, legend columns=3}
 ]
 \draw[gray] (axis cs:0,0.4) -- (axis cs:0,5.6);
 % Linear B(E_pre)
