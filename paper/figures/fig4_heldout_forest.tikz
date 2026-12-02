@@ -1,0 +1,36 @@
+% TikZ / pgfplots source for Figure 4: Confirmatory Pilot Forest Plot (12 Held-Out UCR)
+% Requires: \usepackage{pgfplots} \pgfplotsset{compat=1.18}
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.92\linewidth, height=7.8cm,
+  title={Confirmatory Pilot (12 Held-Out UCR): Wide Intervals \& Failed Hydra Gate},
+  xlabel={Gain over MiniRocket alone (accuracy points, $n=5$)},
+  ytick={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15},
+  yticklabels={QUANT (fused), MultiRocket (alone), MR-Hydra (alone), MR-Hydra (fused), Hydra (fused +ctrl), Chronos chosen, Chronos default, MantisV2 chosen, MantisV2 default, Mantis+ chosen, Mantis+ default, Mantis-8M chosen, Mantis-8M default, MOMENT chosen, MOMENT default},
+  xmin=-1.4, xmax=10.2, ymin=0.2, ymax=15.8,
+  grid=major, grid style={gray!15},
+  legend style={draw=none, fill=none, font=\scriptsize, at={(0.98,0.02)}, anchor=south east}
+]
+\draw[gray] (axis cs:0,0.2) -- (axis cs:0,15.8);
+\draw[dashed, orange!70!black] (axis cs:1,0.2) -- (axis cs:1,15.8);
+\draw[gray!40] (axis cs:-1.4,5.5) -- (axis cs:10.2,5.5);
+% B(E_pre) with Holm BCa CIs
+\addplot+[only marks, mark=square*, color=orange!85!black, error bars/.cd, x dir=both, x explicit]
+  coordinates {
+    (0.18,15.1) +- (0.69,0.95) (0.48,14.1) +- (0.77,0.69)
+    (1.98,13.1) +- (2.02,3.97) (1.79,12.1) +- (1.71,3.24)
+    (1.83,11.1) +- (1.44,3.73) (1.50,10.1) +- (1.20,2.18)
+    (1.79,9.1)  +- (2.08,4.18) (1.99,8.1)  +- (1.54,2.93)
+    (2.25,7.1)  +- (1.85,4.33) (1.88,6.1)  +- (1.66,3.73)
+  };
+\addlegendentry{$B(E_{\mathrm{pre}})$ (Holm BCa CI)}
+% B(E_twin) point estimates
+\addplot+[only marks, mark=diamond*, color=teal!80!black]
+  coordinates {(0,14.85) (0,13.85) (1.06,12.85) (1.10,11.85) (1.06,10.85) (1.10,9.85) (0.83,8.85) (0.83,7.85) (0,6.85) (0,5.85)};
+\addlegendentry{$B(E_{\mathrm{twin}})$ (point est.)}
+% Comparators (95% BCa CI)
+\addplot+[only marks, mark=triangle*, color=gray!70!black, error bars/.cd, x dir=both, x explicit]
+  coordinates {(0.69,5) +- (1.21,1.65) (1.62,4) +- (1.62,2.46) (1.76,3) +- (2.04,2.72) (2.04,2) +- (2.10,3.46) (2.48,1) +- (2.07,6.74)};
+\addlegendentry{Comparator (95\% BCa CI)}
+\end{axis}
+\end{tikzpicture}
