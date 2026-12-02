@@ -1,4 +1,4 @@
-"""B6c (EXPLORATORY, DEVIATIONS X16): T12 (in-house in-house encoder from ../decomp) + 5 twins, outside the primary
+"""B6c (EXPLORATORY, DEVIATIONS X16): T12 (in-house encoder from ../decomp) + 5 twins, outside the primary
 family (raw p, no Holm). UCR units that have a T12 checkpoint (Track A, accuracy, dataset = unit) and the wearables
 with a checkpoint for every fold (Track B, pooled macro-F1, subject bootstrap).  -> results/b6/b6c_trackA.csv,
 b6c_trackB.csv"""

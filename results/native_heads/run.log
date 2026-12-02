@@ -1,9 +1,5 @@
 1056 tasks, 0 already done
-[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.
-[Parallel(n_jobs=32)]: Done   8 tasks      | elapsed:  1.8min
-[Parallel(n_jobs=32)]: Done  98 tasks      | elapsed: 28.3min
-[Parallel(n_jobs=32)]: Done 224 tasks      | elapsed: 57.5min
-[Parallel(n_jobs=32)]: Done 386 tasks      | elapsed: 70.8min
-[Parallel(n_jobs=32)]: Done 584 tasks      | elapsed: 77.7min
-[Parallel(n_jobs=32)]: Done 818 tasks      | elapsed: 83.4min
-[Parallel(n_jobs=32)]: Done 1056 out of 1056 | elapsed: 175.2min finished
+[Parallel(n_jobs=32)]: Using backend LokyBackend with 32 concurrent workers.//mnt5/home/hadar/jepa-rocket/audit/.venv/lib/python3.11/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 42 leaked semlock objects to clean up at shutdown: {'/loky-1963437-ywt5io8h': 1, '/loky-1963437-agqf4vht': 1, '/loky-1963437-yionvcyw': 1, '/loky-1963437-ma85jev1': 1, '/loky-1963437-t50u8giz': 1, '/loky-1963437-ggvxaeao': 1, '/loky-1963437-war3ma7n': 1, '/loky-1963437-bjfmr3y2': 1, '/loky-1963437-bwudf8te': 1, '/loky-1963437-y1nc2dp8': 1, '/loky-1963437-vzik6v7s': 1, '/loky-1963437-gbh890np': 1, '/loky-1963437-mnz3c5ec': 1, '/loky-1963437-xy04aevn': 1, '/loky-1963437-xwr5uf3a': 1, '/loky-1963437-o89otxo4': 1, '/loky-1963437-e7l15oa9': 1, '/loky-1963437-41kuyhlo': 1, '/loky-1963437-uzg2v_2d': 1, '/loky-1963437-_hxxj7m6': 1, '/loky-1963437-23858ky3': 1, '/loky-1963437-cwgkui4g': 1, '/loky-1963437-luesqpdw': 1, '/loky-1963437-4qqdjzmx': 1, '/loky-1963437-pdwntj94': 1, '/loky-1963437-b1pekcbp': 1, '/loky-1963437-irmxjtl1': 1, '/loky-1963437-5ga9g88_': 1, '/loky-1963437-3_apy0bs': 1, '/loky-1963437-jnb4p689': 1, '/loky-1963437-29c8lzik': 1, '/loky-1963437-340bk8q3': 1, '/loky-1963437-4o6qrlag': 1, '/loky-1963437-7zvxu973': 1, '/loky-1963437-cb9v8rmj': 1, '/loky-1963437-8yhv033v': 1, '/loky-1963437-yusuwlfu': 1, '/loky-1963437-h8fgosq1': 1, '/loky-1963437-akflpsyq': 1, '/loky-1963437-bd3hkmqv': 1, '/loky-1963437-r1papc_c': 1, '/loky-1963437-pizq7go8': 1}
+  warnings.warn(
+/mnt5/home/hadar/jepa-rocket/audit/.venv/lib/python3.11/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 2 leaked folder objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_1963437_6dadbe50075544f5ae135f7f507a2833_ace5f2fbc827470e80b445660ab03bea': 1, '/dev/shm/joblib_memmapping_folder_1963437_6dadbe50075544f5ae135f7f507a2833_cce79b9f6d0c44348e46a47ef0492a03': 1}
+  warnings.warn(

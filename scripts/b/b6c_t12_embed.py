@@ -1,7 +1,7 @@
-"""B6c (EXPLORATORY, DEVIATIONS X16): the earlier in-house encoder (T12, in-house from ../decomp) + 5 twins,
+"""B6c (EXPLORATORY, DEVIATIONS X16): the earlier in-house encoder (T12, from ../decomp) + 5 twins,
 outside the primary family, through the current protocol.
 
-Checkpoint (read-only): ../decomp/results/models/<unit>__p4_seed0.pt (the in-house seed-0 encoder that decomp's
+Checkpoint (read-only): ../decomp/results/models/<unit>__p4_seed0.pt (the seed-0 encoder that decomp's
 T12 evaluation uses for seed 0; key "model", prefix "encoder."). It was trained per unit on that unit's fit set
 in decomp. The unit must be identical in both repos: the raw fit and eval series of the audit unit are asserted
 equal to decomp's before embedding; a unit that differs is skipped and logged.
