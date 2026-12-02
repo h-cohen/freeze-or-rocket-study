@@ -1,0 +1,7 @@
+encoder,cell,n_datasets_selected,full_data_choice
+moment,L11_mean,96,L11_mean
+mantis,L1_mean,94,L1_mean
+mantis,L3_mean,2,L1_mean
+mantis_plus,L1_mean,96,L1_mean
+mantis_v2,L1_mean,96,L1_mean
+chronos,L23_mean,96,L23_mean

@@ -1,0 +1,3 @@
+check,n_datasets,mean_B_points,bca_lo95,bca_hi95,lo95,hi95,p_signflip,passed,source,gamma_star,bracketing_gammas,bracketing_true_B,bracketing_power,p1_predicted_rate,observed_rate,per_block_seed,tolerance
+hydra_added_to_R_detected,15,-0.1911736768761296,-1.6658132153654883,0.9022112901713144,-1.5127323538794528,1.00432467111162,0.7893221067789322,False,results/phase2/H2/h2_baselines.csv [derived here],,,,,,,,
+planted_rho0.8_true_B_equals_delta_detected,15,,,,,,,True,"results/phase0/p1/p1_true_b.csv, p1_power_summary.csv + results/phase2/H2/h2_b.csv [derived here]",3.841248812475521,"[2.0, 4.0]","[0.2499565103672795, 1.0646682261883504]","[0.128, 1.0]",0.9371980302153161,1.0,"[1.0, 1.0, 1.0, 1.0, 1.0]",0.15

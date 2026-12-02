@@ -1,0 +1,25 @@
+encoder,n,quantity,contrast,n_a,n_b,mean,lo95,hi95,paired_lo95,paired_hi95
+moment,5,B(E_pre),exposed - unexposed (within encoder),96,0,,,,,
+moment,5,G_cond,exposed - unexposed (within encoder),96,0,,,,,
+mantis,5,B(E_pre),exposed - unexposed (within encoder),96,0,,,,,
+mantis,5,G_cond,exposed - unexposed (within encoder),96,0,,,,,
+mantis_plus,5,B(E_pre),exposed - unexposed (within encoder),0,96,,,,,
+mantis_plus,5,G_cond,exposed - unexposed (within encoder),0,96,,,,,
+mantis_v2,5,B(E_pre),exposed - unexposed (within encoder),0,96,,,,,
+mantis_v2,5,G_cond,exposed - unexposed (within encoder),0,96,,,,,
+chronos,5,B(E_pre),exposed - unexposed (within encoder),0,96,,,,,
+chronos,5,G_cond,exposed - unexposed (within encoder),0,96,,,,,
+"exposed {moment,mantis} - clean {mantis_plus,mantis_v2,chronos}",5,B(E_pre),"between encoders, confounded; unpaired bootstrap",96,96,0.22483886893285543,-0.2904086159254041,0.7597729614294155,-0.10336686291757234,0.5735668767621008
+"exposed {moment,mantis} - clean {mantis_plus,mantis_v2,chronos}",5,G_cond,"between encoders, confounded; unpaired bootstrap",96,96,0.31617863957071896,-0.18054662490255652,0.8387031330251246,-0.04633838542636316,0.6989366238253566
+moment,all,B(E_pre),exposed - unexposed (within encoder),96,0,,,,,
+moment,all,G_cond,exposed - unexposed (within encoder),96,0,,,,,
+mantis,all,B(E_pre),exposed - unexposed (within encoder),96,0,,,,,
+mantis,all,G_cond,exposed - unexposed (within encoder),96,0,,,,,
+mantis_plus,all,B(E_pre),exposed - unexposed (within encoder),0,96,,,,,
+mantis_plus,all,G_cond,exposed - unexposed (within encoder),0,96,,,,,
+mantis_v2,all,B(E_pre),exposed - unexposed (within encoder),0,96,,,,,
+mantis_v2,all,G_cond,exposed - unexposed (within encoder),0,96,,,,,
+chronos,all,B(E_pre),exposed - unexposed (within encoder),0,96,,,,,
+chronos,all,G_cond,exposed - unexposed (within encoder),0,96,,,,,
+"exposed {moment,mantis} - clean {mantis_plus,mantis_v2,chronos}",all,B(E_pre),"between encoders, confounded; unpaired bootstrap",96,96,-0.10823852057100698,-0.4994070511566979,0.2741367001401844,-0.42770323854115777,0.1887868511842631
+"exposed {moment,mantis} - clean {mantis_plus,mantis_v2,chronos}",all,G_cond,"between encoders, confounded; unpaired bootstrap",96,96,-0.10024595771454939,-0.5794431181173991,0.3559360746278047,-0.47784880111352823,0.25708305011612703

@@ -17,9 +17,9 @@
 \begin{abstract}\noindent
 Frozen pretrained time-series encoders are increasingly used as feature extractors for classification, yet it is unclear whether their representations carry information that cheap random-kernel features such as MiniRocket do not already capture. We audit five public encoders (MOMENT, Mantis-8M, Mantis+, MantisV2, Chronos) at five labels per class, measuring how much fusing each encoder's frozen embeddings with MiniRocket features improves accuracy, and using random-weight twins of each architecture as a control.
 
-On 96 UCR datasets, a well-powered development study finds no encoder that demonstrably improves over MiniRocket alone, while a positive-control block is clearly detected. The reason is instructive. The apparent pretraining benefit measured against a random twin is largely twin \emph{degradation}: the random twin hurts the baseline more than the pretrained encoder helps it, and a fixed fusion weight turns this artifact into strong but spurious ``adds'' verdicts. We call this the \emph{twin lesson} and recommend judging an encoder by its own gain interval, with the twin as a diagnostic only.
+On 96 UCR development datasets, a well-powered study finds that no encoder's gain over MiniRocket has an interval excluding zero under the preregistered learned-weight probe, while a positive-control block (Hydra, $+1.4$ points) is clearly detected. Under the frozen block weights used for the held-out run, gains are small and positive ($+0.1$ to $+1.1$ points) and are shown to be below one point for MOMENT, Mantis+ and Chronos at either readout. The apparent pretraining benefit measured against a random twin is largely twin \emph{degradation}: the twin hurts the baseline more than the pretrained encoder helps it, and a fixed fusion weight turns this artifact into strong but spurious ``adds'' verdicts. We call this the \emph{twin lesson} and recommend judging an encoder by its own gain interval, with the twin as a diagnostic only.
 
-We also show how to run a confirmatory evaluation when few unexposed datasets exist: a protocol frozen before any score, a power analysis, validity checks, and a single run on 12 held-out datasets. This pilot-scale replication is too small to be decisive (all ten mean gains are positive, none survives correction), and we report exactly what it can and cannot bound.
+We also show how to run a confirmatory evaluation when few unexposed datasets exist: a protocol frozen before any score, a power analysis, validity checks, and a single run. A 12-dataset held-out run is too small to be decisive (all ten mean gains are positive, none survives correction, and the positive-control check fails). A second preregistered stage on 15 reprocessed UCR variants, added after seeing that result and restricted to the three encoders without documented UCR exposure, is likewise inconclusive. Pooling both (27 datasets, secondary) suggests gains near one point for the two Mantis variants, with intervals that do not exclude two or three points. The development and held-out evidence together say that any gain at five labels is of order one point, not that it is zero.
 \end{abstract}
 
 %% ============================================================
@@ -32,13 +32,13 @@ This raises a practical question. When a practitioner has only a handful of labe
 
 Answering this requires more than comparing an encoder to MiniRocket in isolation. An encoder may beat MiniRocket on some datasets yet carry entirely redundant information. What matters is whether pretraining yields features that \emph{complement} MiniRocket, in a way random weights cannot replicate. We therefore use \emph{conditional probing} \citep{hewitt2021conditional}, adapted from NLP: append the encoder's embedding to MiniRocket's features, train a probe, and measure the accuracy gained over MiniRocket alone. Comparing this gain with the gain of a random-weight twin of the same architecture separates the effect of pretraining from the effect of adding any extra feature block (Section~\ref{sec:method} gives the definitions).
 
-We audit five public encoders spanning three architecture families and two corpus types (real versus synthetic), each at its default output and at a readout layer chosen on development data. The study has two stages. A well-powered \emph{development} study on 96 UCR datasets can detect gains of about 0.24 accuracy points. A preregistered \emph{pilot-scale replication} on 12 held-out datasets from the 2024 UCR additions follows a protocol frozen before any held-out score was computed. The 12-dataset collection is far less powerful, and we treat it as a worked example of principled confirmatory evaluation under a small dataset budget rather than as the paper's main evidence.
+We audit five public encoders spanning three architecture families and two corpus types (real versus synthetic), each at its default output and at a readout layer chosen on development data. The study has two stages. A well-powered \emph{development} study on 96 UCR datasets can detect gains of about 0.24 accuracy points. A preregistered \emph{pilot-scale replication} on 12 held-out datasets from the 2024 UCR additions follows a protocol frozen before any held-out score was computed. Because that run was inconclusive, a second preregistered stage on 15 reprocessed UCR variants was added; this extension was decided after seeing the first result and is disclosed as such (Section~\ref{sec:heldout}). Both collections are far less powerful than the development set, and we treat them as worked examples of confirmatory evaluation under a small dataset budget rather than as the paper's main evidence.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-\item \textbf{Development evidence (96 UCR datasets).} No frozen encoder is shown to add to MiniRocket at five labels per class under a linear probe, while a positive control is detected. A nonlinear probe changes several verdicts, so conclusions are probe-conditional (Section~\ref{sec:explore}).
+\item \textbf{Development evidence (96 UCR datasets).} Under a linear probe with a learned fusion weight, no frozen encoder is shown to add to MiniRocket at five labels per class while a positive control is detected; with frozen weights gains are small and positive and bounded near one point. A nonlinear probe changes several verdicts, so conclusions are probe-conditional (Section~\ref{sec:explore}).
 \item \textbf{The twin lesson.} Gains measured against a random twin mostly reflect twin degradation, and a fixed fusion weight can manufacture spurious ``adds'' verdicts. We recommend judging an encoder by whether its own gain interval lies above zero (Section~\ref{sec:twin}).
-\item \textbf{A demonstration of confirmatory evaluation at small scale.} A frozen protocol, pre-run power analysis, validity checks, and a single run on 12 held-out datasets. The result is inconclusive, and we state precisely why and how large a collection would suffice (Sections~\ref{sec:method} and~\ref{sec:heldout}).
+\item \textbf{A demonstration of confirmatory evaluation at small scale.} A frozen protocol, pre-run power analysis, validity checks, and a single run on 12 held-out datasets, followed by a second preregistered stage on 15 further datasets. Both are inconclusive on their own, and we state why and how large a collection would suffice (Sections~\ref{sec:method} and~\ref{sec:heldout}).
 \item \textbf{Exploratory context,} clearly labelled, from wearable data, MONSTER, UEA, fine-tuning, and recent encoders, with the latter three in appendices (Section~\ref{sec:wear}, Appendix~\ref{app:explore}).
 \end{enumerate}
 
@@ -56,13 +56,18 @@ We audit five public encoders spanning three architecture families and two corpu
 \section{Method}\label{sec:method}
 %% ============================================================
 
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig1_pipeline.png}
+\caption{Study design. (a) Conditional probing: a kernel-ridge probe on $K_w = wK_1+(1-w)K_2$ is run on MiniRocket features alone and fused with a pretrained encoder or its random-weight twin, giving $\Bpre$, $\Btw$ and $G_\mathrm{cond}$. Hydra serves as a positive control. (b) Two-stage flow: the protocol is fixed on 96 development datasets, frozen on OSF, and run once on 12 held-out datasets.}\label{fig:pipeline}
+\end{figure}
+
 \paragraph{Probe.} We use kernel ridge regression on one-hot class targets with an unpenalised intercept. Let $K_1$ and $K_2$ be the linear Gram matrices of two feature blocks, each standardised per column and scaled by $1/\sqrt{\text{width}}$ so that every block has unit total variance on the fit set. The probe operates on
 \[
 K_w = w \, K_1 + (1-w) \, K_2, \qquad w \in \{0, 0.1, 0.25, 0.5, 0.75, 0.9, 1\},
 \]
 where $K_1$ corresponds to MiniRocket and $K_2$ to the added block. The case $w=1$ recovers MiniRocket alone, and for fixed $w$ and ridge strength $\alpha$ the predictions equal those of a ridge classifier on $[\sqrt{w}\,X_1, \sqrt{1-w}\,X_2]$.
 
-The ridge strength $\alpha \in \texttt{logspace}(-3, 3, 10)$ is chosen by the closed-form leave-one-out error on the support set: with centred kernel $K_c$ and smoother $S = \mathbf{1}\mathbf{1}^\top/n + K_c(K_c + \alpha I)^{-1}$, the leave-one-out residual of example $i$ is $(Y_i - (SY)_i)/(1 - S_{ii})$. Ties in $\alpha$ go to the smaller value (addendum~3). In the primary analysis $w$ is fixed per encoder on the 96 development datasets; a secondary analysis learns $w$ jointly with $\alpha$ by the same leave-one-out criterion.
+The ridge strength $\alpha \in \texttt{logspace}(-3, 3, 10)$ is chosen by the closed-form leave-one-out error on the support set: with centred kernel $K_c$ and smoother $S = \mathbf{1}\mathbf{1}^\top/n + K_c(K_c + \alpha I)^{-1}$, the leave-one-out residual of example $i$ is $(Y_i - (SY)_i)/(1 - S_{ii})$. Ties in $\alpha$ go to the smaller value (addendum~3). Two probe variants are used. In the \emph{learned-weight} probe, $w$ is chosen jointly with $\alpha$ by the same leave-one-out criterion; this was the primary analysis of the original development preregistration. In the \emph{frozen-weight} probe, $w$ is fixed per encoder from the development data (Appendix~\ref{app:params}); this is the rule used for every held-out run, so on development data we report both.
 
 \paragraph{Quantities.} Write $R$ for MiniRocket features and $E$ for an added block. The gain is $B(E) = \mathrm{acc}(R \oplus E) - \mathrm{acc}(R)$, averaged over 10 support draws at $n=5$ labels per class, then over datasets. The primary quantity is $\Bpre$, the gain from the pretrained encoder. The twin gain $\Btw$ is the same quantity for a random-weight twin, and the conditional gain $G_\mathrm{cond} = \Bpre - \Btw$ is diagnostic: it isolates the pretraining effect but conflates twin degradation with encoder improvement (Section~\ref{sec:twin}).
 
@@ -111,7 +116,12 @@ learned & 96 & 1.69 & 1.01 & 0.39 & 0.57\\\bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Preregistration timeline.} The preregistration and addenda 1--2 preceded the development study. Phase~0 (probe design, readout selection, weight freeze, power analysis on UCR) completed without cuts. Addendum~3 was frozen and mirrored at \url{https://osf.io/f94dx/} before any held-out score. The held-out collection (Appendix~\ref{app:H}) was scored once on 2026-12-01.
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig2_power.pdf}
+\caption{Minimum detectable gain at 80\% power versus number of datasets (values from Table~\ref{tab:power}). (a) By fusion weight at $\rho=0.8$. (b) By redundancy $\rho$ at $w=0.90$. The dashed line is the pilot margin $\Delta=1.00$; the dotted line is the 96-dataset resolution of 0.24 points.}\label{fig:power}
+\end{figure}
+
+\paragraph{Preregistration timeline.} The preregistration and addenda 1--2 preceded the development study. Phase~0 (probe design, readout selection, weight freeze, power analysis on UCR) completed without cuts. Addendum~3 was frozen and mirrored at \url{https://osf.io/f94dx/} before any held-out score. The held-out collection (Appendix~\ref{app:H}) was scored once on 2026-12-01. After that result, addendum~4 defined a second confirmatory stage on collection H2 (Section~\ref{sec:H2}); it was mirrored to OSF before any H2 score and run once on 2026-12-02.
 
 %% ============================================================
 \section{Development Evidence on 96 UCR Datasets}\label{sec:explore}
@@ -129,7 +139,7 @@ Figure~\ref{fig:head} shows the gain of every block fused with MiniRocket, and T
 \end{figure}
 
 \begin{table}[t]\centering\small
-\caption{Encoder results on 96 UCR datasets at $n=5$, linear probe, frozen weights (exploratory). Accuracy points with 95\% bootstrap intervals over datasets. The verdict applies the preregistered rule to $G_\mathrm{cond}$ together with the test-agreement rule; ``inconclusive'' means $G_\mathrm{cond}$ is positive but not clearly above the 1-point margin, or the two tests disagree. Hydra is detected as a positive control ($B = +1.39$, $[+0.74, +2.19]$).}\label{tab:ucr}
+\caption{Encoder results on 96 UCR datasets at $n=5$, linear probe with learned block weight (the development-study primary; exploratory). Accuracy points with 95\% bootstrap intervals over datasets. The verdict applies the preregistered rule to $G_\mathrm{cond}$ together with the test-agreement rule; ``inconclusive'' means $G_\mathrm{cond}$ is positive but not clearly above the 1-point margin, or the two tests disagree. Hydra is detected as a positive control ($B = +1.39$, $[+0.74, +2.19]$).}\label{tab:ucr}
 \begin{tabular}{lrrrl}\toprule
 Encoder & $\Bpre$ & $\Btw$ & $G_\mathrm{cond}$ & Verdict\\\midrule
 MOMENT & $-$0.28 [$-$0.64, 0.06] & $-$0.75 [$-$1.08, $-$0.42] & 0.47 [0.02, 0.91] & inconclusive\\
@@ -140,15 +150,51 @@ Chronos & $-$0.31 [$-$0.71, 0.09] & $-$0.64 [$-$0.88, $-$0.43] & 0.33 [$-$0.08, 
 \end{tabular}
 \end{table}
 
-No encoder has a positive $\Bpre$ whose interval excludes zero. The positive control is detected (Hydra adds $+1.39$ points), confirming the test can find a genuinely complementary block. The positive $G_\mathrm{cond}$ values in Table~\ref{tab:ucr} arise because twins \emph{degrade} the baseline ($\Btw$ from $-0.42$ to $-0.75$), not because pretrained encoders improve it (Section~\ref{sec:twin}).
+Under the learned-weight probe no encoder has a positive $\Bpre$ whose interval excludes zero. The positive control is detected (Hydra adds $+1.39$ points), confirming the test can find a genuinely complementary block. The positive $G_\mathrm{cond}$ values in Table~\ref{tab:ucr} arise because twins \emph{degrade} the baseline ($\Btw$ from $-0.42$ to $-0.75$), not because pretrained encoders improve it (Section~\ref{sec:twin}).
+
+
+\paragraph{Frozen weights.} The held-out protocol fixes $w$ per encoder instead of learning it, so the matching development numbers are those of Table~\ref{tab:frozen}. Here gains are small and positive: $+0.14$ to $+0.71$ at the default readout and $+0.19$ to $+1.06$ at the chosen readout, with intervals excluding zero for every pair but MOMENT default. Selecting the weight and readout without the held-out dataset (nested leave-one-dataset-out) changes nothing except Mantis-8M's chosen readout ($+0.88 \to +0.80$), so selection optimism is small in this design. We also test the bounded-gain claim directly, as a one-sided test of $B \ge \Delta$ with Holm correction over the five encoders. At $\Delta = 1.0$ the gain is shown to be below the margin at the default readout for MOMENT, Mantis+, MantisV2 and Chronos but not for Mantis-8M, and at the chosen readout for MOMENT, Mantis+ and Chronos only. At $\Delta=0.5$ only MOMENT qualifies. The development evidence therefore supports gains of at most about one point, not the absence of gains, and the two answers (learned versus frozen weight) differ by a few tenths of a point.
+
+\begin{table}[t]\centering\small
+\caption{Frozen-weight probe on 96 UCR datasets at $n=5$ (exploratory; weights and readouts chosen on these datasets). $\Bpre$ in accuracy points with 95\% BCa intervals. ``Smallest $\Delta$'' is the smallest margin below which the gain is shown (Holm-adjusted one-sided sign-flip test and BCa upper bound, five tests).}\label{tab:frozen}
+\begin{tabular}{lrrrrr}\toprule
+Encoder & $w$ & Default & Chosen & Smallest $\Delta$ (default) & Smallest $\Delta$ (chosen)\\\midrule
+MOMENT & 0.90 & 0.14 [$-$0.04, 0.29] & 0.19 [0.02, 0.34] & 0.34 & 0.39\\
+Mantis-8M & 0.75 & 0.71 [0.33, 1.17] & 0.88 [0.56, 1.31] & 1.17 & 1.38\\
+Mantis+ & 0.90 & 0.28 [0.06, 0.52] & 0.59 [0.38, 0.87] & 0.61 & 0.94\\
+MantisV2 & 0.75 & 0.54 [0.15, 0.91] & 1.06 [0.66, 1.53] & 0.97 & 1.53\\
+Chronos & 0.90 & 0.43 [0.24, 0.68] & 0.48 [0.27, 0.73] & 0.74 & 0.81\\\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Nonlinear probe}
 
-Replacing the linear probe with TabPFN, a nonlinear tabular model, changes the picture: MOMENT, Mantis-8M, and Chronos ``add'' to MiniRocket (+1.74 to +3.39 points), where the linear probe finds nothing. No verdict is robust across both probes. This directly qualifies the linear-probe results above: they say the encoders' information is not \emph{linearly} complementary at five labels, not that it is absent. (A 256-component TabPFN reduction of MiniRocket itself scores about 9 points below the linear MiniRocket probe, so this comparison also leans on a weaker baseline.)
+Replacing the linear probe with TabPFN, a nonlinear tabular model, changes the picture (Figure~\ref{fig:probe}a): MOMENT, Mantis-8M, and Chronos ``add'' to MiniRocket (+1.74 to +3.39 points), where the linear probe finds nothing. No verdict is robust across both probes. This directly qualifies the linear-probe results above: they say the encoders' information is not \emph{linearly} complementary at five labels, not that it is absent. (A 256-component TabPFN reduction of MiniRocket itself scores about 9 points below the linear MiniRocket probe, so this comparison also leans on a weaker baseline; Figure~\ref{fig:probe}.)
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figures/fig3_probe_sensitivity.pdf}
+\caption{Probe sensitivity on 96 UCR datasets at $n=5$ (exploratory). (a) Gain over the MiniRocket baseline under the linear probe (grey) and under TabPFN (orange: $\Bpre$; blue: $G_\mathrm{cond}$); ``adds*'' marks TabPFN verdicts that flip to adds. (b) Mean accuracy of the baselines: the TabPFN baseline (256 principal components of MiniRocket) is 8.9 points below the linear MiniRocket probe, so TabPFN gains are measured against a weaker reference.}\label{fig:probe}
+\end{figure}
+
+\subsection{Label budget and headroom}\label{sec:labels}
+
+Is five labels per class special? On a 64-dataset subset with all budgets available (the subset requires enough training series per class for $n=20$, so it is not random), $\Bpre$ stays within about $\pm 1$ point at every budget from $n=1$ to all labels and shows no trend as labels grow (Table~\ref{tab:labels}). MiniRocket's mean accuracy rises from 53.4 at $n=1$ to 84.0 with all labels, so about 16 points of headroom remain at full labels, yet the encoder gain at full labels is at most 0.5 points. Intervals exclude zero for Mantis-8M at $n=5$ and all labels, MantisV2 at $n=5,20$ and all, and Mantis+ at $n=20$ and all; MOMENT and Chronos never do with a positive sign. Small gains are therefore not a feature of the five-label regime alone.
+
+\begin{table}[t]\centering\small
+\caption{$\Bpre$ by labels per class, learned-weight probe, 64 development datasets (exploratory). MiniRocket mean accuracy: 53.4, 68.2 and 84.0 at $n=1$, 5 and all.}\label{tab:labels}
+\begin{tabular}{lrrr}\toprule
+Encoder & $n=1$ & $n=5$ & all\\\midrule
+MOMENT & 0.33 [$-$0.31, 0.95] & $-$0.05 [$-$0.48, 0.38] & 0.02 [$-$0.49, 0.45]\\
+Mantis-8M & 0.32 [$-$0.90, 1.46] & 0.85 [0.24, 1.54] & 0.41 [0.05, 0.87]\\
+Mantis+ & 0.13 [$-$0.70, 0.97] & 0.06 [$-$0.38, 0.50] & 0.49 [0.18, 0.86]\\
+MantisV2 & 0.71 [$-$0.18, 1.61] & 0.58 [0.07, 1.14] & 0.34 [0.02, 0.71]\\
+Chronos & $-$0.50 [$-$1.46, 0.45] & $-$0.37 [$-$0.89, 0.11] & 0.26 [$-$0.07, 0.62]\\\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{How development results shaped the protocol}\label{sec:shaped}
 
-The held-out protocol is not independent of the development results, and we say so explicitly. The following were all fixed after analysing development data: the fusion weights, the readout choices, the rule that switches off the MOMENT and Chronos twins, the comparator set, the margin $\Delta$, and the choice of 12 held-out datasets. The development numbers are therefore optimistic for the tuned settings, and the held-out run is the only test on unseen data. The 12-dataset size was fixed by the number of eligible, unexposed datasets among the 2024 archive additions, a constraint rather than a design choice. Preregistration here does not mean protocol choices were uninformed. It means every choice was committed in writing before the held-out score existed, with deviations logged (Appendix~\ref{app:dev}).
+The held-out protocol is not independent of the development results, and we say so explicitly. The following were all fixed after analysing development data: the fusion weights, the readout choices, the rule that switches off the MOMENT and Chronos twins, the comparator set, the margin $\Delta$, and the choice of 12 held-out datasets. The development numbers are therefore optimistic for the tuned settings, and the held-out run is the only test on unseen data. The 12-dataset size was fixed by the number of eligible, unexposed datasets among the 2024 archive additions, a constraint rather than a design choice. The second stage (H2) was added \emph{after} seeing the held-out result, and would not have been proposed had that result been decisive (Section~\ref{sec:H2}). Preregistration here does not mean protocol choices were uninformed. It means every choice was committed in writing before the held-out score existed, with deviations logged (Appendix~\ref{app:dev}).
 
 %% ============================================================
 \section{The Twin Lesson}\label{sec:twin}
@@ -156,7 +202,7 @@ The held-out protocol is not independent of the development results, and we say 
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figures/twin.pdf}
-\caption{The twin lesson on 96 UCR datasets ($n=5$, exploratory). (a) Under frozen weights, $\Btw$ (green) is negative for every architecture while $\Bpre$ (orange) has intervals including zero, so $G_\mathrm{cond} = \Bpre - \Btw$ is positive through twin loss. (b) Under a fixed fusion weight $w=0.5$, MOMENT and Chronos twins fall to $-3.1$ and $-4.2$ points, and $G_\mathrm{cond}$ (blue, 95\% interval) reaches $+2.6$ and $+3.6$ while neither encoder's own gain is above zero. Intervals for $\Bpre$ and $\Btw$ in (b) were not computed.}\label{fig:twin}
+\caption{The twin lesson on 96 UCR datasets ($n=5$, exploratory). (a) Under frozen weights, $\Btw$ (green) is negative for every architecture while $\Bpre$ (orange) has intervals including zero, so $G_\mathrm{cond} = \Bpre - \Btw$ is positive through twin loss. (b) Under a fixed fusion weight $w=0.5$, MOMENT and Chronos twins fall to $-3.1$ and $-4.2$ points, and $G_\mathrm{cond}$ (blue, 95\% interval) reaches $+2.6$ and $+3.6$ while neither encoder's own gain is above zero. Intervals are 95\% bootstrap intervals over datasets.}\label{fig:twin}
 \end{figure}
 
 On the 96 UCR datasets, $\Btw$ ranges from $-0.42$ to $-0.75$ while $\Bpre$ ranges from $-0.34$ to $+0.41$, with every $\Bpre$ interval including zero (Figure~\ref{fig:twin}a). The conditional gain is positive not because the pretrained encoder helps the baseline, but because the random twin \emph{hurts} it.
@@ -165,15 +211,22 @@ This matters because the standard protocol, reporting pretrained accuracy minus 
 
 The problem is amplified by the choice of fusion weight. With fixed $w = 0.5$, the probe is forced to use the added features even when they hurt. Under this rule MOMENT's conditional gain rises to $+2.58$ and Chronos's to $+3.60$, entirely through twin degradation ($\Btw = -3.12$ and $-4.22$), and both would be reported as strong ``adds beyond MiniRocket'' verdicts although neither improves over MiniRocket alone (Figure~\ref{fig:twin}b).
 
-On the held-out data the picture is mixed: Mantis twins gain +0.8 to +1.1 points, while MOMENT and Chronos twins contribute nothing (switched off). The methodological point does not depend on the specific numbers: $G_\mathrm{cond}$ can be positive for uninformative reasons.
+\paragraph{Mechanism and scope.} A toy simulation shows why a random block hurts: with 50 training points, class signal lives only in the MiniRocket kernel, whose weight falls with $w$, and a class-irrelevant block adds off-diagonal noise (white noise, worse for narrow blocks) or large irrelevant eigen-directions (low-rank, as real embeddings are) that leave-one-out ridge cannot shrink without also shrinking the signal. The damage is monotone in $1-w$ and vanishes at $w=1$. The simulation fixes direction and ordering, not size. In the data the harm is substantial but depends on the setting:
+\begin{itemize}\itemsep0pt
+\item \emph{Weight.} At $w=0.5$ the MOMENT and Chronos twins lose $3.12$ [$-4.06$, $-2.26$] and $4.22$ [$-5.13$, $-3.34$] points, with $G_\mathrm{cond}$ $+2.58$ [1.80, 3.45] and $+3.60$ [2.80, 4.43] while $\Bpre$ is $-0.54$ and $-0.62$. At $w=0.90$ the same twins still lose $0.29$ [$-0.55$, $-0.05$] and $0.41$ [$-0.58$, $-0.25$] points, so the frozen rule that switches them off is conservative, whereas the Mantis twins do not lose ($+0.1$, intervals include zero).
+\item \emph{Labels.} Twin loss shrinks as labels grow: Chronos $-3.11$ at $n=1$, $-0.74$ at $n=5$, $0.00$ with all labels (Appendix~\ref{app:explore}), so at full labels $G_\mathrm{cond}\approx\Bpre$.
+\item \emph{Benchmark.} On MONSTER the twin loses at $w=0.5$ for all five encoders (intervals exclude zero), whereas on the 20 UEA datasets only the MOMENT and Chronos twins do, with wide intervals.
+\item \emph{Held-out data.} The twin does not degrade the baseline at all: Mantis-family twins \emph{add} $+0.8$ to $+1.1$ points on H and $+0.4$ to $+0.6$ on H2, so random weights of that architecture already improve over MiniRocket there, while MOMENT and Chronos twins are switched off.
+\end{itemize}
+The twin offset therefore has no stable sign or size, and $G_\mathrm{cond}$ can be positive for uninformative reasons: it is large where the twin hurts and small or zero where it helps.
 
 \paragraph{Recommendation.} Judge an encoder by whether the interval of $\Bpre$ itself lies above zero. Report the twin as a diagnostic, since it shows whether random weights of the same shape can replicate a gain, but do not use it as the denominator of a verdict. A positive $G_\mathrm{cond}$ is not equivalent to a useful encoder.
 
 %% ============================================================
-\section{Pilot-Scale Confirmatory Replication (12 Held-Out Datasets)}\label{sec:heldout}
+\section{Pilot-Scale Confirmatory Replication (Held-Out Datasets)}\label{sec:heldout}
 %% ============================================================
 
-This section is a worked example of confirmatory evaluation under a small dataset budget, not the paper's main evidence. It was preregistered and run once, and it carries the only numbers produced under a fully frozen protocol. Our power analysis (Table~\ref{tab:power}) showed beforehand that no margin $\Delta \le 0.75$ is reachable with 12 datasets. We ran it anyway for three reasons: it is the only test on data the protocol was never tuned on; its validity checks tell us whether a study of this size can see a known effect; and its interval widths quantify how large a collection a decisive test needs. Held-out collection details are in Appendix~\ref{app:H}.
+This section is a worked example of confirmatory evaluation under a small dataset budget, not the paper's main evidence. It was preregistered and run once, and together with the second stage below it carries the only numbers produced under frozen protocols. Our power analysis (Table~\ref{tab:power}) showed beforehand that no margin $\Delta \le 0.75$ is reachable with 12 datasets. We ran it anyway for three reasons: it is the only test on data the protocol was never tuned on; its validity checks tell us whether a study of this size can see a known effect; and its interval widths quantify how large a collection a decisive test needs. Held-out collection details are in Appendix~\ref{app:H}.
 
 \paragraph{Headroom.} MiniRocket's mean accuracy on the held-out collection is 57.04 points at $n=5$, against 37.9 for uniform-random guessing given the class counts. Only one dataset exceeds 80\% (AconityMINIPrinterSmall, 86.3) and several sit within a few points of chance (e.g.\ SharePriceIncrease 50.3, FloodModeling3 53.2). The baseline is therefore far from ceiling, and accuracy gains of several points are possible in principle. (We did not compute full-label MiniRocket accuracy for these datasets.)
 
@@ -217,7 +270,19 @@ QUANT & fused & 59.51 & 2.48 & [0.41, 9.22]\\\bottomrule
 
 The classical random-kernel and interval methods have comparable or larger point estimates than the pretrained encoders, but their intervals mostly overlap zero and overlap the encoder intervals throughout. With 12 datasets we cannot rank these blocks.
 
-\paragraph{What the pilot establishes.} It establishes (i) that the protocol can be frozen, executed once, and reported without amendment; (ii) that a 12-dataset collection cannot resolve gains below about 1 point, as the failed Hydra check shows; and (iii) that interval widths of 5 to 6 points set the scale of the problem. By Table~\ref{tab:power}, a collection on the order of 30 datasets would be needed to approach a 0.75-point margin at $w=0.90$. It does not establish that encoders add, or that they do not.
+\paragraph{What the first stage establishes.} It establishes (i) that the protocol can be frozen, executed once, and reported without amendment; (ii) that a 12-dataset collection cannot resolve gains below about 1 point, as the failed Hydra check shows; and (iii) that interval widths of 5 to 6 points set the scale of the problem. By Table~\ref{tab:power}, a collection on the order of 30 datasets would be needed to approach a 0.75-point margin at $w=0.90$. It does not establish that encoders add, or that they do not.
+
+\subsection{Second stage on 15 reprocessed UCR variants (H2)}\label{sec:H2}
+
+\paragraph{What changed after seeing H.} Because the 12-dataset run was inconclusive, we preregistered a second confirmatory stage (addendum~4, mirrored on OSF before any H2 score). This is a data-dependent decision made after seeing the held-out outcome: without an inconclusive H, the stage would not have been proposed. Nothing else changed: the weights, readouts, $\Delta=1.00$, probe, seeds and decision rules are those of addendum~3, and the Holm family is six tests rather than ten.
+
+\paragraph{Data and exposure.} H2 comprises 15 equal-length, missing-value-free reprocessed variants of UCR 2018 datasets (gesture and Wiimote sets, PLAID, three Dodger loop sensors and MelbournePedestrian). Their parents are in the UCR archive, whose training splits are in the pretraining corpora of MOMENT and Mantis-8M, so H2 is confirmatory only for the three encoders without documented UCR exposure (Mantis+, MantisV2, Chronos). MOMENT and Mantis-8M were run as a separate exploratory family. Chronos is evaluated on 14 datasets: MelbournePedestrian is excluded because it appears to share its source with the Monash ``Pedestrian Counts'' series in Chronos's training data; this is our inference from the shared sensor feed and was not verified against the UCR documentation.
+
+\paragraph{Validity checks fail again.} The Hydra check was not passed: Hydra fused with MiniRocket gave $B=-0.19$ points, 95\% BCa $[-1.67, +0.90]$ ($p=0.79$). The planted-block check passed (observed rate 1.00 against a predicted 0.94; the 15-dataset prediction is interpolated between the 12- and 27-dataset cells, an implementation choice we made). Following the preregistered rule, C2 is ``not assessable'' again.
+
+\paragraph{Results.} On H2 alone, none of the six confirmatory pairs reaches C1 (smallest Holm $p=0.54$). Mean $\Bpre$ at the default and chosen readouts is $+0.52$ and $+0.63$ for Mantis+, $+0.79$ and $+1.15$ for MantisV2, and $+0.07$ and $+0.07$ for Chronos, with BCa intervals ranging from about $-0.8$ to $+2.8$ points; Mantis twins add $+0.4$ to $+0.6$. In the exploratory family Mantis-8M is $+1.17$ and $+1.00$ and MOMENT $+0.12$ and $+0.46$. The best confirmatory pair (MantisV2 chosen) does not beat MR-Hydra alone (C3: $D=-0.14$, $[-2.03,+1.04]$). MR-Hydra gains $+1.0$ to $+1.3$ points over MiniRocket on H2, with intervals that include zero. H2 is therefore, like H, inconclusive.
+
+\paragraph{Pooled H+H2 (secondary).} Pooling the 27 datasets (26 for Chronos), recomputing Holm and BCa over the same six tests, C1 is supported for Mantis+ at both readouts ($+1.10$ default, Holm $p=0.019$, BCa $[0.36, 2.92]$; $+1.02$ chosen, $p=0.004$, $[0.39, 2.17]$) and for MantisV2 at the chosen readout ($+1.53$, $p=0.019$, $[0.37, 2.92]$), but not for MantisV2 default ($+1.23$, $p=0.10$) or Chronos ($+1.08$ and $+0.91$, $p=0.09$). This is labelled secondary because it extends the study after seeing H, and the validity gate from H2 failed, so C2 remains not assessable. The upper ends of the supported intervals reach 2.2 to 2.9 points. Taken together, the held-out evidence is consistent with Mantis-family gains of roughly one point, and does not rule out gains of two to three points or zero.
 
 %% ============================================================
 \section{Wearable Data: The Motivation for C4}\label{sec:wear}
@@ -230,13 +295,13 @@ On wearable human-activity data the picture differs from UCR. A preregistered de
 %% ============================================================
 
 \begin{itemize}\itemsep0pt
-\item \textbf{Twelve datasets are not enough.} No margin $\Delta \leq 0.75$ reaches 80\% power, and the failed Hydra validity check confirms that even a genuinely complementary block cannot be detected reliably at this size.
+\item \textbf{Twelve datasets (and twenty-seven) are not enough.} No margin $\Delta \leq 0.75$ reaches 80\% power, and the failed Hydra validity check confirms that even a genuinely complementary block cannot be detected reliably at this size.
 \item \textbf{C2 is not assessable}, and C1 estimates are imprecise, with intervals extending to +5 or +6 points for some encoders.
-\item \textbf{Not run:} the wearable confirmatory claim (C4) and a variant held-out collection (H2) were not executed (authors' decision, 2026-12-01).
-\item \textbf{Probe-conditional verdicts.} A nonlinear probe reverses several verdicts on development data, and the learned-weight probe costs about 0.3--0.7 accuracy points relative to the frozen-weight probe.
-\item \textbf{Exposure is confounded with corpus type.} Held-out datasets are unexposed to all encoders; development datasets are partly exposed (MOMENT and Mantis-8M trained on UCR splits). No causal exposure claim is possible.
+\item \textbf{Not run:} the wearable confirmatory claim (C4) was not executed. The second held-out stage (H2) was added after seeing the H result, so its confirmatory status is weaker than that of H; H2 is exposed for MOMENT and Mantis-8M and is confirmatory only for the other three.
+\item \textbf{Weight-conditional and probe-conditional verdicts.} The learned-weight and frozen-weight probes differ by a few tenths of a point, and the frozen weights were chosen on the development data.  A nonlinear probe reverses several verdicts on development data, and the learned-weight probe costs about 0.3--0.7 accuracy points relative to the frozen-weight probe.
+\item \textbf{Exposure is confounded with encoder.} All 96 development datasets are exposed for MOMENT and Mantis-8M and clean for the other three, so no within-encoder exposure comparison exists. Collection H is unexposed to all encoders; collection H2 is unexposed only for Mantis+, MantisV2 and (on 14 datasets, by our unverified inference about one overlapping series) Chronos. No causal exposure claim is possible.
 \item MOMENT and Chronos twins were switched off by the frozen weight rule, so no twin-based inference exists for these architectures.
-\item Development results informed protocol design (Section~\ref{sec:shaped}). The Stage-3 mechanism analysis and an MR-Hydra twin comparison on MONSTER were not run.
+\item Development results informed protocol design (Section~\ref{sec:shaped}). The Stage-3 mechanism analysis and an MR-Hydra twin comparison on MONSTER were not run. The nested, bounded-gain, twin-interval, label-budget and exposure analyses of Section~\ref{sec:explore} and~\ref{sec:twin} were added after the held-out result and are exploratory.
 \end{itemize}
 
 %% ============================================================
@@ -247,9 +312,9 @@ The practical message is a change in how encoder claims are made and tested, mor
 
 \paragraph{For those evaluating encoders.} Report the gain of the encoder over the conditioning baseline, $\Bpre$, with its interval, and call an encoder useful only if that interval lies above zero. Report the random twin as a diagnostic of what extra parameters alone do, never as the reference of a verdict. Avoid fixed fusion weights that force the probe to use a block that hurts, since they manufacture verdicts: on our data they turned two encoders with no gain into apparent ``adds'' of $+2.6$ and $+3.6$ points. Include a positive control (here Hydra) so a null can be told from an insensitive test.
 
-\paragraph{For practitioners with five labels per class.} On 96 UCR datasets, no frozen encoder demonstrably improves over MiniRocket under a linear probe, and adding more random-kernel blocks (Hydra, MR-Hydra) is at least as promising a first step. A nonlinear probe and wearable data are the two places where gains appear, and neither is confirmed.
+\paragraph{For practitioners with five labels per class.} On 96 UCR datasets, no frozen encoder demonstrably improves over MiniRocket under a learned-weight linear probe, and with frozen weights gains are at most about one point (and shown below one point for MOMENT, Mantis+ and Chronos at the default readout). The held-out collections are consistent with gains near one point for the Mantis variants but cannot exclude zero or three points. Adding more random-kernel blocks (Hydra, MR-Hydra) is at least as promising a first step. A nonlinear probe and wearable data are the two places where larger gains appear, and neither is confirmed.
 
-\paragraph{For confirmatory studies with few datasets.} Do the power analysis first and let it set the study's role. Our 12-dataset replication could not bound a gain below about 1 point and could not pass its own sensitivity check, yet it remains useful as a frozen, single-run record whose interval widths tell the next study how many datasets it needs: roughly 30 to approach a 0.75-point margin, and 96 for 0.24. We do not claim pretraining is useless. We claim that at this operating point (five labels, frozen encoder, linear probe, MiniRocket baseline) it has not been shown to add, and that the open questions are the nonlinear probe, the wearable setting, and a larger unexposed collection.
+\paragraph{For confirmatory studies with few datasets.} Do the power analysis first and let it set the study's role. Our 12-dataset replication could not bound a gain below about 1 point and could not pass its own sensitivity check, yet it remains useful as a frozen, single-run record whose interval widths tell the next study how many datasets it needs: roughly 30 to approach a 0.75-point margin, and 96 for 0.24. Our second stage shows the cost of extending after the fact: pooling to 27 datasets tightens intervals, but the extension was decided after seeing the first result, so it can only be reported as secondary. We do not claim pretraining is useless. We claim that at this operating point (five labels, frozen encoder, linear probe, MiniRocket baseline) any gain is of order one point, that the random twin cannot be used to measure it, and that the open questions are the nonlinear probe, the wearable setting, and a larger unexposed collection.
 
 \section*{Data and Code Availability}
 Code, preregistrations, the deviation log, and the result files behind every table and figure are in \url{https://github.com/h-cohen/RKJepa}. The preregistration is mirrored at \url{https://osf.io/f94dx/}. All datasets are from public archives, and all encoders are publicly available checkpoints.
@@ -287,20 +352,20 @@ All results here are development-stage and exploratory.
 
 \paragraph{UEA multivariate datasets.} In a preregistered replication on UEA, the claim that encoders add to MiniRocket holds only weakly, the claim that a block without pretraining adds \emph{more} than the pretrained encoder fails, and MiniRocket adds to each encoder everywhere tested. Hydra is not detected at $n=5$ on UEA, so no ``does not add'' verdict can be issued there. MOMENT's UEA numbers include one cell (EigenWorms) that is not numerically reproducible.
 
-\paragraph{Fine-tuning.} Bounded fine-tuning without a validation split does not overtake MiniRocket (accuracy difference $-0.26$ to $-0.37$ points, no test significant). We claim only ``not shown to overtake'' under these conditions.
+\paragraph{Twin loss by label budget.} On the 64-dataset subset of Section~\ref{sec:labels}, $\Btw$ at $n=1$, 5 and all labels is $-1.99$, $-0.74$, $-0.02$ for MOMENT; $-1.22$, $-0.23$, $+0.13$ for the Mantis twin (shared by Mantis-8M and Mantis+); $-0.99$, $-0.19$, $+0.17$ for MantisV2; and $-3.11$, $-0.74$, $-0.00$ for Chronos. Twin loss is thus a small-label effect.\paragraph{Exposure split.} All 96 development datasets are flagged exposed for MOMENT and Mantis-8M and clean for Mantis+, MantisV2 and Chronos, so exposure cannot be separated from encoder. The mean of the exposed pair minus the mean of the clean trio is $+0.22$ points for $\Bpre$ at $n=5$ (paired interval $[-0.10,+0.57]$), which includes zero.\paragraph{Fine-tuning.} Bounded fine-tuning without a validation split does not overtake MiniRocket (accuracy difference $-0.26$ to $-0.37$ points, no test significant). We claim only ``not shown to overtake'' under these conditions.
 
 \paragraph{Recent encoders.} Chronos-2, TimesFM-2.5, and Toto, tested on UCR development data, do not add to MiniRocket. Chronos-2's apparent gain over its twin ($G_\mathrm{cond} = +1.00$) is entirely twin degradation ($\Bpre = -0.01$, $\Btw = -1.01$), a second instance of the twin lesson.
 
-\section{Deviations Summary (X27--X30)}\label{app:dev}
+\section{Deviations Summary (X27--X31)}\label{app:dev}
 \begin{itemize}\itemsep0pt
 \item \textbf{X27} (2026-12-01): Phase~0 units funded; P1 and P2 completed on all 96 datasets; no protocol setting changed.
 \item \textbf{X28}: MR-Hydra comparator weight $w = 0.25$ set by the frozen leave-one-dataset-out rule.
 \item \textbf{X29}: Phase~2 preparation for H; run once; an accidental \texttt{--run} was killed within about 2 minutes before any probe or score was produced.
-\item \textbf{X30}: Addendum~3 \S6 read literally (only C2 ``not assessable''; C1 reported). Wearable claim C4 and variant collection H2 not run.
+\item \textbf{X30}: Addendum~3 \S6 read literally (only C2 ``not assessable''; C1 reported). Wearable claim C4 and variant collection H2 not run at that time.\item \textbf{X31} (2026-12-02): addendum~4 frozen and mirrored to OSF; supersedes the X30 ruling on H2. H2 run once for Mantis+, MantisV2 and Chronos (confirmatory) and for MOMENT and Mantis-8M (exploratory); pooling with H is secondary. Chronos excludes MelbournePedestrian; the planted-check prediction for 15 datasets is interpolated. Exploratory analyses of Section~\ref{sec:explore} and~\ref{sec:twin} are on development data only.
 \end{itemize}
 Minor notes: tie-break in $\alpha$ followed the addendum (smaller $\alpha$) rather than the original preregistration (larger $\alpha$), with 0 divergences on reproduction rows. MiniRocket width is 9,995 instead of 9,996 (one component dropped by the standardisation floor).
 
-\section{Protocol Parameters}
+\section{Protocol Parameters}\label{app:params}
 Twin weights: Mantis-8M/Mantis+/MantisV2 0.90; MOMENT, Chronos 1.00 (twin off). Comparator weights: Hydra 0.50, QUANT 0.75, MR-Hydra 0.25. Twin seeds: 0, 7, 42, 123, 2026. $\Delta = 1.00$ from the lead weight 0.90 (alternative $w = 0.75$ would yield $\Delta = 2.00$). Total cost of the held-out run: 2.03 CPU-hours, 0.17 GPU-hours.
 
 \end{document}

@@ -1,0 +1,2 @@
+reference,mean_B,bca_lo95,bca_hi95,p_two_sided_signflip,label
+"hydra (positive control), w=0.50, protocol_default",1.236166021495246,0.7724875908255354,1.9495775020098605,9.99990000099999e-06,EXPLORATORY NC [derived here]
