@@ -94,16 +94,15 @@ distinguishable from zero. The test can detect a real complement: adding Hydra, 
 $+1.4$ [$+0.7$, $+2.2$]. With a fusion weight fixed in advance, the gains are $+0.1$ to $+1.1$. This stays within about one point
 at every label budget, although MiniRocket leaves about 16 points of headroom.
 
-\section*{4. Result 3: a flaw in the random-weight control}
+\section*{4. Result 3: a flaw in the random-weight control (the Twin Lesson)}
 
-A common way to credit pretraining is to compare a pretrained network with a random-weight copy of itself. When encoder features
-are \emph{combined with a baseline's}, this comparison is biased. The random features carry no class information and drag the
-combination below MiniRocket alone, so ``pretrained minus random'' is positive even when the pretrained model adds nothing. With an
-equal-weight combination, a common default, MOMENT-1-large and Chronos-T5-large appear to gain $+2.6$ and $+3.6$ points from
-pretraining, yet neither improves on MiniRocket. The correct test is the encoder's own gain over the baseline, with a positive
-control. An encoder-only comparison with the random copy is unaffected by this flaw, but it does not show that the encoder beats
-the baseline. For example, pretraining lifts Chronos-T5-large by 28.5 points over its random copy, yet it remains 5.0 points below
-MiniRocket.
+\textbf{What the flaw is.} A common way to credit pretraining is to compare a pretrained network with a random-weight twin of the same architecture. When the encoder's features are evaluated \emph{on their own}, this comparison is valid: on our data, pretraining lifts MOMENT-1-large by 7.9 points and Chronos-T5-large by 28.5 points over their random twins. The flaw appears only when encoder features are \emph{concatenated with a baseline's features} (here MiniRocket) and the verdict is drawn from the difference ``pretrained-fused minus random-fused'' ($G_\mathrm{cond}$). The random twin carries no class information and drags the fused combination below MiniRocket alone, so $G_\mathrm{cond}$ is positive even when the pretrained encoder adds nothing.
+
+\textbf{Concrete evidence.} Under a learned fusion weight, $G_\mathrm{cond}$ is positive for every encoder, yet no encoder's own gain over MiniRocket ($B_\mathrm{pre}$) has a confidence interval excluding zero. The gap is entirely twin loss: twin accuracy changes range from $-0.42$ to $-0.75$ points, while pretrained-encoder changes range from $-0.34$ to $+0.41$. The flaw is amplified by the choice of fusion weight. With equal weighting ($w = 0.5$), a common default, the twins of MOMENT and Chronos-T5-large lose 3.1 and 4.2 points, manufacturing apparent pretraining ``gains'' of $+2.6$ and $+3.6$ points---strong enough to pass a significance test---although neither encoder improves over MiniRocket alone. The loss is monotone in the twin's share of the kernel and vanishes when the twin block is switched off.
+
+\textbf{Why this is novel.} Prior random-initialisation controls (Isiacik \& Ifrim on UEA; Jain et al.\ on MONSTER) compare pretrained with random encoders \emph{on their own}, without concatenating with a baseline. That design is unaffected by twin degradation and remains valid. The flaw we identify is specific to the increasingly common practice of concatenating encoder features with a strong baseline---exactly the setting where a practitioner asks ``does the encoder add anything?'' No prior work has identified this bias. Without the diagnostic, any study that fuses an encoder with ROCKET-family features and subtracts the random twin risks reporting gains that are entirely artefacts of twin degradation.
+
+\textbf{Recommendation.} Judge an encoder by whether the confidence interval of its own gain over the baseline ($B_\mathrm{pre}$) lies above zero. Report the twin as a diagnostic of what random parameters alone do, not as the denominator of a verdict. Include a positive control (we use Hydra) so a null result can be distinguished from an insensitive test.
 
 
 \end{document}
