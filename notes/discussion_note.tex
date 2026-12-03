@@ -41,14 +41,13 @@ these same test datasets. This choice favours the encoders.
 
 The manuscript's broad empirical takeaway that frozen TSFMs trail random-kernel classifiers like MiniRocket and ROCKET while imposing higher computational cost converges with allot of 2025--2026 audits. Standalone accuracy deficits against ROCKET-family baselines have been published or posted (arxiv) on UEA (2610.30950), MONSTER (2611.06988), and full-label UCR under a nonlinear classifier (2606.21786). Architecture-matched random-initialisation controls have already appeared in those studies.
 
-However, no prior publication replicates the full scope of this audit. Three pillars remain unpublished:
+However, no prior publication replicates the full scope of this audit. Two pillars remain unpublished:
 \begin{enumerate}
 \item \textbf{Systematic few-shot evaluation across label budgets.} $n = 1, 5, 10, 20$ and all labels on 96 UCR datasets, pairing a shared ridge probe with each encoder's author-recommended head, including per-dataset reproduction of published accuracies. Prior work tests one or two budgets; we cover the full curve and show the deficit is budget-independent.
 \item \textbf{Conditional probing fusion tests and the Twin Lesson.} Controlled measurement of whether frozen encoders add complementary information \emph{to} MiniRocket, not only whether they beat it alone. The Twin Lesson demonstrates that random-weight twin degradation manufactures spurious pretraining gains during feature concatenation---a measurement pitfall active in any fusion study that uses random-weight subtraction. No other work addresses this.
-\item \textbf{Preregistered confirmatory protocol on unexposed data.} An OSF-frozen, power-analysed, two-stage protocol on 12 + 15 held-out 2024 UCR datasets not in any encoder's pretraining corpus. This is the only frozen-encoder evaluation with preregistered claims, validity checks, and stated power limits.
 \end{enumerate}
 
-In short: The original contributions are the fusion test, the twin lesson, and the confirmatory protocol.
+In short: the original contributions are the comprehensive few-shot audit and the fusion test with its twin lesson.
 
 \section*{2. Result 1: MiniRocket beats every frozen model, under either classifier}
 
