@@ -48,7 +48,7 @@ However, no prior publication replicates the full scope of this audit. Three pil
 \item \textbf{Preregistered confirmatory protocol on unexposed data.} An OSF-frozen, power-analysed, two-stage protocol on 12 + 15 held-out 2024 UCR datasets not in any encoder's pretraining corpus. This is the only frozen-encoder evaluation with preregistered claims, validity checks, and stated power limits.
 \end{enumerate}
 
-In short: the standalone deficit is now a convergent finding. The original contributions are the fusion test, the twin lesson, and the confirmatory protocol.
+In short: The original contributions are the fusion test, the twin lesson, and the confirmatory protocol.
 
 \section*{2. Result 1: MiniRocket beats every frozen model, under either classifier}
 
@@ -105,15 +105,5 @@ control. An encoder-only comparison with the random copy is unaffected by this f
 the baseline. For example, pretraining lifts Chronos-T5-large by 28.5 points over its random copy, yet it remains 5.0 points below
 MiniRocket.
 
-\section*{5. Status and points for discussion}
-
-The study follows a public preregistration, and every number traces to a result file and a script. The paper leads with
-Result 1, and the target venue is TMLR. A held-out replication on 12 plus 15 new datasets is too small to be decisive; we
-report it as a worked example of confirmatory evaluation.
-\begin{itemize}
-\item \textbf{Frozen use only.} We make no claim about fine-tuning. Whether adapting the encoder closes the gap is the subject of
-a separate follow-up.
-\item \textbf{The nonlinear readout.} All verdicts use a linear probe. Whether a nonlinear classifier extracts complementary information at few labels is untested.
-\end{itemize}
 
 \end{document}
