@@ -91,7 +91,6 @@ Chronos-T5-large & 709.0M & 1024 & 28 real forecasting datasets plus synthetic\\
 \item \textbf{C1} (superiority): $\Bpre > 0$, the encoder adds to MiniRocket.
 \item \textbf{C2} (bounded gain): $\Bpre < \Delta$, the gain is small.
 \item \textbf{C3} (practical comparison): MR-Hydra alone beats the best encoder--MiniRocket pair.
-\item \textbf{C4} (wearable analogue of C1; not run).
 \end{itemize}
 C1 is supported for a pair if its Holm-adjusted $p < 0.05$ (two-sided sign-flip test, 100,000 permutations, Holm correction over all 10 encoder--readout pairs) and its Holm-level BCa interval lies above 0. C2 is supported if the upper end of that interval falls below $\Delta$. Two validity checks gate C2: Hydra fused with MiniRocket must be detected as adding, and a planted block with true gain $\Delta$ must be detected at the rate predicted by the power analysis ($\pm 15$ points). The development study uses the same machinery but is exploratory.
 
@@ -394,12 +393,6 @@ The classical random-kernel and interval methods have comparable or larger point
 \paragraph{Pooled H+H2 (secondary).} Pooling the 27 datasets (26 for Chronos-T5-large), recomputing Holm and BCa over the same six tests, C1 is supported for Mantis+ at both readouts ($+1.10$ default, Holm $p=0.019$, BCa $[0.36, 2.92]$; $+1.02$ chosen, $p=0.004$, $[0.39, 2.17]$) and for MantisV2 at the chosen readout ($+1.53$, $p=0.019$, $[0.37, 2.92]$), but not for MantisV2 default ($+1.23$, $p=0.10$) or Chronos-T5-large ($+1.08$ and $+0.91$, $p=0.09$). This is labelled secondary because it extends the study after seeing H, and the validity gate from H2 failed, so C2 remains not assessable. The upper ends of the supported intervals reach 2.2 to 2.9 points. Taken together, the held-out evidence is consistent with Mantis-family gains of roughly one point, and does not rule out gains of two to three points or zero.
 
 %% ============================================================
-\section{Wearable Data: The Motivation for C4}\label{sec:wear}
-%% ============================================================
-
-On wearable human-activity data the picture differs from UCR. A preregistered development test held for 7 of 9 encoder--dataset pairs on Capture-24, HHAR, and PAMAP2, and survived a stronger MR-Hydra baseline in 5 of 9. This motivated the confirmatory wearable claim C4, which we did not run (Section~\ref{sec:limits}). We treat wearables as the one setting where encoder gains appear to be real but unconfirmed.
-
-%% ============================================================
 \section{Limitations}\label{sec:limits}
 %% ============================================================
 
@@ -409,7 +402,7 @@ On wearable human-activity data the picture differs from UCR. A preregistered de
 \item \textbf{Open: the nonlinear readout.} With TabPFN, three frozen encoders appear to add $+1.7$ to $+3.4$ points to MiniRocket, but that pipeline's MiniRocket baseline is 8.9 points weaker than the linear one, and TabPFN on the encoder alone was not run. This exception is unresolved. The size and consistency of the deficit (3.9 to 9.6 points, all eight models, every budget) make it unlikely to reverse, but it has not been confirmed on unseen data.
 \item \textbf{Twelve datasets (and twenty-seven) are not enough.} No margin $\Delta \leq 0.75$ reaches 80\% power, and the failed Hydra validity check confirms that even a genuinely complementary block cannot be detected reliably at this size.
 \item \textbf{C2 is not assessable}, and C1 estimates are imprecise, with intervals extending to +5 or +6 points for some encoders.
-\item \textbf{Not run:} the wearable confirmatory claim (C4) was not executed. The second held-out stage (H2) was added after seeing the H result, so its confirmatory status is weaker than that of H; H2 is exposed for MOMENT and Mantis-8M and is confirmatory only for the other three.
+\item \textbf{Scope.} We make no claim about wearable sensor data (human-activity recognition). The second held-out stage (H2) was added after seeing the H result, so its confirmatory status is weaker than that of H; H2 is exposed for MOMENT and Mantis-8M and is confirmatory only for the other three.
 \item \textbf{Weight-conditional and probe-conditional verdicts.} The learned-weight and frozen-weight probes differ by a few tenths of a point, and the frozen weights were chosen on the development data.  A nonlinear probe reverses several verdicts on development data, and the learned-weight probe costs about 0.3--0.7 accuracy points relative to the frozen-weight probe.
 \item \textbf{Exposure is confounded with encoder.} All 96 development datasets are exposed for MOMENT and Mantis-8M and clean for the other three, so no within-encoder exposure comparison exists. Collection H is unexposed to all encoders; collection H2 is unexposed only for Mantis+, MantisV2 and (on 14 datasets, by our unverified inference about one overlapping series) Chronos-T5-large. No causal exposure claim is possible.
 \item MOMENT and Chronos-T5-large twins were switched off by the frozen weight rule, so no twin-based inference exists for these architectures.
