@@ -10,7 +10,7 @@
 \newcommand{\Btw}{B(E_{\mathrm{twin}})}
 
 \title{Frozen Time-Series Foundation Models\\Do Not Beat MiniRocket}
-\author{Hadar Cohen\\Tel Aviv University}
+\author{Hadar Cohen \& Raja Giryes\\Tel Aviv University}
 
 \begin{document}
 \maketitle
@@ -44,15 +44,15 @@ We answer both. For the first, we compare eight frozen models with MiniRocket on
 \section{Method}\label{sec:method}
 
 \begin{figure}[t]\centering
-\includegraphics[width=.92\linewidth]{figures/fig1_probe.png}
-\caption{\textbf{Conditional probing with a random-weight twin.} A kernel-ridge probe on $K_w = wK_1+(1-w)K_2$ is run on MiniRocket features alone and fused with a pretrained encoder or its random-weight twin, giving $\Bpre$, $\Btw$ and $G_\mathrm{cond}$. Hydra and QUANT, fused the same way, are reference blocks; Hydra is the positive control.}\label{fig:pipeline}
+\includegraphics[width=\linewidth]{figures/fig_probe.pdf}
+\caption{\textbf{Conditional probing with a random-weight twin.} A kernel-ridge probe on $K_w = wK_R+(1-w)K_E$ is run on MiniRocket features alone and fused with a pretrained encoder or its random-weight twin, giving $\Bpre$, $\Btw$ and $G_\mathrm{cond}$. Hydra and QUANT, fused the same way, are reference blocks; Hydra is the positive control.}\label{fig:pipeline}
 \end{figure}
 
-\paragraph{Probe.} We use kernel ridge regression on one-hot class targets with an unpenalised intercept. Let $K_1$ and $K_2$ be the linear Gram matrices of two feature blocks, each standardised per column and scaled by $1/\sqrt{\text{width}}$ so that every block has unit total variance on the fit set. The probe operates on
+\paragraph{Probe.} We use kernel ridge regression on one-hot class targets with an unpenalised intercept. Let $K_R$ and $K_E$ be the linear Gram matrices of the MiniRocket features and of an added feature block, each standardised per column and scaled by $1/\sqrt{\text{width}}$ so that every block has unit total variance on the fit set. The probe operates on
 \[
-K_w = w \, K_1 + (1-w) \, K_2, \qquad w \in \{0, 0.1, 0.25, 0.5, 0.75, 0.9, 1\},
+K_w = w \, K_R + (1-w) \, K_E, \qquad w \in \{0, 0.1, 0.25, 0.5, 0.75, 0.9, 1\},
 \]
-where $K_1$ corresponds to MiniRocket and $K_2$ to the added block. The case $w=1$ recovers MiniRocket alone, and for fixed $w$ and ridge strength $\alpha$ the predictions equal those of a ridge classifier on $[\sqrt{w}\,X_1, \sqrt{1-w}\,X_2]$. The ridge strength $\alpha \in \texttt{logspace}(-3, 3, 10)$ is chosen by the closed-form leave-one-out error on the support set: with centred kernel $K_c$ and smoother $S = \mathbf{1}\mathbf{1}^\top/n + K_c(K_c + \alpha I)^{-1}$, the leave-one-out residual of example $i$ is $(Y_i - (SY)_i)/(1 - S_{ii})$; ties go to the smaller $\alpha$. In the \emph{learned-weight} probe, $w$ is chosen jointly with $\alpha$ by the same criterion. In the \emph{fixed-weight} probe, one $w$ is set per encoder (Table~\ref{tab:frozen}).
+The case $w=1$ recovers MiniRocket alone, and for fixed $w$ and ridge strength $\alpha$ the predictions equal those of a ridge classifier on $[\sqrt{w}\,X_R, \sqrt{1-w}\,X_E]$. The ridge strength $\alpha \in \texttt{logspace}(-3, 3, 10)$ is chosen by the closed-form leave-one-out error on the support set: with centred kernel $K_c$ and smoother $S = \mathbf{1}\mathbf{1}^\top/n + K_c(K_c + \alpha I)^{-1}$, the leave-one-out residual of example $i$ is $(Y_i - (SY)_i)/(1 - S_{ii})$; ties go to the smaller $\alpha$. In the \emph{learned-weight} probe, $w$ is chosen jointly with $\alpha$ by the same criterion. In the \emph{fixed-weight} probe, one $w$ is set per encoder (Table~\ref{tab:frozen}).
 
 \paragraph{Quantities.} Write $R$ for MiniRocket features and $E$ for an added block. The stand-alone difference $S = \mathrm{acc}(E) - \mathrm{acc}(R)$ compares the encoder with MiniRocket under the same probe ($w=0$ against $w=1$). The gain is $B(E) = \mathrm{acc}(R \oplus E) - \mathrm{acc}(R)$. The primary quantity is $\Bpre$, the gain from the pretrained encoder. The twin gain $\Btw$ is the same quantity for a random-weight twin, and the conditional gain $G_\mathrm{cond} = \Bpre - \Btw$ isolates the pretraining effect but conflates twin degradation with encoder improvement (Section~\ref{sec:twin}). Finally, $G_\mathrm{alone} = \mathrm{acc}(E_\mathrm{pre}) - \mathrm{acc}(E_\mathrm{twin})$ compares the two encoders on their own, with no baseline features.
 
@@ -95,16 +95,11 @@ Toto-Open-Base-1.0 & 62.76 & $-9.55$ [$-11.58$, $-7.67$] & $<0.001$ & 79 & 16\\\
 \end{table}
 
 \begin{figure}[t]\centering
-\includegraphics[width=.85\linewidth]{figures/standalone.pdf}
+\includegraphics{figures/fig_standalone.pdf}
 \caption{\textbf{No frozen encoder is more accurate than MiniRocket on any benchmark.} Encoder alone minus MiniRocket alone at $n=5$ on UCR, UEA and MONSTER, with 95\% BCa intervals over datasets. Chronos-2, TimesFM-2.5-200M and Toto-Open-Base-1.0 were not run on UEA.}\label{fig:standalone}
 \end{figure}
 
-\paragraph{UCR.} Every frozen model is less accurate than MiniRocket, by 3.9 to 9.6 points, and every difference is significant after Holm correction (Table~\ref{tab:standalone}). MiniRocket is the more accurate method on 63 to 86 of the 96 datasets. Scale does not close the gap: the two largest models, Chronos-T5-large (709M parameters) and MOMENT-1-large (341M), are no better than the 4--8M Mantis models, and the forecasting-oriented models (Chronos-T5-large, Chronos-2, TimesFM-2.5-200M, Toto-Open-Base-1.0) trail the classification-oriented Mantis family by a further 2 to 6 points. Ranks tell the same story (Figure~\ref{fig:cd}). A Friedman test rejects equal ranks ($\chi^2_8=147$, $p<10^{-27}$). MiniRocket has the best mean rank (2.73), and pairwise Wilcoxon tests with Holm correction separate it from every frozen model.
-
-\begin{figure}[t]\centering
-\includegraphics[width=.85\linewidth]{figures/cd_n5.pdf}
-\caption{\textbf{Critical-difference diagram}, 96 UCR datasets, $n=5$, shared linear probe. Lower mean rank is better. Bars join methods whose pairwise Wilcoxon signed-rank tests are not significant after Holm correction ($\alpha=0.05$).}\label{fig:cd}
-\end{figure}
+\paragraph{UCR.} Every frozen model is less accurate than MiniRocket, by 3.9 to 9.6 points, and every difference is significant after Holm correction (Table~\ref{tab:standalone}). MiniRocket is the more accurate method on 63 to 86 of the 96 datasets. Scale does not close the gap: the two largest models, Chronos-T5-large (709M parameters) and MOMENT-1-large (341M), are no better than the 4--8M Mantis models, and the forecasting-oriented models (Chronos-T5-large, Chronos-2, TimesFM-2.5-200M, Toto-Open-Base-1.0) trail the classification-oriented Mantis family by a further 2 to 6 points. Ranks tell the same story (Figure~\ref{fig:cd} in Appendix~\ref{app:explore}). A Friedman test rejects equal ranks ($\chi^2_8=147$, $p<10^{-27}$). MiniRocket has the best mean rank (2.73), and pairwise Wilcoxon tests with Holm correction separate it from every frozen model.
 
 \paragraph{Label budget.} The deficit is not a five-label artifact (Table~\ref{tab:standalone_n}). From one label per class to the full training set, every frozen model stays 1.7 to 9.6 points below MiniRocket, and the deficit at full labels (3.6 to 7.5 points) is as large as at five. For the three recent models, whose per-dataset results are available at every budget, all 12 intervals exclude zero.
 
@@ -125,7 +120,7 @@ Toto-Open-Base-1.0 & $-6.72$ & $-9.55$ & $-9.40$ & $-7.72$ & $-7.49$\\\bottomrul
 
 \paragraph{Each method with its published classifier.} A frozen encoder has no fixed classifier: its authors choose a head for their own reported results, while MiniRocket is always paired with ridge \citep{dempster2021minirocket}. We therefore give each encoder the head from its paper and keep MiniRocket on ridge. The Mantis models get a random forest (200 trees, three seeds) \citep{feofanov2025mantis,mantisv2}; Mantis+ and MantisV2 use the readout recommended in the MantisV2 report (layer 1 and layer 2 respectively, [CLS] token concatenated with the mean token). MOMENT-1-large gets the RBF support-vector machine of its released code \citep{goswami2024moment}. The four models without an author-reported classification head get the better of the two heads, chosen on these same datasets, which favours the encoder.
 
-Every model is still less accurate than MiniRocket (Table~\ref{tab:heads}): by 2.0 to 12.0 points at $n=5$ and by 3.2 to 13.0 at full labels, with all 16 differences significant after Holm correction ($p\le0.001$). The published head helps only the two models whose readout also changes, MantisV2 ($+2.0$ points) and Mantis+ ($+1.3$); for every other model it is no better than ridge or worse. With every model on its own head, MiniRocket keeps the best mean rank at $n=5$ (2.69, against 3.14 for MantisV2, Holm $p=0.017$) and at full labels (2.00 against 3.78) (Figure~\ref{fig:cd_native}).
+Every model is still less accurate than MiniRocket (Table~\ref{tab:heads}): by 2.0 to 12.0 points at $n=5$ and by 3.2 to 13.0 at full labels, with all 16 differences significant after Holm correction ($p\le0.001$). The published head helps only the two models whose readout also changes, MantisV2 ($+2.0$ points) and Mantis+ ($+1.3$); for every other model it is no better than ridge or worse. With every model on its own head, MiniRocket keeps the best mean rank at $n=5$ (2.69, against 3.14 for MantisV2, Holm $p=0.017$) and at full labels (2.00 against 3.78; Figure~\ref{fig:cd}).
 
 \begin{table}[t]\centering\small
 \caption{Each method with its published classifier: encoders with their authors' head, MiniRocket with ridge, 96 UCR datasets. $S$ in accuracy points; the ridge columns repeat Tables~\ref{tab:standalone} and~\ref{tab:standalone_n}. All own-head differences are significant after Holm correction ($p\le0.001$). ``Enc.\ better'' counts datasets on which the encoder is more accurate at $n=5$. $^\dagger$No author-reported head: better of RF and SVM. MiniRocket accuracy: 72.31 ($n=5$), 85.55 (all).}\label{tab:heads}
@@ -184,37 +179,13 @@ Chronos-T5-large$^\ast$ & GPU & 2899 & 13.06 & 45.2\\\bottomrule
 A frozen encoder that is weaker on its own could still carry information that MiniRocket lacks. We test this by fusing the two and measuring the gain $\Bpre$ over MiniRocket alone.
 
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{figures/headline.pdf}
-\caption{\textbf{Fused with MiniRocket, no frozen encoder adds significantly; the positive control does.} Left: gain from adding each block to MiniRocket at $n=5$, learned-weight probe, 96 UCR datasets, with 95\% bootstrap intervals over datasets. Right: $G_\mathrm{alone}$, the pretrained encoder alone minus its twin alone.}\label{fig:head}
+\includegraphics{figures/fig_fusion.pdf}
+\caption{\textbf{Fused with MiniRocket, no frozen encoder adds significantly, while the positive control does.} Gain over MiniRocket alone at $n=5$, learned-weight probe, 96 UCR datasets, with 95\% bootstrap intervals over datasets. Hydra is the positive control.}\label{fig:fusion}
 \end{figure}
 
-\begin{table}[t]\centering\small
-\caption{Fusion gains on 96 UCR datasets at $n=5$, learned-weight probe. Accuracy points with 95\% bootstrap intervals over datasets. Hydra, the positive control, adds $+1.39$ [$+0.74$, $+2.19$].}\label{tab:ucr}
-\begin{tabular}{lrrr}\toprule
-Encoder & $\Bpre$ & $\Btw$ & $G_\mathrm{cond}$\\\midrule
-MOMENT & $-$0.28 [$-$0.64, 0.06] & $-$0.75 [$-$1.08, $-$0.42] & 0.47 [0.02, 0.91]\\
-Mantis-8M & 0.41 [$-$0.11, 0.94] & $-$0.42 [$-$0.88, 0.07] & 0.83 [0.32, 1.38]\\
-Mantis+ & $-$0.34 [$-$0.79, 0.10] & $-$0.42 [$-$0.88, 0.07] & 0.08 [$-$0.32, 0.46]\\
-MantisV2 & 0.16 [$-$0.42, 0.68] & $-$0.42 [$-$0.81, 0.00] & 0.58 [0.06, 1.08]\\
-Chronos-T5-large & $-$0.31 [$-$0.71, 0.09] & $-$0.64 [$-$0.88, $-$0.43] & 0.33 [$-$0.08, 0.75]\\\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Learned weight.} Under the learned-weight probe, $\Bpre$ ranges from $-0.34$ to $+0.41$ points and no interval lies above zero (Figure~\ref{fig:fusion}; full numbers in Table~\ref{tab:ucr}). The positive control is detected (Hydra adds $+1.39$ points), so the test can find a genuinely complementary block. The positive $G_\mathrm{cond}$ values arise because twins \emph{degrade} the baseline ($\Btw$ from $-0.42$ to $-0.75$), not because pretrained encoders improve it (Section~\ref{sec:twin}).
 
-\paragraph{Learned weight.} Under the learned-weight probe no encoder has a positive $\Bpre$ whose interval excludes zero (Figure~\ref{fig:head}, Table~\ref{tab:ucr}). The positive control is detected (Hydra adds $+1.39$ points), so the test can find a genuinely complementary block. The positive $G_\mathrm{cond}$ values arise because twins \emph{degrade} the baseline ($\Btw$ from $-0.42$ to $-0.75$), not because pretrained encoders improve it (Section~\ref{sec:twin}).
-
-\paragraph{Fixed weight.} Fixing $w$ per encoder gives small positive gains (Table~\ref{tab:frozen}): $+0.14$ to $+0.71$ at the default readout and $+0.19$ to $+1.06$ at the chosen readout, with intervals excluding zero for every pair but MOMENT default. Weights and readouts are chosen on the same datasets, but re-selecting them with each dataset left out of the selection (nested leave-one-dataset-out) changes only Mantis-8M's chosen readout ($+0.88 \to +0.80$). A one-sided test of $B \ge \Delta$ (Holm over the five encoders) bounds the gain from above: at $\Delta = 1.0$ it is shown to be below the margin at the default readout for every encoder except Mantis-8M, and at the chosen readout for MOMENT, Mantis+ and Chronos-T5-large. At $\Delta=0.5$ only MOMENT qualifies. Frozen encoders therefore add something, but at most about one point.
-
-\begin{table}[t]\centering\small
-\caption{Fixed-weight probe on 96 UCR datasets at $n=5$. $\Bpre$ in accuracy points with 95\% BCa intervals at the default and chosen readouts. ``Smallest $\Delta$'' is the smallest margin below which the gain is shown (Holm-adjusted one-sided sign-flip test and BCa upper bound, five tests).}\label{tab:frozen}
-\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrr}\toprule
-Encoder & $w$ & Default & Chosen & Smallest $\Delta$ (default) & Smallest $\Delta$ (chosen)\\\midrule
-MOMENT & 0.90 & 0.14 [$-$0.04, 0.29] & 0.19 [0.02, 0.34] & 0.34 & 0.39\\
-Mantis-8M & 0.75 & 0.71 [0.33, 1.17] & 0.88 [0.56, 1.31] & 1.17 & 1.38\\
-Mantis+ & 0.90 & 0.28 [0.06, 0.52] & 0.59 [0.38, 0.87] & 0.61 & 0.94\\
-MantisV2 & 0.75 & 0.54 [0.15, 0.91] & 1.06 [0.66, 1.53] & 0.97 & 1.53\\
-Chronos-T5-large & 0.90 & 0.43 [0.24, 0.68] & 0.48 [0.27, 0.73] & 0.74 & 0.81\\\bottomrule
-\end{tabular}}
-\end{table}
+\paragraph{Fixed weight.} Fixing $w$ per encoder gives small positive gains (Table~\ref{tab:frozen} in Appendix~\ref{app:explore}): $+0.14$ to $+0.71$ at the default readout and $+0.19$ to $+1.06$ at the chosen readout, with intervals excluding zero for every pair but MOMENT default. Weights and readouts are chosen on the same datasets, but re-selecting them with each dataset left out of the selection (nested leave-one-dataset-out) changes only Mantis-8M's chosen readout ($+0.88 \to +0.80$). A one-sided test of $B \ge \Delta$ (Holm over the five encoders) bounds the gain from above: at $\Delta = 1.0$ it is shown to be below the margin at the default readout for every encoder except Mantis-8M, and at the chosen readout for MOMENT, Mantis+ and Chronos-T5-large. At $\Delta=0.5$ only MOMENT qualifies. Frozen encoders therefore add something, but at most about one point.
 
 \paragraph{Label budget and headroom.}\label{sec:labels} On the 64 datasets with all budgets available, $\Bpre$ stays within about $\pm 1$ point at every budget from $n=1$ to all labels and shows no trend as labels grow (Table~\ref{tab:labels}). MiniRocket's mean accuracy rises from 53.4 at $n=1$ to 84.0 with all labels, so about 16 points of headroom remain at full labels, yet the encoder gain there is at most 0.5 points. Intervals exclude zero for Mantis-8M at $n=5$ and all labels, MantisV2 at $n=5$ and all, and Mantis+ at all labels; MOMENT and Chronos-T5-large never do with a positive sign. Small gains are therefore not specific to the five-label regime.
 
@@ -233,8 +204,8 @@ Chronos-T5-large & $-$0.50 [$-$1.46, 0.45] & $-$0.37 [$-$0.89, 0.11] & 0.26 [$-$
 \section{The Twin Lesson}\label{sec:twin}
 
 \begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{figures/twin.pdf}
-\caption{\textbf{The twin lesson} on 96 UCR datasets ($n=5$). (a) Under the learned-weight probe, $\Btw$ (green) is negative for every architecture while $\Bpre$ (orange) has intervals including zero, so $G_\mathrm{cond} = \Bpre - \Btw$ is positive through twin loss. (b) Under a fixed fusion weight $w=0.5$, the MOMENT and Chronos-T5-large twins fall to $-3.1$ and $-4.2$ points, and $G_\mathrm{cond}$ (blue) reaches $+2.6$ and $+3.6$ while neither encoder's own gain is above zero. 95\% bootstrap intervals over datasets.}\label{fig:twin}
+\includegraphics{figures/fig_twin.pdf}
+\caption{\textbf{The twin lesson} on 96 UCR datasets ($n=5$). (a) Under the learned-weight probe, $\Btw$ (red) is negative for every architecture while $\Bpre$ (blue) has intervals including zero, so $G_\mathrm{cond} = \Bpre - \Btw$ is positive through twin loss. (b) Under a fixed fusion weight $w=0.5$, the MOMENT and Chronos-T5-large twins fall to $-3.1$ and $-4.2$ points, and $G_\mathrm{cond}$ (open squares) reaches $+2.6$ and $+3.6$ while neither encoder's own gain is above zero. 95\% bootstrap intervals over datasets.}\label{fig:twin}
 \end{figure}
 
 On the 96 UCR datasets, $\Btw$ ranges from $-0.42$ to $-0.75$ while $\Bpre$ ranges from $-0.34$ to $+0.41$, with every $\Bpre$ interval including zero (Figure~\ref{fig:twin}a). The conditional gain is positive not because the pretrained encoder helps the baseline, but because the random twin \emph{hurts} it.
@@ -263,7 +234,6 @@ The twin offset therefore has no stable size, and $G_\mathrm{cond}$ can be posit
 \item \textbf{Selection on the evaluation datasets.} Readouts and fixed fusion weights were chosen on the same 96 datasets. Nested leave-one-dataset-out selection changes the gains by at most 0.08 points, but the fixed-weight numbers remain slightly optimistic for the encoders.
 \item \textbf{Exposure is confounded with encoder.} UCR training splits are in the pretraining corpora of MOMENT and Mantis-8M and not of the other three, so exposure cannot be separated from encoder (Appendix~\ref{app:explore}). Exposure would favour the encoders, so it cannot explain the stand-alone deficit.
 \item \textbf{Twins switched off.} Under the fixed-weight probe the MOMENT and Chronos-T5-large twins receive $w=1$, so no twin-based inference exists for these architectures in that probe.
-\item \textbf{Scope.} We make no claim about wearable sensor data (human-activity recognition).
 \end{itemize}
 
 \section{Conclusion}
@@ -286,10 +256,33 @@ Code and the result files behind every table and figure are at \url{https://gith
 \section{Additional Evidence}\label{app:explore}
 
 \begin{figure}[h]\centering
-\includegraphics[width=.8\linewidth]{figures/cd_native_n5.pdf}\\[4pt]
-\includegraphics[width=.8\linewidth]{figures/cd_native_all.pdf}
-\caption{\textbf{Critical-difference diagrams with each encoder on its authors' head} and MiniRocket on ridge, 96 UCR datasets, $n=5$ (top) and full labels (bottom). Lower mean rank is better. Bars join methods whose pairwise Wilcoxon tests are not significant after Holm correction ($\alpha=0.05$).}\label{fig:cd_native}
+\includegraphics[width=\linewidth]{figures/fig_cd.pdf}
+\caption{\textbf{Critical-difference diagrams}, 96 UCR datasets. Top: every model under the shared linear probe at $n=5$. Middle and bottom: each encoder on its authors' classifier and MiniRocket on ridge, at $n=5$ and with all labels. Mean rank in parentheses (lower is better); bars join methods whose pairwise Wilcoxon signed-rank tests are not significant after Holm correction ($\alpha=0.05$).}\label{fig:cd}
 \end{figure}
+
+\begin{table}[h]\centering\small
+\caption{Fusion gains on 96 UCR datasets at $n=5$, learned-weight probe. Accuracy points with 95\% bootstrap intervals over datasets. Hydra, the positive control, adds $+1.39$ [$+0.74$, $+2.19$].}\label{tab:ucr}
+\begin{tabular}{lrrr}\toprule
+Encoder & $\Bpre$ & $\Btw$ & $G_\mathrm{cond}$\\\midrule
+MOMENT & $-$0.28 [$-$0.64, 0.06] & $-$0.75 [$-$1.08, $-$0.42] & 0.47 [0.02, 0.91]\\
+Mantis-8M & 0.41 [$-$0.11, 0.94] & $-$0.42 [$-$0.88, 0.07] & 0.83 [0.32, 1.38]\\
+Mantis+ & $-$0.34 [$-$0.79, 0.10] & $-$0.42 [$-$0.88, 0.07] & 0.08 [$-$0.32, 0.46]\\
+MantisV2 & 0.16 [$-$0.42, 0.68] & $-$0.42 [$-$0.81, 0.00] & 0.58 [0.06, 1.08]\\
+Chronos-T5-large & $-$0.31 [$-$0.71, 0.09] & $-$0.64 [$-$0.88, $-$0.43] & 0.33 [$-$0.08, 0.75]\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Fixed-weight probe on 96 UCR datasets at $n=5$. $\Bpre$ in accuracy points with 95\% BCa intervals at the default and chosen readouts. ``Smallest $\Delta$'' is the smallest margin below which the gain is shown (Holm-adjusted one-sided sign-flip test and BCa upper bound, five tests).}\label{tab:frozen}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrr}\toprule
+Encoder & $w$ & Default & Chosen & Smallest $\Delta$ (default) & Smallest $\Delta$ (chosen)\\\midrule
+MOMENT & 0.90 & 0.14 [$-$0.04, 0.29] & 0.19 [0.02, 0.34] & 0.34 & 0.39\\
+Mantis-8M & 0.75 & 0.71 [0.33, 1.17] & 0.88 [0.56, 1.31] & 1.17 & 1.38\\
+Mantis+ & 0.90 & 0.28 [0.06, 0.52] & 0.59 [0.38, 0.87] & 0.61 & 0.94\\
+MantisV2 & 0.75 & 0.54 [0.15, 0.91] & 1.06 [0.66, 1.53] & 0.97 & 1.53\\
+Chronos-T5-large & 0.90 & 0.43 [0.24, 0.68] & 0.48 [0.27, 0.73] & 0.74 & 0.81\\\bottomrule
+\end{tabular}}
+\end{table}
 
 \paragraph{MONSTER (22 datasets).} Four encoders add to MiniRocket on this collection, but the gains concentrate in two datasets (WISDM2 and LenDB). Removing WISDM2 leaves only MantisV2 and Chronos-T5-large with positive gains, and none adds over MR-Hydra.
 
