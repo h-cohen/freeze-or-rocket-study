@@ -1,0 +1,12 @@
+% Minimal stand-in for eso-pic, used only because this TeX tree lacks the real package.
+% iclr2026_conference.sty needs eso-pic solely for the review line-number ruler,
+% which is disabled under \iclrfinalcopy, so these macros can safely do nothing.
+% Delete this file on a full TeX Live installation.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{eso-pic}[2026/12/04 no-op stand-in]
+\newcommand\AddToShipoutPicture{\@ifstar{\@gobble}{\@gobble}}
+\newcommand\AtTextUpperLeft[1]{}
+\newcommand\AtTextLowerLeft[1]{}
+\newcommand\AtPageUpperLeft[1]{}
+\newcommand\AtPageLowerLeft[1]{}
+\endinput

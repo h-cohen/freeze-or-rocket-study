@@ -38,5 +38,7 @@ ax1.set_yticks(list(y.values())); ax1.set_yticklabels(list(y.keys()))
 for ax in (ax1, ax2):
     for sp in ("top", "right"): ax.spines[sp].set_visible(False)
     ax.grid(axis="x", color="#eeeeee", lw=0.6); ax.set_axisbelow(True)
-fig.suptitle("Track A (96 UCR datasets), linear probe, n = 5; 95% bootstrap intervals over datasets", fontsize=9)
+LBL = {"G_cond": r"$G_\mathrm{cond}$", "B(E_pre)": r"$B(E_\mathrm{pre})$", "B(E_twin)": r"$B(E_\mathrm{twin})$", "B(reference block)": "$B$(reference block)"}
+h, l = ax1.get_legend_handles_labels(); ax1.legend(h, [LBL.get(x, x) for x in l], frameon=False, fontsize=8, loc="upper right")
+ax1.set_xlabel("accuracy points vs. MiniRocket alone, n = 5"); ax2.set_xlabel(r"$G_\mathrm{alone}$ (points)")
 fig.tight_layout(); fig.savefig(ROOT / "paper/figures/headline.pdf"); fig.savefig(ROOT / "paper/figures/headline.png", dpi=130)

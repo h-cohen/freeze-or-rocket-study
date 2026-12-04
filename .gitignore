@@ -236,3 +236,6 @@ notes/*.aux
 notes/*.log
 notes/*.out
 !data/ucr_DataSummary.csv
+
+# locally generated font metrics (paper/mkfonts.sh)
+paper/.fonts/
