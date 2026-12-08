@@ -4,7 +4,7 @@ FONTENV := $(if $(wildcard .fonts/local.map),TFMFONTS=.fonts: VFFONTS=.fonts: EN
 LATEX := $(FONTENV) pdflatex -interaction=nonstopmode -jobname=main
 MAIN := $(if $(wildcard .fonts/local.map),'\pdfmapfile{=.fonts/local.map}\input{main}',main)
 
-main.pdf: main.tex references.bib iclr2026_conference.sty $(wildcard figures/fig_*.pdf)
+main.pdf: main.tex references.bib tmlr.sty $(wildcard figures/fig_*.pdf)
 	$(LATEX) $(MAIN)
 	bibtex main
 	$(LATEX) $(MAIN)

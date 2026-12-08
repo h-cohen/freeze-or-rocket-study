@@ -1,7 +1,7 @@
-\documentclass{article}
+\documentclass[10pt]{article}
 \makeatletter\IfFileExists{infwarerr.sty}{}{\@namedef{ver@epstopdf-base.sty}{2020/01/24}}\makeatother % local TeX trees lacking infwarerr; no-op on full TeX Live
-\usepackage{iclr2026_conference,times}
-\iclrfinalcopy
+\usepackage[preprint]{tmlr}
+\usepackage{times}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,url,graphicx}
 \IfFileExists{pdftexcmds.sty}{\usepackage{hyperref}}{} % minimal local TeX trees lack hyperref's dependencies
@@ -10,7 +10,11 @@
 \newcommand{\Btw}{B(E_{\mathrm{twin}})}
 
 \title{MiniRocket Outperforms Eight Frozen Time-Series Foundation Models in Few-Shot Classification}
-\author{Hadar Cohen, Raja Giryes\\Tel Aviv University}
+\author{\name Hadar Cohen \email hadarco6@tauex.tau.ac.il \\
+      \addr Tel Aviv University
+      \AND
+      \name Raja Giryes \\
+      \addr Tel Aviv University}
 
 \begin{document}
 \maketitle
@@ -249,7 +253,7 @@ For a new classification task with few labels, we recommend first establishing w
 \section*{Data and Code Availability}
 Code and the result files behind every table and figure are at \url{https://github.com/h-cohen/freeze-or-rocket}. All datasets are from public archives, and all encoders are publicly available checkpoints.
 
-\bibliographystyle{iclr2026_conference}
+\bibliographystyle{tmlr}
 \bibliography{references}
 
 \appendix
